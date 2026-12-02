@@ -1,705 +1,251 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Video Player</title>
-  <style>
-    :root {
-      --bg: #0b0b0d;
-      --panel: #141418;
-      --border: #222228;
-      --text: #f4f4f6;
-      --muted: #9ca3af;
-      --accent: #3b82f6;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      gap: 12px;
-    }
-
-    .toolbar {
-      width: 100%;
-      max-width: 960px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-    }
-
-    .url-input {
-      flex: 1 1 240px;
-      min-width: 180px;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.875rem;
-      outline: none;
-    }
-
-    .url-input:focus {
-      border-color: var(--accent);
-    }
-
-    .top-btn {
-      background: #1d1d24;
-      color: var(--text);
-      border: 1px solid #2b2b35;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
-    }
-
-    .top-btn:hover {
-      background: #252530;
-      border-color: #3d3d4b;
-    }
-
-    .top-btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .top-btn.primary:hover {
-      background: #2563eb;
-    }
-
-    .error-banner {
-      display: none;
-      width: 100%;
-      max-width: 960px;
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #fca5a5;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.85rem;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .error-banner.show {
-      display: flex;
-    }
-
-    .player-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 960px;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-      user-select: none;
-    }
-
-    video {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: contain;
-      cursor: pointer;
-    }
-
-    .center-play {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(0, 0, 0, 0.22);
-      cursor: pointer;
-      transition: opacity 0.2s ease;
-      z-index: 2;
-    }
-
-    .center-play.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .play-circle {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.15s ease;
-    }
-
-    .center-play:hover .play-circle {
-      transform: scale(1.06);
-    }
-
-    .spinner {
-      display: none;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 44px;
-      height: 44px;
-      margin: -22px 0 0 -22px;
-      border: 4px solid rgba(255, 255, 255, 0.2);
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    .spinner.show {
-      display: block;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .toast-hud {
-      position: absolute;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(15, 15, 20, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 4;
-    }
-
-    .toast-hud.show {
-      opacity: 1;
-    }
-
-    .controls {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 28px 14px 12px;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      transition: opacity 0.25s ease;
-      z-index: 4;
-    }
-
-    .controls.hide {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .progress-wrap {
-      position: relative;
-      width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.22);
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: var(--accent);
-      border-radius: 999px;
-    }
-
-    .hover-time {
-      position: absolute;
-      bottom: 14px;
-      transform: translateX(-50%);
-      background: rgba(15, 15, 20, 0.92);
-      color: #fff;
-      font-size: 0.75rem;
-      padding: 3px 7px;
-      border-radius: 6px;
-      pointer-events: none;
-      display: none;
-      white-space: nowrap;
-    }
-
-    .progress-wrap:hover .hover-time {
-      display: block;
-    }
-
-    .btn-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .left-btns, .right-btns {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .ctrl-btn, .ctrl-select {
-      background: none;
-      border: none;
-      color: #fff;
-      font-size: 0.82rem;
-      cursor: pointer;
-      padding: 4px 6px;
-      border-radius: 6px;
-    }
-
-    .ctrl-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    .ctrl-select {
-      background: rgba(24, 24, 31, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .time-text {
-      font-size: 0.8rem;
-      color: #e5e7eb;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .footer-hint {
-      width: 100%;
-      max-width: 960px;
-      color: var(--muted);
-      font-size: 0.78rem;
-      line-height: 1.5;
-      text-align: center;
-    }
-
-    @media (max-width: 560px) {
-      .play-circle {
-        width: 56px;
-        height: 56px;
-      }
-      .left-btns, .right-btns {
-        gap: 6px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Player</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #080808;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.player {
+  width: 100%;
+  max-width: 850px;
+  background: #000;
+  position: relative;
+  overflow: hidden;
+}
+video {
+  width: 100%;
+  display: block;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #151515;
+  color: white;
+}
+button {
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+input[type=range] {
+  flex: 1;
+  accent-color: #ff3030;
+}
+.time {
+  font-size: 12px;
+  white-space: nowrap;
+}
+</style>
 </head>
 <body>
 
-  <div class="toolbar">
-    <input
-      type="text"
-      id="urlInput"
-      class="url-input"
-      placeholder="Tempel link langsung video (.mp4 / .webm) atau nama file di repo..."
-      value="https://aciyem.com/zKEIHhLNO.mp4"
-    />
-    <button type="button" id="loadUrlBtn" class="top-btn primary">Muat URL</button>
-    <button type="button" id="localFileBtn" class="top-btn">Pilih File Lokal</button>
-    <input type="file" id="fileInput" accept="video/*" hidden />
+<div class="player">
+  <video id="video" playsinline
+    src="https://aciyem.com/aYutDBqPe.mp4">
+  </video>
+
+  <div class="controls">
+    <button onclick="togglePlay()" id="play">▶</button>
+    <span class="time" id="time">0:00 / 0:00</span>
+    <input type="range" id="progress"
+      value="0" min="0" max="100">
+    <button onclick="toggleMute()" id="mute">🔊</button>
+    <button onclick="fullScreen()">⛶</button>
   </div>
+</div>
 
-  <div class="toolbar" id="shareBar" style="display:none; align-items:center; gap:8px;">
-    <input type="text" id="shareLinkInput" class="url-input" readonly />
-    <button type="button" id="copyShareBtn" class="top-btn primary">Salin Link</button>
+<script>
+const video = document.getElementById("video");
+const play = document.getElementById("play");
+const progress = document.getElementById("progress");
+const time = document.getElementById("time");
+
+function togglePlay() {
+  if (video.paused) {
+    video.play();
+  } else {
+    video.pause();
+  }
+}
+
+video.onplay = () => play.textContent = "❚❚";
+video.onpause = () => play.textContent = "▶";
+
+video.ontimeupdate = () => {
+  if (!video.duration) return;
+  progress.value = video.currentTime / video.duration * 100;
+  time.textContent = format(video.currentTime) +
+    " / " + format(video.duration);
+};
+
+progress.oninput = () => {
+  if (video.duration)
+    video.currentTime = progress.value / 100 * video.duration;
+};
+
+function format(seconds) {
+  let m = Math.floor(seconds / 60);
+  let s = Math.floor(seconds % 60);
+  return m + ":" + String(s).padStart(2, "0");
+}
+
+function toggleMute() {
+  video.muted = !video.muted;
+  document.getElementById("mute").textContent =
+    video.muted ? "🔇" : "🔊";
+}
+
+function fullScreen() {
+  const player = document.querySelector(".player");
+  if (!document.fullscreenElement) {
+    player.requestFullscreen();
+  } else {
+    document.exitFullscreen();
+  }
+}
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Player</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #080808;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.player {
+  width: 100%;
+  max-width: 850px;
+  background: #000;
+  position: relative;
+  overflow: hidden;
+}
+video {
+  width: 100%;
+  display: block;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #151515;
+  color: white;
+}
+button {
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+input[type=range] {
+  flex: 1;
+  accent-color: #ff3030;
+}
+.time {
+  font-size: 12px;
+  white-space: nowrap;
+}
+</style>
+</head>
+<body>
+
+<div class="player">
+  <video id="video" playsinline
+    src="https://aciyem.com/aYutDBqPe.mp4">
+  </video>
+
+  <div class="controls">
+    <button onclick="togglePlay()" id="play">▶</button>
+    <span class="time" id="time">0:00 / 0:00</span>
+    <input type="range" id="progress"
+      value="0" min="0" max="100">
+    <button onclick="toggleMute()" id="mute">🔊</button>
+    <button onclick="fullScreen()">⛶</button>
   </div>
+</div>
 
-  <div id="errorBanner" class="error-banner">
-    <span id="errorText">Video gagal dimuat dari URL (mungkin diblokir CORS/hotlink atau link tidak valid).</span>
-    <button type="button" id="errorLocalBtn" class="top-btn primary">Pilih File Lokal</button>
-  </div>
+<script>
+const video = document.getElementById("video");
+const play = document.getElementById("play");
+const progress = document.getElementById("progress");
+const time = document.getElementById("time");
 
-  <div class="player-wrap" id="playerWrap">
-    <video id="video" playsinline preload="metadata"></video>
+function togglePlay() {
+  if (video.paused) {
+    video.play();
+  } else {
+    video.pause();
+  }
+}
 
-    <div class="spinner" id="spinner"></div>
-    <div class="toast-hud" id="toastHud"></div>
+video.onplay = () => play.textContent = "❚❚";
+video.onpause = () => play.textContent = "▶";
 
-    <div class="center-play" id="centerPlay" title="Putar Video">
-      <div class="play-circle">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff">
-          <path d="M8 5v14l11-7z" />
-        </svg>
-      </div>
-    </div>
+video.ontimeupdate = () => {
+  if (!video.duration) return;
+  progress.value = video.currentTime / video.duration * 100;
+  time.textContent = format(video.currentTime) +
+    " / " + format(video.duration);
+};
 
-    <div class="controls" id="controls">
-      <div class="progress-wrap" id="progressWrap">
-        <div class="progress-bar" id="progressBar"></div>
-        <div class="hover-time" id="hoverTime">00:00</div>
-      </div>
+progress.oninput = () => {
+  if (video.duration)
+    video.currentTime = progress.value / 100 * video.duration;
+};
 
-      <div class="btn-row">
-        <div class="left-btns">
-          <button type="button" class="ctrl-btn" id="playBtn">Play</button>
-          <button type="button" class="ctrl-btn" id="backBtn">-10d</button>
-          <button type="button" class="ctrl-btn" id="fwdBtn">+10d</button>
-          <button type="button" class="ctrl-btn" id="muteBtn">Mute</button>
-          <span class="time-text" id="timeText">00:00 / 00:00</span>
-        </div>
+function format(seconds) {
+  let m = Math.floor(seconds / 60);
+  let s = Math.floor(seconds % 60);
+  return m + ":" + String(s).padStart(2, "0");
+}
 
-        <div class="right-btns">
-          <select class="ctrl-select" id="speedSelect" title="Kecepatan Putar">
-            <option value="0.5">0.5x</option>
-            <option value="0.75">0.75x</option>
-            <option value="1" selected>1x</option>
-            <option value="1.25">1.25x</option>
-            <option value="1.5">1.5x</option>
-            <option value="2">2x</option>
-          </select>
-          <button type="button" class="ctrl-btn" id="pipBtn" title="Picture-in-Picture">PiP</button>
-          <a class="ctrl-btn" id="downloadBtn" download style="text-decoration:none;">Unduh</a>
-          <button type="button" class="ctrl-btn" id="fullBtn" title="Layar Penuh">Full</button>
-        </div>
-      </div>
-    </div>
-  </div>
+function toggleMute() {
+  video.muted = !video.muted;
+  document.getElementById("mute").textContent =
+    video.muted ? "🔇" : "🔊";
+}
 
-  <div class="footer-hint">
-    Pintasan: <strong>Spasi / K</strong> Play & Pause · <strong>J / Panah Kiri</strong> -10d · <strong>L / Panah Kanan</strong> +10d · <strong>Panah Atas/Bawah</strong> Volume · <strong>M</strong> Mute · <strong>F</strong> Fullscreen
-  </div>
+function fullScreen() {
+  const player = document.querySelector(".player");
+  if (!document.fullscreenElement) {
+    player.requestFullscreen();
+  } else {
+    document.exitFullscreen();
+  }
+}
+</script>
 
-  <script>
-    const wrap = document.getElementById('playerWrap');
-    const video = document.getElementById('video');
-    const urlInput = document.getElementById('urlInput');
-    const loadUrlBtn = document.getElementById('loadUrlBtn');
-    const localFileBtn = document.getElementById('localFileBtn');
-    const errorLocalBtn = document.getElementById('errorLocalBtn');
-    const fileInput = document.getElementById('fileInput');
-    const shareBar = document.getElementById('shareBar');
-    const shareLinkInput = document.getElementById('shareLinkInput');
-    const copyShareBtn = document.getElementById('copyShareBtn');
-    const errorBanner = document.getElementById('errorBanner');
-    const errorText = document.getElementById('errorText');
-    const centerPlay = document.getElementById('centerPlay');
-    const spinner = document.getElementById('spinner');
-    const toastHud = document.getElementById('toastHud');
-    const controls = document.getElementById('controls');
-    const progressWrap = document.getElementById('progressWrap');
-    const progressBar = document.getElementById('progressBar');
-    const hoverTime = document.getElementById('hoverTime');
-    const playBtn = document.getElementById('playBtn');
-    const backBtn = document.getElementById('backBtn');
-    const fwdBtn = document.getElementById('fwdBtn');
-    const muteBtn = document.getElementById('muteBtn');
-    const timeText = document.getElementById('timeText');
-    const speedSelect = document.getElementById('speedSelect');
-    const pipBtn = document.getElementById('pipBtn');
-    const downloadBtn = document.getElementById('downloadBtn');
-    const fullBtn = document.getElementById('fullBtn');
-
-    let hideTimer = null;
-    let toastTimer = null;
-    let currentObjectUrl = null;
-
-    function showToast(msg) {
-      toastHud.textContent = msg;
-      toastHud.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastHud.classList.remove('show'), 1100);
-    }
-
-    function hideError() {
-      errorBanner.classList.remove('show');
-    }
-
-    function showError(msg) {
-      shareBar.style.display = 'none';
-      errorText.textContent = msg;
-      errorBanner.classList.add('show');
-    }
-
-    function updateShareLink() {
-      const raw = (urlInput.value || '').trim();
-      if (!raw || currentObjectUrl) {
-        shareBar.style.display = 'none';
-        return;
-      }
-      const base = window.location.origin + window.location.pathname;
-      const fullVideoUrl = new URL(raw, window.location.href).href;
-      shareLinkInput.value = `${base}?url=${encodeURIComponent(fullVideoUrl)}`;
-      shareBar.style.display = 'flex';
-    }
-
-    copyShareBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(shareLinkInput.value);
-        copyShareBtn.textContent = 'Tersalin!';
-        setTimeout(() => { copyShareBtn.textContent = 'Salin Link'; }, 1500);
-      } catch (_) {
-        shareLinkInput.select();
-        document.execCommand('copy');
-        copyShareBtn.textContent = 'Tersalin!';
-        setTimeout(() => { copyShareBtn.textContent = 'Salin Link'; }, 1500);
-      }
-    });
-
-    function formatTime(sec) {
-      if (!Number.isFinite(sec) || sec < 0) return '00:00';
-      const total = Math.floor(sec);
-      const h = Math.floor(total / 3600);
-      const m = Math.floor((total % 3600) / 60);
-      const s = total % 60;
-      if (h > 0) {
-        return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-      }
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
-
-    function loadVideoUrl(rawUrl) {
-      const trimmed = (rawUrl || '').trim();
-      if (!trimmed) {
-        showError('Masukkan tautan video terlebih dahulu atau pilih file lokal.');
-        return;
-      }
-      if (currentObjectUrl) {
-        URL.revokeObjectURL(currentObjectUrl);
-        currentObjectUrl = null;
-      }
-      hideError();
-      spinner.classList.add('show');
-      urlInput.value = trimmed;
-      downloadBtn.href = trimmed;
-      video.src = trimmed;
-      video.load();
-    }
-
-    loadUrlBtn.addEventListener('click', () => loadVideoUrl(urlInput.value));
-    urlInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        loadVideoUrl(urlInput.value);
-      }
-    });
-
-    localFileBtn.addEventListener('click', () => fileInput.click());
-    errorLocalBtn.addEventListener('click', () => fileInput.click());
-
-    fileInput.addEventListener('change', () => {
-      const file = fileInput.files && fileInput.files[0];
-      if (!file) return;
-      if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
-      currentObjectUrl = URL.createObjectURL(file);
-      hideError();
-      shareBar.style.display = 'none';
-      spinner.classList.add('show');
-      urlInput.value = file.name;
-      downloadBtn.href = currentObjectUrl;
-      downloadBtn.setAttribute('download', file.name);
-      video.src = currentObjectUrl;
-      video.load();
-      video.play().catch(() => {});
-    });
-
-    video.addEventListener('loadedmetadata', () => {
-      spinner.classList.remove('show');
-      if (video.videoWidth && video.videoHeight) {
-        wrap.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
-      }
-      updateShareLink();
-      updateProgress();
-    });
-
-    video.addEventListener('waiting', () => spinner.classList.add('show'));
-    video.addEventListener('canplay', () => spinner.classList.remove('show'));
-
-    video.addEventListener('error', () => {
-      spinner.classList.remove('show');
-      centerPlay.classList.remove('hidden');
-      showError('Gagal memuat video dari tautan tersebut. Coba tautan lain atau gunakan tombol Pilih File Lokal.');
-    });
-
-    function togglePlay() {
-      if (!video.src) return;
-      if (video.paused) {
-        video.play().catch(() => {});
-      } else {
-        video.pause();
-      }
-    }
-
-    video.addEventListener('play', () => {
-      centerPlay.classList.add('hidden');
-      playBtn.textContent = 'Pause';
-      scheduleHideControls();
-    });
-
-    video.addEventListener('pause', () => {
-      centerPlay.classList.remove('hidden');
-      playBtn.textContent = 'Play';
-      showControls();
-    });
-
-    centerPlay.addEventListener('click', togglePlay);
-    video.addEventListener('click', togglePlay);
-    playBtn.addEventListener('click', togglePlay);
-
-    function seekBy(delta) {
-      if (!Number.isFinite(video.duration)) return;
-      video.currentTime = Math.max(0, Math.min(video.duration, video.currentTime + delta));
-      showToast(delta > 0 ? `+${delta}d` : `${delta}d`);
-    }
-
-    backBtn.addEventListener('click', () => seekBy(-10));
-    fwdBtn.addEventListener('click', () => seekBy(10));
-
-    muteBtn.addEventListener('click', () => {
-      video.muted = !video.muted;
-      muteBtn.textContent = video.muted ? 'Unmute' : 'Mute';
-      showToast(video.muted ? 'Mute' : `Volume ${Math.round(video.volume * 100)}%`);
-    });
-
-    function updateProgress() {
-      const cur = video.currentTime || 0;
-      const dur = video.duration || 0;
-      progressBar.style.width = dur > 0 ? `${(cur / dur) * 100}%` : '0%';
-      timeText.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
-    }
-
-    video.addEventListener('timeupdate', updateProgress);
-
-    progressWrap.addEventListener('mousemove', (e) => {
-      if (!Number.isFinite(video.duration) || video.duration <= 0) return;
-      const rect = progressWrap.getBoundingClientRect();
-      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      hoverTime.style.left = `${ratio * 100}%`;
-      hoverTime.textContent = formatTime(ratio * video.duration);
-    });
-
-    progressWrap.addEventListener('click', (e) => {
-      if (!Number.isFinite(video.duration) || video.duration <= 0) return;
-      const rect = progressWrap.getBoundingClientRect();
-      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      video.currentTime = ratio * video.duration;
-      updateProgress();
-    });
-
-    speedSelect.addEventListener('change', () => {
-      video.playbackRate = parseFloat(speedSelect.value);
-      showToast(`${speedSelect.value}x`);
-    });
-
-    pipBtn.addEventListener('click', async () => {
-      try {
-        if (document.pictureInPictureElement) {
-          await document.exitPictureInPicture();
-        } else if (document.pictureInPictureEnabled && !video.disablePictureInPicture) {
-          await video.requestPictureInPicture();
-        }
-      } catch (_) {}
-    });
-
-    fullBtn.addEventListener('click', async () => {
-      try {
-        if (!document.fullscreenElement) {
-          await wrap.requestFullscreen();
-        } else {
-          await document.exitFullscreen();
-        }
-      } catch (_) {}
-    });
-
-    function showControls() {
-      controls.classList.remove('hide');
-      clearTimeout(hideTimer);
-    }
-
-    function scheduleHideControls() {
-      clearTimeout(hideTimer);
-      if (!video.paused) {
-        hideTimer = setTimeout(() => {
-          controls.classList.add('hide');
-        }, 3000);
-      }
-    }
-
-    wrap.addEventListener('mousemove', () => {
-      showControls();
-      scheduleHideControls();
-    });
-
-    wrap.addEventListener('touchstart', () => {
-      showControls();
-      scheduleHideControls();
-    }, { passive: true });
-
-    document.addEventListener('keydown', (e) => {
-      const tag = document.activeElement ? document.activeElement.tagName : '';
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-
-      const key = e.key.toLowerCase();
-      if (e.code === 'Space' || key === 'k') {
-        e.preventDefault();
-        togglePlay();
-      } else if (e.code === 'ArrowLeft' || key === 'j') {
-        e.preventDefault();
-        seekBy(-10);
-      } else if (e.code === 'ArrowRight' || key === 'l') {
-        e.preventDefault();
-        seekBy(10);
-      } else if (e.code === 'ArrowUp') {
-        e.preventDefault();
-        video.muted = false;
-        video.volume = Math.min(1, +(video.volume + 0.1).toFixed(2));
-        muteBtn.textContent = 'Mute';
-        showToast(`Volume ${Math.round(video.volume * 100)}%`);
-      } else if (e.code === 'ArrowDown') {
-        e.preventDefault();
-        video.volume = Math.max(0, +(video.volume - 0.1).toFixed(2));
-        if (video.volume === 0) {
-          video.muted = true;
-          muteBtn.textContent = 'Unmute';
-        }
-        showToast(`Volume ${Math.round(video.volume * 100)}%`);
-      } else if (key === 'm') {
-        e.preventDefault();
-        muteBtn.click();
-      } else if (key === 'f') {
-        e.preventDefault();
-        fullBtn.click();
-      }
-    });
-
-    const params = new URLSearchParams(window.location.search);
-    const paramUrl = params.get('url');
-    loadVideoUrl(paramUrl || urlInput.value);
-  </script>
 </body>
 </html>
