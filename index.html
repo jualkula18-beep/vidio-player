@@ -10,43 +10,55 @@
 * {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
   background: #080808;
   color: white;
   font-family: Arial, sans-serif;
 }
+
 header {
-  padding: 20px;
   background: #151515;
+  padding: 20px;
   text-align: center;
-  font-size: 23px;
+  font-size: 24px;
   font-weight: bold;
+  border-bottom: 2px solid #ed2944;
 }
+
 main {
+  width: 100%;
   max-width: 850px;
   margin: auto;
   padding: 15px;
 }
+
 h3 {
-  margin-top: 25px;
+  margin-top: 24px;
 }
+
 video {
-  width: 100%;
-  max-height: 70vh;
-  background: black;
   display: block;
-  border-radius: 8px;
+  width: 100%;
+  height: auto;
+  min-height: 220px;
+  max-height: 70vh;
+  background: #000;
+  border-radius: 9px;
+  object-fit: contain;
 }
+
 input {
   width: 100%;
   padding: 14px;
   margin: 8px 0;
-  background: #181818;
+  background: #191919;
   color: white;
   border: 1px solid #444;
   border-radius: 8px;
 }
+
 button {
   width: 100%;
   padding: 14px;
@@ -57,27 +69,33 @@ button {
   border-radius: 8px;
   font-size: 15px;
   font-weight: bold;
+  cursor: pointer;
 }
-button:disabled {
-  opacity: .5;
-}
+
 .secondary {
   background: #292929;
 }
-#status {
-  margin: 14px 0;
-  overflow-wrap: anywhere;
-  color: #ddd;
+
+button:disabled {
+  opacity: .5;
 }
+
+#status {
+  padding: 12px 0;
+  color: #ddd;
+  overflow-wrap: anywhere;
+}
+
 .ad {
   margin-top: 25px;
-  padding: 30px 10px;
-  text-align: center;
+  padding: 30px 12px;
   background: #191919;
   border: 1px dashed #555;
-  color: #aaa;
   border-radius: 8px;
+  text-align: center;
+  color: #aaa;
 }
+
 .hidden {
   display: none;
 }
@@ -92,15 +110,22 @@ button:disabled {
 
 <h3>VIDEO PLAYER</h3>
 
-<video id="video" controls playsinline></video>
+<video
+  id="video"
+  controls
+  playsinline
+  preload="metadata">
+</video>
+
+<div id="status">Siap memutar video.</div>
 
 <h3>UPLOAD VIDEO</h3>
 
 <input
- id="key"
- type="password"
- placeholder="Masukkan upload key"
- autocomplete="off"
+  id="key"
+  type="password"
+  placeholder="Masukkan upload key"
+  autocomplete="off"
 >
 
 <button class="secondary" onclick="toggleKey()">
@@ -108,18 +133,14 @@ TAMPILKAN / SEMBUNYIKAN KEY
 </button>
 
 <input
- id="file"
- type="file"
- accept="video/*"
+  id="file"
+  type="file"
+  accept="video/*"
 >
 
 <button id="uploadBtn" onclick="uploadVideo()">
 UPLOAD VIDEO
 </button>
-
-<div id="status">
-Pilih video untuk mulai upload.
-</div>
 
 <div id="shareArea" class="hidden">
 
@@ -138,13 +159,15 @@ BAGIKAN WHATSAPP
 </div>
 
 <div class="ad">
-TEMPAT IKLAN KAMU
-<p>Advertisement</p>
+  TEMPAT IKLAN KAMU
+  <p>Advertisement</p>
 </div>
 
 </main>
 
 <script>
+
+// CLOUDFLARE WORKER
 const API =
 "https://white-fog-e639.kalipangsukowati.workers.dev";
 
@@ -153,37 +176,68 @@ const statusBox = document.getElementById("status");
 const keyInput = document.getElementById("key");
 const uploadBtn = document.getElementById("uploadBtn");
 
-// Simpan key di browser HP
+// SIMPAN KEY DI BROWSER
 keyInput.value =
 localStorage.getItem("donat_upload_key") || "";
 
-keyInput.addEventListener("input", () => {
+keyInput.addEventListener("input", function() {
   localStorage.setItem(
     "donat_upload_key",
-    keyInput.value
+    this.value
   );
 });
 
+// TAMPILKAN KEY
 function toggleKey() {
   keyInput.type =
     keyInput.type === "password" ? "text" : "password";
 }
 
-// Tampilkan video dari link yang dibagikan
-function loadSharedVideo() {
-  const params = new URLSearchParams(location.search);
-  const id = params.get("v");
+// FUNGSI MEMUAT VIDEO
+function playVideo(id) {
+  if (!/^[a-f0-9-]{36}$/i.test(id)) {
+    statusBox.textContent = "ID video tidak valid.";
+    return;
+  }
 
-  if (!id || !/^[a-f0-9-]{36}$/i.test(id)) return;
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
 
   video.src = API + "/v/" + encodeURIComponent(id);
   video.load();
 
-  statusBox.textContent = "Video siap diputar.";
+  statusBox.textContent = "Memuat video...";
+
+  video.onloadedmetadata = function() {
+    statusBox.textContent =
+      "Video berhasil dimuat! Tekan Play untuk menonton.";
+  };
+
+  video.onerror = function() {
+    statusBox.textContent =
+      "Video gagal dimuat. Coba buka link video langsung.";
+  };
 }
 
+// VIDEO DARI LINK SHARE
+function loadSharedVideo() {
+  const params =
+    new URLSearchParams(window.location.search);
+
+  const id = params.get("v");
+
+  if (id) {
+    playVideo(id);
+  }
+}
+
+// UPLOAD VIDEO
 async function uploadVideo() {
-  const file = document.getElementById("file").files[0];
+
+  const file =
+    document.getElementById("file").files[0];
+
   const key = keyInput.value.trim();
 
   if (!key) {
@@ -210,6 +264,7 @@ async function uploadVideo() {
   statusBox.textContent = "Sedang mengupload video...";
 
   try {
+
     const response = await fetch(API + "/upload", {
       method: "POST",
       headers: {
@@ -220,42 +275,57 @@ async function uploadVideo() {
     });
 
     const raw = await response.text();
+
     let result;
 
     try {
       result = JSON.parse(raw);
     } catch {
-      throw new Error(raw || "Server memberikan respons tidak valid");
+      throw new Error(raw || "Respons server tidak valid");
     }
 
     if (!response.ok) {
-      throw new Error(result.error || result.message || "Upload gagal");
+      throw new Error(
+        result.message || result.error || "Upload gagal"
+      );
     }
 
-    const link = new URL(location.href);
-    link.search = "";
-    link.searchParams.set("v", result.id);
+    if (!result.id) {
+      throw new Error("ID video tidak ditemukan");
+    }
 
-    document.getElementById("shareLink").value = link.href;
+    // BUAT LINK SHARE
+    const shareURL = new URL(window.location.href);
+    shareURL.search = "";
+    shareURL.searchParams.set("v", result.id);
+
+    document.getElementById("shareLink").value =
+      shareURL.href;
 
     document.getElementById("shareArea")
       .classList.remove("hidden");
 
-    video.src = API + "/v/" + result.id;
-    video.load();
+    // TAMPILKAN VIDEO
+    playVideo(result.id);
 
     statusBox.textContent =
-      "UPLOAD BERHASIL! Link video sudah dibuat.";
+      "UPLOAD BERHASIL! Video sudah tersimpan.";
+
+    document.getElementById("file").value = "";
 
   } catch (error) {
-    statusBox.textContent =
-      "GAGAL: " + error.message;
-  }
 
-  uploadBtn.disabled = false;
+    statusBox.textContent =
+      "UPLOAD GAGAL: " + error.message;
+
+  } finally {
+    uploadBtn.disabled = false;
+  }
 }
 
+// COPY LINK
 async function copyLink() {
+
   const link =
     document.getElementById("shareLink").value;
 
@@ -263,23 +333,28 @@ async function copyLink() {
     await navigator.clipboard.writeText(link);
     alert("Link berhasil disalin!");
   } catch {
-    document.getElementById("shareLink").select();
+    const field = document.getElementById("shareLink");
+    field.select();
     alert("Silakan salin link secara manual.");
   }
 }
 
+// SHARE WHATSAPP
 function shareWhatsApp() {
+
   const link =
     document.getElementById("shareLink").value;
 
   window.open(
     "https://wa.me/?text=" +
-    encodeURIComponent(link),
+    encodeURIComponent("Tonton video ini: " + link),
     "_blank"
   );
 }
 
+// JALANKAN SAAT HALAMAN DIBUKA
 loadSharedVideo();
+
 </script>
 
 </body>
