@@ -335,6 +335,11 @@
     <input type="file" id="fileInput" accept="video/*" hidden />
   </div>
 
+  <div class="toolbar" id="shareBar" style="display:none; align-items:center; gap:8px;">
+    <input type="text" id="shareLinkInput" class="url-input" readonly />
+    <button type="button" id="copyShareBtn" class="top-btn primary">Salin Link</button>
+  </div>
+
   <div id="errorBanner" class="error-banner">
     <span id="errorText">Video gagal dimuat dari URL (mungkin diblokir CORS/hotlink atau link tidak valid).</span>
     <button type="button" id="errorLocalBtn" class="top-btn primary">Pilih File Lokal</button>
@@ -398,6 +403,9 @@
     const localFileBtn = document.getElementById('localFileBtn');
     const errorLocalBtn = document.getElementById('errorLocalBtn');
     const fileInput = document.getElementById('fileInput');
+    const shareBar = document.getElementById('shareBar');
+    const shareLinkInput = document.getElementById('shareLinkInput');
+    const copyShareBtn = document.getElementById('copyShareBtn');
     const errorBanner = document.getElementById('errorBanner');
     const errorText = document.getElementById('errorText');
     const centerPlay = document.getElementById('centerPlay');
@@ -433,9 +441,35 @@
     }
 
     function showError(msg) {
+      shareBar.style.display = 'none';
       errorText.textContent = msg;
       errorBanner.classList.add('show');
     }
+
+    function updateShareLink() {
+      const raw = (urlInput.value || '').trim();
+      if (!raw || currentObjectUrl) {
+        shareBar.style.display = 'none';
+        return;
+      }
+      const base = window.location.origin + window.location.pathname;
+      const fullVideoUrl = new URL(raw, window.location.href).href;
+      shareLinkInput.value = `${base}?url=${encodeURIComponent(fullVideoUrl)}`;
+      shareBar.style.display = 'flex';
+    }
+
+    copyShareBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(shareLinkInput.value);
+        copyShareBtn.textContent = 'Tersalin!';
+        setTimeout(() => { copyShareBtn.textContent = 'Salin Link'; }, 1500);
+      } catch (_) {
+        shareLinkInput.select();
+        document.execCommand('copy');
+        copyShareBtn.textContent = 'Tersalin!';
+        setTimeout(() => { copyShareBtn.textContent = 'Salin Link'; }, 1500);
+      }
+    });
 
     function formatTime(sec) {
       if (!Number.isFinite(sec) || sec < 0) return '00:00';
@@ -484,6 +518,7 @@
       if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
       currentObjectUrl = URL.createObjectURL(file);
       hideError();
+      shareBar.style.display = 'none';
       spinner.classList.add('show');
       urlInput.value = file.name;
       downloadBtn.href = currentObjectUrl;
@@ -498,6 +533,7 @@
       if (video.videoWidth && video.videoHeight) {
         wrap.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
       }
+      updateShareLink();
       updateProgress();
     });
 
@@ -661,7 +697,6 @@
       }
     });
 
-    // Muat dari parameter ?url=... jika ada
     const params = new URLSearchParams(window.location.search);
     const paramUrl = params.get('url');
     loadVideoUrl(paramUrl || urlInput.value);
