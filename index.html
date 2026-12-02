@@ -3,249 +3,39 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Video Player</title>
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 body {
   margin: 0;
-  background: #080808;
-  font-family: Arial, sans-serif;
+  background: #000;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   min-height: 100vh;
+  font-family: Arial;
 }
 .player {
   width: 100%;
-  max-width: 850px;
+  max-width: 900px;
   background: #000;
-  position: relative;
-  overflow: hidden;
 }
 video {
   width: 100%;
   display: block;
-}
-.controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px;
-  background: #151515;
-  color: white;
-}
-button {
-  border: 0;
-  background: transparent;
-  color: white;
-  font-size: 20px;
-  cursor: pointer;
-}
-input[type=range] {
-  flex: 1;
-  accent-color: #ff3030;
-}
-.time {
-  font-size: 12px;
-  white-space: nowrap;
+  max-height: 80vh;
 }
 </style>
 </head>
 <body>
 
 <div class="player">
-  <video id="video" playsinline
-    src="https://aciyem.com/aYutDBqPe.mp4">
+  <video controls playsinline preload="metadata">
+    <source src="video.mp4" type="video/mp4">
+    Browser tidak mendukung video.
   </video>
-
-  <div class="controls">
-    <button onclick="togglePlay()" id="play">▶</button>
-    <span class="time" id="time">0:00 / 0:00</span>
-    <input type="range" id="progress"
-      value="0" min="0" max="100">
-    <button onclick="toggleMute()" id="mute">🔊</button>
-    <button onclick="fullScreen()">⛶</button>
-  </div>
 </div>
-
-<script>
-const video = document.getElementById("video");
-const play = document.getElementById("play");
-const progress = document.getElementById("progress");
-const time = document.getElementById("time");
-
-function togglePlay() {
-  if (video.paused) {
-    video.play();
-  } else {
-    video.pause();
-  }
-}
-
-video.onplay = () => play.textContent = "❚❚";
-video.onpause = () => play.textContent = "▶";
-
-video.ontimeupdate = () => {
-  if (!video.duration) return;
-  progress.value = video.currentTime / video.duration * 100;
-  time.textContent = format(video.currentTime) +
-    " / " + format(video.duration);
-};
-
-progress.oninput = () => {
-  if (video.duration)
-    video.currentTime = progress.value / 100 * video.duration;
-};
-
-function format(seconds) {
-  let m = Math.floor(seconds / 60);
-  let s = Math.floor(seconds % 60);
-  return m + ":" + String(s).padStart(2, "0");
-}
-
-function toggleMute() {
-  video.muted = !video.muted;
-  document.getElementById("mute").textContent =
-    video.muted ? "🔇" : "🔊";
-}
-
-function fullScreen() {
-  const player = document.querySelector(".player");
-  if (!document.fullscreenElement) {
-    player.requestFullscreen();
-  } else {
-    document.exitFullscreen();
-  }
-}
-</script>
-
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Video Player</title>
-<style>
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  background: #080808;
-  font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-}
-.player {
-  width: 100%;
-  max-width: 850px;
-  background: #000;
-  position: relative;
-  overflow: hidden;
-}
-video {
-  width: 100%;
-  display: block;
-}
-.controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px;
-  background: #151515;
-  color: white;
-}
-button {
-  border: 0;
-  background: transparent;
-  color: white;
-  font-size: 20px;
-  cursor: pointer;
-}
-input[type=range] {
-  flex: 1;
-  accent-color: #ff3030;
-}
-.time {
-  font-size: 12px;
-  white-space: nowrap;
-}
-</style>
-</head>
-<body>
-
-<div class="player">
-  <video id="video" playsinline
-    src="https://aciyem.com/aYutDBqPe.mp4">
-  </video>
-
-  <div class="controls">
-    <button onclick="togglePlay()" id="play">▶</button>
-    <span class="time" id="time">0:00 / 0:00</span>
-    <input type="range" id="progress"
-      value="0" min="0" max="100">
-    <button onclick="toggleMute()" id="mute">🔊</button>
-    <button onclick="fullScreen()">⛶</button>
-  </div>
-</div>
-
-<script>
-const video = document.getElementById("video");
-const play = document.getElementById("play");
-const progress = document.getElementById("progress");
-const time = document.getElementById("time");
-
-function togglePlay() {
-  if (video.paused) {
-    video.play();
-  } else {
-    video.pause();
-  }
-}
-
-video.onplay = () => play.textContent = "❚❚";
-video.onpause = () => play.textContent = "▶";
-
-video.ontimeupdate = () => {
-  if (!video.duration) return;
-  progress.value = video.currentTime / video.duration * 100;
-  time.textContent = format(video.currentTime) +
-    " / " + format(video.duration);
-};
-
-progress.oninput = () => {
-  if (video.duration)
-    video.currentTime = progress.value / 100 * video.duration;
-};
-
-function format(seconds) {
-  let m = Math.floor(seconds / 60);
-  let s = Math.floor(seconds % 60);
-  return m + ":" + String(s).padStart(2, "0");
-}
-
-function toggleMute() {
-  video.muted = !video.muted;
-  document.getElementById("mute").textContent =
-    video.muted ? "🔇" : "🔊";
-}
-
-function fullScreen() {
-  const player = document.querySelector(".player");
-  if (!document.fullscreenElement) {
-    player.requestFullscreen();
-  } else {
-    document.exitFullscreen();
-  }
-}
-</script>
 
 </body>
 </html>
