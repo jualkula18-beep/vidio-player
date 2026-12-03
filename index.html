@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 
-<title>DONAT PLAYER - Video Streaming</title>
+<title>DONAT PLAYER</title>
 
 <style>
 * {
@@ -16,21 +16,20 @@
 body {
   margin: 0;
   background: #090909;
-  color: #fff;
+  color: white;
   font-family: Arial, sans-serif;
 }
 
 header {
-  background: #141414;
-  border-bottom: 2px solid #ed2944;
-  padding: 18px 15px;
+  background: #151515;
+  padding: 20px 12px;
   text-align: center;
+  border-bottom: 2px solid #ed2944;
 }
 
 .logo {
   font-size: 26px;
   font-weight: 900;
-  letter-spacing: 1px;
 }
 
 .logo span {
@@ -40,28 +39,29 @@ header {
 .subtitle {
   color: #999;
   font-size: 11px;
-  margin-top: 6px;
   letter-spacing: 2px;
+  margin-top: 7px;
 }
 
 main {
-  width: 100%;
   max-width: 850px;
+  width: 100%;
   margin: auto;
-  padding: 16px;
+  padding: 15px;
 }
 
-.section-title {
-  font-size: 17px;
-  margin: 22px 0 12px;
-  font-weight: bold;
+h3 {
+  font-size: 18px;
+  margin: 23px 0 13px;
 }
 
-.player-box {
+.player-box,
+.card {
   background: #151515;
-  padding: 10px;
-  border: 1px solid #292929;
+  border: 1px solid #303030;
   border-radius: 13px;
+  padding: 12px;
+  margin-bottom: 18px;
 }
 
 video {
@@ -76,25 +76,18 @@ video {
 #status {
   color: #bbb;
   font-size: 13px;
-  padding: 12px 3px 3px;
+  padding: 12px 5px 3px;
   overflow-wrap: anywhere;
 }
 
-.card {
-  background: #151515;
-  padding: 17px;
-  border: 1px solid #292929;
-  border-radius: 13px;
-  margin-top: 15px;
-}
-
 input {
+  display: block;
   width: 100%;
   padding: 14px;
-  margin: 8px 0;
-  background: #090909;
-  border: 1px solid #393939;
+  margin: 9px 0;
+  background: #080808;
   color: white;
+  border: 1px solid #444;
   border-radius: 8px;
   outline: none;
   font-size: 14px;
@@ -106,24 +99,19 @@ input:focus {
 
 button {
   width: 100%;
-  padding: 14px;
+  padding: 15px;
   margin-top: 9px;
   border: none;
   border-radius: 8px;
   background: #ed2944;
   color: white;
-  font-weight: bold;
   font-size: 14px;
+  font-weight: bold;
   cursor: pointer;
-}
-
-button:active {
-  transform: scale(.98);
 }
 
 button:disabled {
   opacity: .5;
-  cursor: not-allowed;
 }
 
 .secondary {
@@ -136,75 +124,69 @@ button:disabled {
 
 .file-label {
   display: block;
-  background: #090909;
+  background: #080808;
   border: 1px dashed #555;
-  padding: 18px;
+  padding: 19px 10px;
   text-align: center;
   border-radius: 8px;
-  color: #ccc;
-  font-size: 14px;
+  color: #ddd;
   cursor: pointer;
-  margin-top: 10px;
+  margin-top: 12px;
+  font-size: 14px;
 }
 
 #file {
   display: none;
 }
 
-.ad-box {
-  background: #151515;
-  border: 1px dashed #494949;
-  border-radius: 10px;
-  padding: 15px;
-  margin: 18px 0;
-  text-align: center;
-  min-height: 90px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-}
-
-.ad-label {
-  color: #888;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.ad-content {
+#fileName {
   color: #aaa;
-  font-size: 13px;
-  width: 100%;
-}
-
-.ad-content img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 7px;
+  font-size: 12px;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
 }
 
 .hidden {
   display: none !important;
 }
 
+/* ADSTERRA BANNER */
+
+.adsterra-banner {
+  width: 100%;
+  min-height: 50px;
+  margin: 20px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.adsterra-mobile {
+  display: flex;
+}
+
+.adsterra-desktop {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .adsterra-mobile {
+    display: none;
+  }
+
+  .adsterra-desktop {
+    display: flex;
+  }
+}
+
 footer {
   text-align: center;
   padding: 25px 10px;
-  color: #777;
-  font-size: 12px;
+  margin-top: 25px;
   border-top: 1px solid #292929;
-  margin-top: 30px;
-}
-
-@media (max-width: 480px) {
-  main {
-    padding: 12px;
-  }
-
-  .logo {
-    font-size: 23px;
-  }
+  color: #888;
+  font-size: 12px;
 }
 </style>
 </head>
@@ -218,15 +200,42 @@ footer {
 
 <main>
 
-<!-- IKLAN ATAS -->
-<div class="ad-box">
-  <div class="ad-label">ADVERTISEMENT</div>
-  <div class="ad-content" id="bannerTop">
-    Tempat iklan kamu
-  </div>
+<!-- ADSTERRA BANNER 320x50 UNTUK HP -->
+<div class="adsterra-banner adsterra-mobile">
+  <script>
+    atOptions = {
+      'key': '5b7326fd4c21cee596b29baf5d4402a7',
+      'format': 'iframe',
+      'height': 50,
+      'width': 320,
+      'params': {}
+    };
+  </script>
+  <script
+    data-cfasync="false"
+    src="https://dcengg.org/22/5b7326fd4c21cee596b29baf5d4402a7">
+  </script>
 </div>
 
-<h3 class="section-title">▶ VIDEO PLAYER</h3>
+<!-- ADSTERRA BANNER 728x90 UNTUK KOMPUTER -->
+<div class="adsterra-banner adsterra-desktop">
+  <script>
+    atOptions = {
+      'key': '4fa0a015d089e13185f1aecfab76d293',
+      'format': 'iframe',
+      'height': 90,
+      'width': 728,
+      'params': {}
+    };
+  </script>
+  <script
+    data-cfasync="false"
+    src="https://dcengg.org/22/4fa0a015d089e13185f1aecfab76d293">
+  </script>
+</div>
+
+<!-- VIDEO PLAYER -->
+<h3>▶ VIDEO PLAYER</h3>
 
 <div class="player-box">
   <video
@@ -239,24 +248,8 @@ footer {
   <div id="status">Siap memutar video.</div>
 </div>
 
-<!-- IKLAN ADSENSE -->
-<div class="ad-box">
-  <div class="ad-label">ADVERTISEMENT</div>
-
-  <div class="ad-content">
-    <!-- GOOGLE ADSENSE -->
-    <ins class="adsbygoogle"
-      style="display:block"
-      data-ad-client="ca-pub-ISI_ID_ADSENSE"
-      data-ad-slot="ISI_ID_SLOT"
-      data-ad-format="auto"
-      data-full-width-responsive="true">
-    </ins>
-  </div>
-</div>
-
-<!-- UPLOAD -->
-<h3 class="section-title">📤 UPLOAD VIDEO</h3>
+<!-- UPLOAD VIDEO -->
+<h3>📤 UPLOAD VIDEO</h3>
 
 <div class="card">
 
@@ -281,7 +274,7 @@ footer {
     type="file"
     accept="video/*">
 
-  <div id="fileName" style="color:#aaa;font-size:12px;margin-top:10px">
+  <div id="fileName">
     Belum ada video dipilih
   </div>
 
@@ -291,7 +284,7 @@ footer {
 
 </div>
 
-<!-- LINK SHARE -->
+<!-- LINK VIDEO -->
 <div class="card hidden" id="shareArea">
 
   <h3>🔗 LINK VIDEO KAMU</h3>
@@ -308,45 +301,27 @@ footer {
 
 </div>
 
-<!-- IKLAN BANNER BAWAH -->
-<div class="ad-box">
-  <div class="ad-label">ADVERTISEMENT</div>
-  <div class="ad-content" id="bannerBottom">
-    Tempat iklan kamu
-  </div>
-</div>
-
 </main>
 
 <footer>
   🍩 DONAT PLAYER<br>
-  Video Streaming Platform
+  WATCH • UPLOAD • SHARE
 </footer>
 
-<!-- ADSENSE SCRIPT -->
-<!-- Aktifkan setelah mengganti ID AdSense -->
-<!--
-<script async
-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-ISI_ID_ADSENSE"
-crossorigin="anonymous"></script>
--->
+<!-- ADSTERRA SOCIAL BAR -->
+<script
+  data-cfasync="false"
+  src="https://dcengg.org/14/b61b5030193858ed2af3fb338952c371">
+</script>
 
 <script>
 
-// =================================
-// PENGATURAN
-// =================================
+// ==================================
+// PENGATURAN DONAT PLAYER
+// ==================================
 
 const API =
 "https://white-fog-e639.kalipangsukowati.workers.dev";
-
-// GANTI DENGAN LINK GAMBAR IKLAN KAMU
-const BANNER_IMAGE = "";
-
-// GANTI DENGAN LINK TUJUAN IKLAN
-const BANNER_LINK = "";
-
-// =================================
 
 const video = document.getElementById("video");
 const statusBox = document.getElementById("status");
@@ -354,29 +329,48 @@ const keyInput = document.getElementById("key");
 const uploadBtn = document.getElementById("uploadBtn");
 const fileInput = document.getElementById("file");
 
-// KEY
+// ==================================
+// SIMPAN UPLOAD KEY
+// ==================================
+
 keyInput.value =
 localStorage.getItem("donat_upload_key") || "";
 
 keyInput.addEventListener("input", function() {
-  localStorage.setItem("donat_upload_key", this.value);
+  localStorage.setItem(
+    "donat_upload_key",
+    this.value
+  );
 });
 
+// ==================================
 // TAMPILKAN KEY
+// ==================================
+
 function toggleKey() {
   keyInput.type =
-    keyInput.type === "password" ? "text" : "password";
+    keyInput.type === "password"
+      ? "text"
+      : "password";
 }
 
-// NAMA FILE
+// ==================================
+// PILIH FILE VIDEO
+// ==================================
+
 fileInput.addEventListener("change", function() {
+
   const file = this.files[0];
 
   document.getElementById("fileName").textContent =
     file ? file.name : "Belum ada video dipilih";
+
 });
 
+// ==================================
 // MEMUTAR VIDEO
+// ==================================
+
 function playVideo(id) {
 
   if (!/^[a-f0-9-]{36}$/i.test(id)) {
@@ -390,21 +384,26 @@ function playVideo(id) {
 
   statusBox.textContent = "Sedang memuat video...";
 
-  video.src = API + "/v/" + encodeURIComponent(id);
+  video.src =
+    API + "/v/" + encodeURIComponent(id);
+
   video.load();
 
   video.onloadedmetadata = function() {
     statusBox.textContent =
-      "Video berhasil dimuat. Selamat menonton!";
+      "Video berhasil dimuat! Selamat menonton.";
   };
 
   video.onerror = function() {
     statusBox.textContent =
-      "Video gagal dimuat. Periksa link atau koneksi.";
+      "Video gagal dimuat. Periksa koneksi atau link video.";
   };
 }
 
-// LINK SHARE
+// ==================================
+// MEMBUKA LINK VIDEO
+// ==================================
+
 function loadSharedVideo() {
 
   const params =
@@ -417,7 +416,10 @@ function loadSharedVideo() {
   }
 }
 
-// UPLOAD
+// ==================================
+// UPLOAD VIDEO
+// ==================================
+
 async function uploadVideo() {
 
   const file = fileInput.files[0];
@@ -446,7 +448,8 @@ async function uploadVideo() {
   uploadBtn.disabled = true;
   uploadBtn.textContent = "MENGUPLOAD...";
 
-  statusBox.textContent = "Sedang mengupload video...";
+  statusBox.textContent =
+    "Sedang mengupload video...";
 
   try {
 
@@ -466,12 +469,17 @@ async function uploadVideo() {
     try {
       result = JSON.parse(raw);
     } catch {
-      throw new Error(raw || "Respons server tidak valid");
+      throw new Error(
+        raw || "Respons server tidak valid"
+      );
     }
 
     if (!response.ok) {
       throw new Error(
-        result.message || result.error || raw
+        result.message ||
+        result.error ||
+        raw ||
+        "Upload gagal"
       );
     }
 
@@ -479,7 +487,9 @@ async function uploadVideo() {
       throw new Error("ID video tidak ditemukan");
     }
 
-    const shareURL = new URL(window.location.href);
+    // BUAT LINK VIDEO
+    const shareURL =
+      new URL(window.location.href);
 
     shareURL.search = "";
     shareURL.searchParams.set("v", result.id);
@@ -490,6 +500,7 @@ async function uploadVideo() {
     document.getElementById("shareArea")
       .classList.remove("hidden");
 
+    // PUTAR VIDEO
     playVideo(result.id);
 
     statusBox.textContent =
@@ -513,7 +524,10 @@ async function uploadVideo() {
   }
 }
 
+// ==================================
 // SALIN LINK
+// ==================================
+
 async function copyLink() {
 
   const link =
@@ -522,19 +536,25 @@ async function copyLink() {
   try {
 
     await navigator.clipboard.writeText(link);
+
     alert("Link berhasil disalin!");
 
   } catch {
 
-    const field = document.getElementById("shareLink");
+    const field =
+      document.getElementById("shareLink");
 
     field.select();
+
     alert("Silakan salin link secara manual.");
 
   }
 }
 
-// WHATSAPP
+// ==================================
+// BAGIKAN WHATSAPP
+// ==================================
+
 function shareWhatsApp() {
 
   const link =
@@ -545,55 +565,12 @@ function shareWhatsApp() {
     encodeURIComponent("Tonton video ini: " + link),
     "_blank"
   );
+
 }
 
-// BANNER IKLAN SENDIRI
-function setupBanner(id) {
-
-  if (!BANNER_IMAGE) return;
-
-  const container = document.getElementById(id);
-
-  const img = document.createElement("img");
-  img.src = BANNER_IMAGE;
-  img.alt = "Iklan";
-
-  if (BANNER_LINK) {
-
-    const a = document.createElement("a");
-    a.href = BANNER_LINK;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-
-    a.appendChild(img);
-    container.replaceChildren(a);
-
-  } else {
-
-    container.replaceChildren(img);
-
-  }
-}
-
-setupBanner("bannerTop");
-setupBanner("bannerBottom");
-
-// ADSENSE
-// Aktifkan setelah memasukkan ID AdSense yang benar.
-function loadAdsense() {
-
-  const client = "ca-pub-ISI_ID_ADSENSE";
-
-  if (client === "ca-pub-ISI_ID_ADSENSE") return;
-
-  document.querySelectorAll(".adsbygoogle").forEach(ad => {
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch (error) {
-      console.log("AdSense:", error);
-    }
-  });
-}
+// ==================================
+// JALANKAN SAAT HALAMAN DIBUKA
+// ==================================
 
 loadSharedVideo();
 
