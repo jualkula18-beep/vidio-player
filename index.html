@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
-
 <title>DONAT PLAYER</title>
 
 <style>
@@ -50,6 +49,31 @@ main {
   padding: 15px;
 }
 
+/* TELEGRAM */
+
+.telegram-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px;
+  margin: 15px 0;
+  background: #229ED9;
+  color: white;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 15px;
+  transition: .2s;
+}
+
+.telegram-btn:active {
+  transform: scale(.98);
+}
+
+/* PLAYER */
+
 h3 {
   font-size: 18px;
   margin: 23px 0 13px;
@@ -79,6 +103,8 @@ video {
   padding: 12px 5px 3px;
   overflow-wrap: anywhere;
 }
+
+/* INPUT */
 
 input {
   display: block;
@@ -150,7 +176,7 @@ button:disabled {
   display: none !important;
 }
 
-/* ADSTERRA BANNER */
+/* ADSTERRA */
 
 .adsterra-banner {
   width: 100%;
@@ -200,7 +226,16 @@ footer {
 
 <main>
 
-<!-- ADSTERRA BANNER 320x50 UNTUK HP -->
+<!-- JOIN TELEGRAM -->
+<a
+  class="telegram-btn"
+  href="https://t.me/+MdGaM-uYncUxZWFl"
+  target="_blank"
+  rel="noopener noreferrer">
+  ✈️ JOIN TELEGRAM SEKARANG
+</a>
+
+<!-- ADSTERRA BANNER 320x50 HP -->
 <div class="adsterra-banner adsterra-mobile">
   <script>
     atOptions = {
@@ -217,7 +252,7 @@ footer {
   </script>
 </div>
 
-<!-- ADSTERRA BANNER 728x90 UNTUK KOMPUTER -->
+<!-- ADSTERRA BANNER 728x90 KOMPUTER -->
 <div class="adsterra-banner adsterra-desktop">
   <script>
     atOptions = {
@@ -301,6 +336,15 @@ footer {
 
 </div>
 
+<!-- TELEGRAM LAGI DI BAWAH -->
+<a
+  class="telegram-btn"
+  href="https://t.me/+MdGaM-uYncUxZWFl"
+  target="_blank"
+  rel="noopener noreferrer">
+  ✈️ GABUNG KOMUNITAS TELEGRAM
+</a>
+
 </main>
 
 <footer>
@@ -316,10 +360,7 @@ footer {
 
 <script>
 
-// ==================================
-// PENGATURAN DONAT PLAYER
-// ==================================
-
+// PENGATURAN API
 const API =
 "https://white-fog-e639.kalipangsukowati.workers.dev";
 
@@ -329,10 +370,7 @@ const keyInput = document.getElementById("key");
 const uploadBtn = document.getElementById("uploadBtn");
 const fileInput = document.getElementById("file");
 
-// ==================================
-// SIMPAN UPLOAD KEY
-// ==================================
-
+// SIMPAN KEY
 keyInput.value =
 localStorage.getItem("donat_upload_key") || "";
 
@@ -343,10 +381,7 @@ keyInput.addEventListener("input", function() {
   );
 });
 
-// ==================================
 // TAMPILKAN KEY
-// ==================================
-
 function toggleKey() {
   keyInput.type =
     keyInput.type === "password"
@@ -354,23 +389,15 @@ function toggleKey() {
       : "password";
 }
 
-// ==================================
-// PILIH FILE VIDEO
-// ==================================
-
+// PILIH FILE
 fileInput.addEventListener("change", function() {
-
   const file = this.files[0];
 
   document.getElementById("fileName").textContent =
     file ? file.name : "Belum ada video dipilih";
-
 });
 
-// ==================================
-// MEMUTAR VIDEO
-// ==================================
-
+// PUTAR VIDEO
 function playVideo(id) {
 
   if (!/^[a-f0-9-]{36}$/i.test(id)) {
@@ -400,10 +427,7 @@ function playVideo(id) {
   };
 }
 
-// ==================================
-// MEMBUKA LINK VIDEO
-// ==================================
-
+// LINK SHARE
 function loadSharedVideo() {
 
   const params =
@@ -416,10 +440,7 @@ function loadSharedVideo() {
   }
 }
 
-// ==================================
 // UPLOAD VIDEO
-// ==================================
-
 async function uploadVideo() {
 
   const file = fileInput.files[0];
@@ -524,37 +545,25 @@ async function uploadVideo() {
   }
 }
 
-// ==================================
-// SALIN LINK
-// ==================================
-
+// COPY LINK
 async function copyLink() {
 
   const link =
     document.getElementById("shareLink").value;
 
   try {
-
     await navigator.clipboard.writeText(link);
-
     alert("Link berhasil disalin!");
-
   } catch {
-
     const field =
       document.getElementById("shareLink");
 
     field.select();
-
     alert("Silakan salin link secara manual.");
-
   }
 }
 
-// ==================================
-// BAGIKAN WHATSAPP
-// ==================================
-
+// WHATSAPP
 function shareWhatsApp() {
 
   const link =
@@ -565,13 +574,9 @@ function shareWhatsApp() {
     encodeURIComponent("Tonton video ini: " + link),
     "_blank"
   );
-
 }
 
-// ==================================
-// JALANKAN SAAT HALAMAN DIBUKA
-// ==================================
-
+// JALANKAN
 loadSharedVideo();
 
 </script>
