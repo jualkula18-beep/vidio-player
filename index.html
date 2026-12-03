@@ -4,7 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DONAT PLAYER</title>
+<meta name="theme-color" content="#090909">
+
+<title>DONAT PLAYER - Video Streaming</title>
 
 <style>
 * {
@@ -13,178 +15,351 @@
 
 body {
   margin: 0;
-  background: #080808;
-  color: white;
+  background: #090909;
+  color: #fff;
   font-family: Arial, sans-serif;
 }
 
 header {
-  background: #151515;
-  padding: 20px;
-  text-align: center;
-  font-size: 24px;
-  font-weight: bold;
+  background: #141414;
   border-bottom: 2px solid #ed2944;
+  padding: 18px 15px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #ed2944;
+}
+
+.subtitle {
+  color: #999;
+  font-size: 11px;
+  margin-top: 6px;
+  letter-spacing: 2px;
 }
 
 main {
   width: 100%;
   max-width: 850px;
   margin: auto;
-  padding: 15px;
+  padding: 16px;
 }
 
-h3 {
-  margin-top: 24px;
+.section-title {
+  font-size: 17px;
+  margin: 22px 0 12px;
+  font-weight: bold;
+}
+
+.player-box {
+  background: #151515;
+  padding: 10px;
+  border: 1px solid #292929;
+  border-radius: 13px;
 }
 
 video {
   display: block;
   width: 100%;
-  height: auto;
-  min-height: 220px;
-  max-height: 70vh;
+  aspect-ratio: 16 / 9;
   background: #000;
-  border-radius: 9px;
+  border-radius: 8px;
   object-fit: contain;
+}
+
+#status {
+  color: #bbb;
+  font-size: 13px;
+  padding: 12px 3px 3px;
+  overflow-wrap: anywhere;
+}
+
+.card {
+  background: #151515;
+  padding: 17px;
+  border: 1px solid #292929;
+  border-radius: 13px;
+  margin-top: 15px;
 }
 
 input {
   width: 100%;
   padding: 14px;
   margin: 8px 0;
-  background: #191919;
+  background: #090909;
+  border: 1px solid #393939;
   color: white;
-  border: 1px solid #444;
   border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus {
+  border-color: #ed2944;
 }
 
 button {
   width: 100%;
   padding: 14px;
-  margin: 7px 0;
-  background: #ed2944;
-  color: white;
+  margin-top: 9px;
   border: none;
   border-radius: 8px;
-  font-size: 15px;
+  background: #ed2944;
+  color: white;
   font-weight: bold;
+  font-size: 14px;
   cursor: pointer;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
 }
 
 .secondary {
   background: #292929;
 }
 
-button:disabled {
-  opacity: .5;
+.green {
+  background: #168b50;
 }
 
-#status {
-  padding: 12px 0;
-  color: #ddd;
-  overflow-wrap: anywhere;
-}
-
-.ad {
-  margin-top: 25px;
-  padding: 30px 12px;
-  background: #191919;
+.file-label {
+  display: block;
+  background: #090909;
   border: 1px dashed #555;
-  border-radius: 8px;
+  padding: 18px;
   text-align: center;
+  border-radius: 8px;
+  color: #ccc;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+#file {
+  display: none;
+}
+
+.ad-box {
+  background: #151515;
+  border: 1px dashed #494949;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 18px 0;
+  text-align: center;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.ad-label {
+  color: #888;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.ad-content {
   color: #aaa;
+  font-size: 13px;
+  width: 100%;
+}
+
+.ad-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 7px;
 }
 
 .hidden {
-  display: none;
+  display: none !important;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  color: #777;
+  font-size: 12px;
+  border-top: 1px solid #292929;
+  margin-top: 30px;
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: 12px;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>🍩 DONAT PLAYER</header>
+<header>
+  <div class="logo">🍩 DONAT <span>PLAYER</span></div>
+  <div class="subtitle">WATCH • UPLOAD • SHARE</div>
+</header>
 
 <main>
 
-<h3>VIDEO PLAYER</h3>
+<!-- IKLAN ATAS -->
+<div class="ad-box">
+  <div class="ad-label">ADVERTISEMENT</div>
+  <div class="ad-content" id="bannerTop">
+    Tempat iklan kamu
+  </div>
+</div>
 
-<video
-  id="video"
-  controls
-  playsinline
-  preload="metadata">
-</video>
+<h3 class="section-title">▶ VIDEO PLAYER</h3>
 
-<div id="status">Siap memutar video.</div>
+<div class="player-box">
+  <video
+    id="video"
+    controls
+    playsinline
+    preload="metadata">
+  </video>
 
-<h3>UPLOAD VIDEO</h3>
+  <div id="status">Siap memutar video.</div>
+</div>
 
-<input
-  id="key"
-  type="password"
-  placeholder="Masukkan upload key"
-  autocomplete="off"
->
+<!-- IKLAN ADSENSE -->
+<div class="ad-box">
+  <div class="ad-label">ADVERTISEMENT</div>
 
-<button class="secondary" onclick="toggleKey()">
-TAMPILKAN / SEMBUNYIKAN KEY
-</button>
+  <div class="ad-content">
+    <!-- GOOGLE ADSENSE -->
+    <ins class="adsbygoogle"
+      style="display:block"
+      data-ad-client="ca-pub-ISI_ID_ADSENSE"
+      data-ad-slot="ISI_ID_SLOT"
+      data-ad-format="auto"
+      data-full-width-responsive="true">
+    </ins>
+  </div>
+</div>
 
-<input
-  id="file"
-  type="file"
-  accept="video/*"
->
+<!-- UPLOAD -->
+<h3 class="section-title">📤 UPLOAD VIDEO</h3>
 
-<button id="uploadBtn" onclick="uploadVideo()">
-UPLOAD VIDEO
-</button>
+<div class="card">
 
-<div id="shareArea" class="hidden">
+  <label>Upload Key</label>
 
-<h3>LINK VIDEO KAMU</h3>
+  <input
+    id="key"
+    type="password"
+    placeholder="Masukkan upload key"
+    autocomplete="off">
 
-<input id="shareLink" readonly>
+  <button class="secondary" onclick="toggleKey()">
+    TAMPILKAN / SEMBUNYIKAN KEY
+  </button>
 
-<button onclick="copyLink()">
-SALIN LINK VIDEO
-</button>
+  <label class="file-label" for="file">
+    📁 PILIH VIDEO DARI GALERI
+  </label>
 
-<button onclick="shareWhatsApp()">
-BAGIKAN WHATSAPP
-</button>
+  <input
+    id="file"
+    type="file"
+    accept="video/*">
+
+  <div id="fileName" style="color:#aaa;font-size:12px;margin-top:10px">
+    Belum ada video dipilih
+  </div>
+
+  <button id="uploadBtn" onclick="uploadVideo()">
+    UPLOAD VIDEO
+  </button>
 
 </div>
 
-<div class="ad">
-  TEMPAT IKLAN KAMU
-  <p>Advertisement</p>
+<!-- LINK SHARE -->
+<div class="card hidden" id="shareArea">
+
+  <h3>🔗 LINK VIDEO KAMU</h3>
+
+  <input id="shareLink" readonly>
+
+  <button onclick="copyLink()">
+    SALIN LINK VIDEO
+  </button>
+
+  <button class="green" onclick="shareWhatsApp()">
+    BAGIKAN WHATSAPP
+  </button>
+
+</div>
+
+<!-- IKLAN BANNER BAWAH -->
+<div class="ad-box">
+  <div class="ad-label">ADVERTISEMENT</div>
+  <div class="ad-content" id="bannerBottom">
+    Tempat iklan kamu
+  </div>
 </div>
 
 </main>
 
+<footer>
+  🍩 DONAT PLAYER<br>
+  Video Streaming Platform
+</footer>
+
+<!-- ADSENSE SCRIPT -->
+<!-- Aktifkan setelah mengganti ID AdSense -->
+<!--
+<script async
+src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-ISI_ID_ADSENSE"
+crossorigin="anonymous"></script>
+-->
+
 <script>
 
-// CLOUDFLARE WORKER
+// =================================
+// PENGATURAN
+// =================================
+
 const API =
 "https://white-fog-e639.kalipangsukowati.workers.dev";
+
+// GANTI DENGAN LINK GAMBAR IKLAN KAMU
+const BANNER_IMAGE = "";
+
+// GANTI DENGAN LINK TUJUAN IKLAN
+const BANNER_LINK = "";
+
+// =================================
 
 const video = document.getElementById("video");
 const statusBox = document.getElementById("status");
 const keyInput = document.getElementById("key");
 const uploadBtn = document.getElementById("uploadBtn");
+const fileInput = document.getElementById("file");
 
-// SIMPAN KEY DI BROWSER
+// KEY
 keyInput.value =
 localStorage.getItem("donat_upload_key") || "";
 
 keyInput.addEventListener("input", function() {
-  localStorage.setItem(
-    "donat_upload_key",
-    this.value
-  );
+  localStorage.setItem("donat_upload_key", this.value);
 });
 
 // TAMPILKAN KEY
@@ -193,8 +368,17 @@ function toggleKey() {
     keyInput.type === "password" ? "text" : "password";
 }
 
-// FUNGSI MEMUAT VIDEO
+// NAMA FILE
+fileInput.addEventListener("change", function() {
+  const file = this.files[0];
+
+  document.getElementById("fileName").textContent =
+    file ? file.name : "Belum ada video dipilih";
+});
+
+// MEMUTAR VIDEO
 function playVideo(id) {
+
   if (!/^[a-f0-9-]{36}$/i.test(id)) {
     statusBox.textContent = "ID video tidak valid.";
     return;
@@ -204,24 +388,25 @@ function playVideo(id) {
   video.removeAttribute("src");
   video.load();
 
+  statusBox.textContent = "Sedang memuat video...";
+
   video.src = API + "/v/" + encodeURIComponent(id);
   video.load();
 
-  statusBox.textContent = "Memuat video...";
-
   video.onloadedmetadata = function() {
     statusBox.textContent =
-      "Video berhasil dimuat! Tekan Play untuk menonton.";
+      "Video berhasil dimuat. Selamat menonton!";
   };
 
   video.onerror = function() {
     statusBox.textContent =
-      "Video gagal dimuat. Coba buka link video langsung.";
+      "Video gagal dimuat. Periksa link atau koneksi.";
   };
 }
 
-// VIDEO DARI LINK SHARE
+// LINK SHARE
 function loadSharedVideo() {
+
   const params =
     new URLSearchParams(window.location.search);
 
@@ -232,12 +417,10 @@ function loadSharedVideo() {
   }
 }
 
-// UPLOAD VIDEO
+// UPLOAD
 async function uploadVideo() {
 
-  const file =
-    document.getElementById("file").files[0];
-
+  const file = fileInput.files[0];
   const key = keyInput.value.trim();
 
   if (!key) {
@@ -261,6 +444,8 @@ async function uploadVideo() {
   }
 
   uploadBtn.disabled = true;
+  uploadBtn.textContent = "MENGUPLOAD...";
+
   statusBox.textContent = "Sedang mengupload video...";
 
   try {
@@ -286,7 +471,7 @@ async function uploadVideo() {
 
     if (!response.ok) {
       throw new Error(
-        result.message || result.error || "Upload gagal"
+        result.message || result.error || raw
       );
     }
 
@@ -294,8 +479,8 @@ async function uploadVideo() {
       throw new Error("ID video tidak ditemukan");
     }
 
-    // BUAT LINK SHARE
     const shareURL = new URL(window.location.href);
+
     shareURL.search = "";
     shareURL.searchParams.set("v", result.id);
 
@@ -305,13 +490,15 @@ async function uploadVideo() {
     document.getElementById("shareArea")
       .classList.remove("hidden");
 
-    // TAMPILKAN VIDEO
     playVideo(result.id);
 
     statusBox.textContent =
       "UPLOAD BERHASIL! Video sudah tersimpan.";
 
-    document.getElementById("file").value = "";
+    fileInput.value = "";
+
+    document.getElementById("fileName").textContent =
+      "Belum ada video dipilih";
 
   } catch (error) {
 
@@ -319,27 +506,35 @@ async function uploadVideo() {
       "UPLOAD GAGAL: " + error.message;
 
   } finally {
+
     uploadBtn.disabled = false;
+    uploadBtn.textContent = "UPLOAD VIDEO";
+
   }
 }
 
-// COPY LINK
+// SALIN LINK
 async function copyLink() {
 
   const link =
     document.getElementById("shareLink").value;
 
   try {
+
     await navigator.clipboard.writeText(link);
     alert("Link berhasil disalin!");
+
   } catch {
+
     const field = document.getElementById("shareLink");
+
     field.select();
     alert("Silakan salin link secara manual.");
+
   }
 }
 
-// SHARE WHATSAPP
+// WHATSAPP
 function shareWhatsApp() {
 
   const link =
@@ -352,7 +547,54 @@ function shareWhatsApp() {
   );
 }
 
-// JALANKAN SAAT HALAMAN DIBUKA
+// BANNER IKLAN SENDIRI
+function setupBanner(id) {
+
+  if (!BANNER_IMAGE) return;
+
+  const container = document.getElementById(id);
+
+  const img = document.createElement("img");
+  img.src = BANNER_IMAGE;
+  img.alt = "Iklan";
+
+  if (BANNER_LINK) {
+
+    const a = document.createElement("a");
+    a.href = BANNER_LINK;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+
+    a.appendChild(img);
+    container.replaceChildren(a);
+
+  } else {
+
+    container.replaceChildren(img);
+
+  }
+}
+
+setupBanner("bannerTop");
+setupBanner("bannerBottom");
+
+// ADSENSE
+// Aktifkan setelah memasukkan ID AdSense yang benar.
+function loadAdsense() {
+
+  const client = "ca-pub-ISI_ID_ADSENSE";
+
+  if (client === "ca-pub-ISI_ID_ADSENSE") return;
+
+  document.querySelectorAll(".adsbygoogle").forEach(ad => {
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch (error) {
+      console.log("AdSense:", error);
+    }
+  });
+}
+
 loadSharedVideo();
 
 </script>
