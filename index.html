@@ -1,265 +1,246 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta name="profiton-domain-verification" content="febcb4e9aa25299d880c710a5febf921fca775ddb72dfd53f2f0899a8f6cabd0" />
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
 
-<title>DONAT PLAYER</title>
+  <title>DONAT PLAYER</title>
 
-<style>
-* {
-  box-sizing: border-box;
-}
+  <style>
+  * {
+    box-sizing: border-box;
+  }
 
-body {
-  margin: 0;
-  background: #090909;
-  color: white;
-  font-family: Arial, sans-serif;
-}
+  body {
+    margin: 0;
+    background: #090909;
+    color: white;
+    font-family: Arial, sans-serif;
+  }
 
-header {
-  background: #151515;
-  padding: 20px 12px;
-  text-align: center;
-  border-bottom: 2px solid #ed2944;
-}
+  header {
+    background: #151515;
+    padding: 20px 12px;
+    text-align: center;
+    border-bottom: 2px solid #ed2944;
+  }
 
-.logo {
-  font-size: 26px;
-  font-weight: 900;
-}
+  .logo {
+    font-size: 26px;
+    font-weight: 900;
+  }
 
-.logo span {
-  color: #ed2944;
-}
+  .logo span {
+    color: #ed2944;
+  }
 
-.subtitle {
-  color: #999;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-top: 7px;
-}
+  .subtitle {
+    color: #999;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 7px;
+  }
 
-main {
-  max-width: 850px;
-  width: 100%;
-  margin: auto;
-  padding: 15px;
-}
+  main {
+    max-width: 850px;
+    width: 100%;
+    margin: auto;
+    padding: 15px;
+  }
 
-/* TELEGRAM */
+  .telegram-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px;
+    margin: 15px 0;
+    background: #229ED9;
+    color: white;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+  }
 
-.telegram-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-  padding: 14px;
-  margin: 15px 0;
-  background: #229ED9;
-  color: white;
-  border-radius: 9px;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 15px;
-}
+  h3 {
+    font-size: 18px;
+    margin: 23px 0 13px;
+  }
 
-/* HEADING */
+  .player-box,
+  .card {
+    background: #151515;
+    border: 1px solid #303030;
+    border-radius: 13px;
+    padding: 12px;
+    margin-bottom: 18px;
+  }
 
-h3 {
-  font-size: 18px;
-  margin: 23px 0 13px;
-}
+  video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 8px;
+    object-fit: contain;
+  }
 
-/* VIDEO PLAYER */
+  #status {
+    color: #bbb;
+    font-size: 13px;
+    padding: 12px 5px 3px;
+    overflow-wrap: anywhere;
+  }
 
-.player-box,
-.card {
-  background: #151515;
-  border: 1px solid #303030;
-  border-radius: 13px;
-  padding: 12px;
-  margin-bottom: 18px;
-}
+  input {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 9px 0;
+    background: #080808;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+  }
 
-video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #000;
-  border-radius: 8px;
-  object-fit: contain;
-}
+  input:focus {
+    border-color: #ed2944;
+  }
 
-#status {
-  color: #bbb;
-  font-size: 13px;
-  padding: 12px 5px 3px;
-  overflow-wrap: anywhere;
-}
+  button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 9px;
+    border: none;
+    border-radius: 8px;
+    background: #ed2944;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+  }
 
-/* INPUT */
+  button:disabled {
+    opacity: .5;
+  }
 
-input {
-  display: block;
-  width: 100%;
-  padding: 14px;
-  margin: 9px 0;
-  background: #080808;
-  color: white;
-  border: 1px solid #444;
-  border-radius: 8px;
-  outline: none;
-  font-size: 14px;
-}
+  .secondary {
+    background: #292929;
+  }
 
-input:focus {
-  border-color: #ed2944;
-}
+  .green {
+    background: #168b50;
+  }
 
-/* BUTTON */
+  .file-label {
+    display: block;
+    background: #080808;
+    border: 1px dashed #555;
+    padding: 19px 10px;
+    text-align: center;
+    border-radius: 8px;
+    color: #ddd;
+    cursor: pointer;
+    margin-top: 12px;
+    font-size: 14px;
+  }
 
-button {
-  width: 100%;
-  padding: 15px;
-  margin-top: 9px;
-  border: none;
-  border-radius: 8px;
-  background: #ed2944;
-  color: white;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: .5;
-}
-
-.secondary {
-  background: #292929;
-}
-
-.green {
-  background: #168b50;
-}
-
-/* FILE */
-
-.file-label {
-  display: block;
-  background: #080808;
-  border: 1px dashed #555;
-  padding: 19px 10px;
-  text-align: center;
-  border-radius: 8px;
-  color: #ddd;
-  cursor: pointer;
-  margin-top: 12px;
-  font-size: 14px;
-}
-
-#file {
-  display: none;
-}
-
-#fileName {
-  color: #aaa;
-  font-size: 12px;
-  margin-top: 10px;
-  overflow-wrap: anywhere;
-}
-
-.hidden {
-  display: none !important;
-}
-
-/* ADSTERRA BANNER */
-
-.adsterra-banner {
-  width: 100%;
-  min-height: 50px;
-  margin: 20px auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-}
-
-.adsterra-mobile {
-  display: flex;
-}
-
-.adsterra-desktop {
-  display: none;
-}
-
-@media (min-width: 768px) {
-  .adsterra-mobile {
+  #file {
     display: none;
   }
 
-  .adsterra-desktop {
+  #fileName {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .adsterra-banner {
+    width: 100%;
+    min-height: 50px;
+    margin: 20px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .adsterra-mobile {
     display: flex;
   }
-}
 
-/* GALAKSION */
+  .adsterra-desktop {
+    display: none;
+  }
 
-.galaksion-ad {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  min-height: 90px;
-  margin: 20px auto;
-  padding: 15px;
-  background: #191919;
-  border: 1px dashed #ed2944;
-  border-radius: 10px;
-  color: white;
-  text-decoration: none;
-  text-align: center;
-  transition: .2s;
-}
+  @media (min-width: 768px) {
+    .adsterra-mobile {
+      display: none;
+    }
 
-.galaksion-ad:active {
-  transform: scale(.98);
-}
+    .adsterra-desktop {
+      display: flex;
+    }
+  }
 
-.galaksion-label {
-  color: #999;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
+  .galaksion-ad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 90px;
+    margin: 20px auto;
+    padding: 15px;
+    background: #191919;
+    border: 1px dashed #ed2944;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    transition: .2s;
+  }
 
-.galaksion-ad strong {
-  color: #ed2944;
-  font-size: 15px;
-}
+  .galaksion-ad:active {
+    transform: scale(.98);
+  }
 
-.galaksion-ad small {
-  color: #aaa;
-}
+  .galaksion-label {
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
 
-/* FOOTER */
+  .galaksion-ad strong {
+    color: #ed2944;
+    font-size: 15px;
+  }
 
-footer {
-  text-align: center;
-  padding: 25px 10px;
-  margin-top: 25px;
-  border-top: 1px solid #292929;
-  color: #888;
-  font-size: 12px;
-}
-</style>
+  .galaksion-ad small {
+    color: #aaa;
+  }
+
+  footer {
+    text-align: center;
+    padding: 25px 10px;
+    margin-top: 25px;
+    border-top: 1px solid #292929;
+    color: #888;
+    font-size: 12px;
+  }
+  </style>
 </head>
 
 <body>
@@ -271,8 +252,6 @@ footer {
 
 <main>
 
-<!-- JOIN TELEGRAM -->
-
 <a
   class="telegram-btn"
   href="https://t.me/+MdGaM-uYncUxZWFl"
@@ -282,7 +261,6 @@ footer {
 </a>
 
 <!-- ADSTERRA 320x50 HP -->
-
 <div class="adsterra-banner adsterra-mobile">
   <script>
     atOptions = {
@@ -300,7 +278,6 @@ footer {
 </div>
 
 <!-- ADSTERRA 728x90 KOMPUTER -->
-
 <div class="adsterra-banner adsterra-desktop">
   <script>
     atOptions = {
@@ -317,34 +294,22 @@ footer {
   </script>
 </div>
 
-<!-- GALAKSION ADVERTISEMENT -->
-
+<!-- GALAKSION ATAS -->
 <a
   href="https://uplcm.com/4/9797999"
   target="_blank"
   rel="noopener noreferrer"
   class="galaksion-ad">
 
-  <span class="galaksion-label">
-    ADVERTISEMENT
-  </span>
-
-  <strong>
-    🎁 LIHAT PENAWARAN MENARIK
-  </strong>
-
-  <small>
-    Kunjungi sponsor kami
-  </small>
-
+  <span class="galaksion-label">ADVERTISEMENT</span>
+  <strong>🎁 LIHAT PENAWARAN MENARIK</strong>
+  <small>Kunjungi sponsor kami</small>
 </a>
 
 <!-- VIDEO PLAYER -->
-
 <h3>▶ VIDEO PLAYER</h3>
 
 <div class="player-box">
-
   <video
     id="video"
     controls
@@ -357,11 +322,9 @@ footer {
   <div id="status">
     Siap memutar video.
   </div>
-
 </div>
 
 <!-- UPLOAD VIDEO -->
-
 <h3>📤 UPLOAD VIDEO</h3>
 
 <div class="card">
@@ -402,16 +365,11 @@ footer {
 </div>
 
 <!-- LINK VIDEO -->
-
-<div
-  class="card hidden"
-  id="shareArea">
+<div class="card hidden" id="shareArea">
 
   <h3>🔗 LINK VIDEO KAMU</h3>
 
-  <input
-    id="shareLink"
-    readonly>
+  <input id="shareLink" readonly>
 
   <button onclick="copyLink()">
     SALIN LINK VIDEO
@@ -425,29 +383,17 @@ footer {
 
 </div>
 
-<!-- GALAKSION ADVERTISEMENT BAWAH -->
-
+<!-- GALAKSION BAWAH -->
 <a
   href="https://uplcm.com/4/9797999"
   target="_blank"
   rel="noopener noreferrer"
   class="galaksion-ad">
 
-  <span class="galaksion-label">
-    ADVERTISEMENT
-  </span>
-
-  <strong>
-    🎁 KUNJUNGI SPONSOR
-  </strong>
-
-  <small>
-    Lihat penawaran menarik
-  </small>
-
+  <span class="galaksion-label">ADVERTISEMENT</span>
+  <strong>🎁 KUNJUNGI SPONSOR</strong>
+  <small>Lihat penawaran menarik</small>
 </a>
-
-<!-- TELEGRAM BAWAH -->
 
 <a
   class="telegram-btn"
@@ -464,51 +410,84 @@ footer {
   WATCH • UPLOAD • SHARE
 </footer>
 
-<!-- ADSTERRA SOCIAL BAR -->
+<!-- HISTATS COUNTER -->
+<div id="histats_counter"></div>
 
+<!-- HISTATS TRACKING -->
+<script type="text/javascript">
+var _Hasync = _Hasync || [];
+
+_Hasync.push([
+  'Histats.start',
+  '1,5067724,4,1,120,40,00010000'
+]);
+
+_Hasync.push(['Histats.fasi', '1']);
+_Hasync.push(['Histats.track_hits', '']);
+_Hasync.push(['Histats.framed_page', '']);
+
+(function() {
+  var hs = document.createElement('script');
+  hs.type = 'text/javascript';
+  hs.async = true;
+  hs.src = '//s10.histats.com/js15_as.js';
+
+  (document.getElementsByTagName('head')[0] ||
+   document.getElementsByTagName('body')[0])
+   .appendChild(hs);
+})();
+</script>
+
+<noscript>
+  <a href="/" target="_blank">
+    <img
+      src="//sstatic1.histats.com/0.gif?5067724&101"
+      alt="site hit counter"
+      border="0">
+  </a>
+</noscript>
+
+<!-- ADSTERRA SOCIAL BAR -->
 <script
   data-cfasync="false"
   src="https://dcengg.org/14/b61b5030193858ed2af3fb338952c371">
 </script>
 
 <script>
-
 // ==================================
 // PENGATURAN API
 // ==================================
 
 const API =
-"https://white-fog-e639.kalipangsukowati.workers.dev";
+  "https://white-fog-e639.kalipangsukowati.workers.dev";
 
 const video =
-document.getElementById("video");
+  document.getElementById("video");
 
 const statusBox =
-document.getElementById("status");
+  document.getElementById("status");
 
 const keyInput =
-document.getElementById("key");
+  document.getElementById("key");
 
 const uploadBtn =
-document.getElementById("uploadBtn");
+  document.getElementById("uploadBtn");
 
 const fileInput =
-document.getElementById("file");
+  document.getElementById("file");
 
 // ==================================
 // SIMPAN UPLOAD KEY
 // ==================================
 
 keyInput.value =
-localStorage.getItem("donat_upload_key") || "";
+  localStorage.getItem("donat_upload_key") || "";
 
 keyInput.addEventListener("input", function() {
-
   localStorage.setItem(
     "donat_upload_key",
     this.value
   );
-
 });
 
 // ==================================
@@ -516,12 +495,10 @@ keyInput.addEventListener("input", function() {
 // ==================================
 
 function toggleKey() {
-
   keyInput.type =
     keyInput.type === "password"
       ? "text"
       : "password";
-
 }
 
 // ==================================
@@ -529,12 +506,10 @@ function toggleKey() {
 // ==================================
 
 fileInput.addEventListener("change", function() {
-
   const file = this.files[0];
 
   document.getElementById("fileName").textContent =
     file ? file.name : "Belum ada video dipilih";
-
 });
 
 // ==================================
@@ -542,12 +517,9 @@ fileInput.addEventListener("change", function() {
 // ==================================
 
 function playVideo(id) {
-
   if (!/^[a-f0-9-]{36}$/i.test(id)) {
-
     statusBox.textContent =
       "ID video tidak valid.";
-
     return;
   }
 
@@ -564,19 +536,14 @@ function playVideo(id) {
   video.load();
 
   video.onloadedmetadata = function() {
-
     statusBox.textContent =
       "Video berhasil dimuat! Selamat menonton.";
-
   };
 
   video.onerror = function() {
-
     statusBox.textContent =
       "Video gagal dimuat. Periksa koneksi atau link video.";
-
   };
-
 }
 
 // ==================================
@@ -584,7 +551,6 @@ function playVideo(id) {
 // ==================================
 
 function loadSharedVideo() {
-
   const params =
     new URLSearchParams(window.location.search);
 
@@ -593,7 +559,6 @@ function loadSharedVideo() {
   if (id) {
     playVideo(id);
   }
-
 }
 
 // ==================================
@@ -601,9 +566,7 @@ function loadSharedVideo() {
 // ==================================
 
 async function uploadVideo() {
-
   const file = fileInput.files[0];
-
   const key = keyInput.value.trim();
 
   if (!key) {
@@ -627,31 +590,25 @@ async function uploadVideo() {
   }
 
   uploadBtn.disabled = true;
-
-  uploadBtn.textContent =
-    "MENGUPLOAD...";
+  uploadBtn.textContent = "MENGUPLOAD...";
 
   statusBox.textContent =
     "Sedang mengupload video...";
 
   try {
-
     const response = await fetch(
       API + "/upload",
       {
         method: "POST",
-
         headers: {
           "Content-Type": file.type,
           "X-Upload-Key": key
         },
-
         body: file
       }
     );
 
     const raw = await response.text();
-
     let result;
 
     try {
@@ -677,8 +634,6 @@ async function uploadVideo() {
       );
     }
 
-    // BUAT LINK VIDEO
-
     const shareURL =
       new URL(window.location.href);
 
@@ -695,8 +650,6 @@ async function uploadVideo() {
     document.getElementById("shareArea")
       .classList.remove("hidden");
 
-    // PUTAR VIDEO
-
     playVideo(result.id);
 
     statusBox.textContent =
@@ -708,19 +661,13 @@ async function uploadVideo() {
       "Belum ada video dipilih";
 
   } catch (error) {
-
     statusBox.textContent =
       "UPLOAD GAGAL: " + error.message;
 
   } finally {
-
     uploadBtn.disabled = false;
-
-    uploadBtn.textContent =
-      "UPLOAD VIDEO";
-
+    uploadBtn.textContent = "UPLOAD VIDEO";
   }
-
 }
 
 // ==================================
@@ -728,27 +675,20 @@ async function uploadVideo() {
 // ==================================
 
 async function copyLink() {
-
   const link =
     document.getElementById("shareLink").value;
 
   try {
-
     await navigator.clipboard.writeText(link);
-
     alert("Link berhasil disalin!");
 
   } catch {
-
     const field =
       document.getElementById("shareLink");
 
     field.select();
-
     alert("Silakan salin link secara manual.");
-
   }
-
 }
 
 // ==================================
@@ -756,7 +696,6 @@ async function copyLink() {
 // ==================================
 
 function shareWhatsApp() {
-
   const link =
     document.getElementById("shareLink").value;
 
@@ -765,7 +704,6 @@ function shareWhatsApp() {
     encodeURIComponent("Tonton video ini: " + link),
     "_blank"
   );
-
 }
 
 // ==================================
