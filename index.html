@@ -1,246 +1,252 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta name="profiton-domain-verification" content="febcb4e9aa25299d880c710a5febf921fca775ddb72dfd53f2f0899a8f6cabd0" />
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090909">
+<meta name="profiton-domain-verification" content="febcb4e9aa25299d880c710a5febf921fca775ddb72dfd53f2f0899a8f6cabd0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0d">
 
-  <title>DONAT PLAYER</title>
+<title>DONAT PLAYER</title>
 
-  <style>
-  * {
-    box-sizing: border-box;
-  }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-  body {
-    margin: 0;
-    background: #090909;
-    color: white;
-    font-family: Arial, sans-serif;
-  }
+body {
+  margin: 0;
+  background: #0b0b0d;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
 
-  header {
-    background: #151515;
-    padding: 20px 12px;
-    text-align: center;
-    border-bottom: 2px solid #ed2944;
-  }
+header {
+  padding: 25px 15px 22px;
+  text-align: center;
+  background: #111113;
+  border-bottom: 1px solid #292929;
+}
 
-  .logo {
-    font-size: 26px;
-    font-weight: 900;
-  }
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
 
-  .logo span {
-    color: #ed2944;
-  }
+.logo span {
+  color: #ed2944;
+}
 
-  .subtitle {
-    color: #999;
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-top: 7px;
-  }
+.subtitle {
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
 
-  main {
-    max-width: 850px;
-    width: 100%;
-    margin: auto;
-    padding: 15px;
-  }
+main {
+  max-width: 720px;
+  width: 100%;
+  margin: auto;
+  padding: 16px;
+}
 
-  .telegram-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    width: 100%;
-    padding: 14px;
-    margin: 15px 0;
-    background: #229ED9;
-    color: white;
-    border-radius: 9px;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 15px;
-  }
+.section-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 25px 0 12px;
+  color: #eee;
+}
 
-  h3 {
-    font-size: 18px;
-    margin: 23px 0 13px;
-  }
+.card {
+  background: #151517;
+  border: 1px solid #29292d;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 16px;
+}
 
-  .player-box,
-  .card {
-    background: #151515;
-    border: 1px solid #303030;
-    border-radius: 13px;
-    padding: 12px;
-    margin-bottom: 18px;
-  }
+.telegram-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 13px;
+  margin: 12px 0 18px;
+  background: #151a20;
+  color: #e9f5ff;
+  border: 1px solid #283744;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
 
-  video {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #000;
-    border-radius: 8px;
-    object-fit: contain;
-  }
+video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 8px;
+  object-fit: contain;
+}
 
-  #status {
-    color: #bbb;
-    font-size: 13px;
-    padding: 12px 5px 3px;
-    overflow-wrap: anywhere;
-  }
+#status {
+  color: #999;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 12px 3px 2px;
+  overflow-wrap: anywhere;
+}
 
-  input {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    margin: 9px 0;
-    background: #080808;
-    color: white;
-    border: 1px solid #444;
-    border-radius: 8px;
-    outline: none;
-    font-size: 14px;
-  }
+input {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  background: #0c0c0e;
+  color: white;
+  border: 1px solid #353539;
+  border-radius: 7px;
+  outline: none;
+  font-size: 13px;
+}
 
-  input:focus {
-    border-color: #ed2944;
-  }
+input:focus {
+  border-color: #ed2944;
+}
 
-  button {
-    width: 100%;
-    padding: 15px;
-    margin-top: 9px;
-    border: none;
-    border-radius: 8px;
-    background: #ed2944;
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-  }
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: #ed2944;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
 
-  button:disabled {
-    opacity: .5;
-  }
+button:active {
+  transform: scale(.98);
+}
 
-  .secondary {
-    background: #292929;
-  }
+button:disabled {
+  opacity: .5;
+}
 
-  .green {
-    background: #168b50;
-  }
+.secondary {
+  background: #222225;
+  border-color: #38383d;
+  color: #ddd;
+}
 
-  .file-label {
-    display: block;
-    background: #080808;
-    border: 1px dashed #555;
-    padding: 19px 10px;
-    text-align: center;
-    border-radius: 8px;
-    color: #ddd;
-    cursor: pointer;
-    margin-top: 12px;
-    font-size: 14px;
-  }
+.file-label {
+  display: block;
+  padding: 17px 10px;
+  margin-top: 12px;
+  background: #0e0e10;
+  border: 1px dashed #49494f;
+  border-radius: 8px;
+  color: #ddd;
+  text-align: center;
+  font-size: 13px;
+  cursor: pointer;
+}
 
-  #file {
-    display: none;
-  }
+#file {
+  display: none;
+}
 
-  #fileName {
-    color: #aaa;
-    font-size: 12px;
-    margin-top: 10px;
-    overflow-wrap: anywhere;
-  }
+#fileName {
+  color: #888;
+  font-size: 12px;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
 
-  .hidden {
-    display: none !important;
-  }
+.hidden {
+  display: none !important;
+}
 
-  .adsterra-banner {
-    width: 100%;
-    min-height: 50px;
-    margin: 20px auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-  }
+.adsterra-banner {
+  width: 100%;
+  min-height: 50px;
+  margin: 18px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
 
+.adsterra-mobile {
+  display: flex;
+}
+
+.adsterra-desktop {
+  display: none;
+}
+
+@media (min-width: 768px) {
   .adsterra-mobile {
-    display: flex;
+    display: none;
   }
 
   .adsterra-desktop {
-    display: none;
-  }
-
-  @media (min-width: 768px) {
-    .adsterra-mobile {
-      display: none;
-    }
-
-    .adsterra-desktop {
-      display: flex;
-    }
-  }
-
-  .galaksion-ad {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    min-height: 90px;
-    margin: 20px auto;
-    padding: 15px;
-    background: #191919;
-    border: 1px dashed #ed2944;
-    border-radius: 10px;
-    color: white;
-    text-decoration: none;
-    text-align: center;
-    transition: .2s;
   }
+}
 
-  .galaksion-ad:active {
-    transform: scale(.98);
-  }
+.galaksion-ad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 85px;
+  margin: 18px auto;
+  padding: 14px;
+  background: #151517;
+  border: 1px solid #333;
+  border-radius: 9px;
+  color: white;
+  text-decoration: none;
+  text-align: center;
+}
 
-  .galaksion-label {
-    color: #999;
-    font-size: 10px;
-    letter-spacing: 2px;
-  }
+.galaksion-label {
+  color: #777;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
 
-  .galaksion-ad strong {
-    color: #ed2944;
-    font-size: 15px;
-  }
+.galaksion-ad strong {
+  color: #ed2944;
+  font-size: 13px;
+}
 
-  .galaksion-ad small {
-    color: #aaa;
-  }
+.galaksion-ad small {
+  color: #999;
+  font-size: 11px;
+}
 
-  footer {
-    text-align: center;
-    padding: 25px 10px;
-    margin-top: 25px;
-    border-top: 1px solid #292929;
-    color: #888;
-    font-size: 12px;
-  }
-  </style>
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  margin-top: 25px;
+  border-top: 1px solid #292929;
+  color: #777;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+#histats_counter {
+  text-align: center;
+  margin: 15px auto;
+}
+</style>
 </head>
 
 <body>
@@ -252,15 +258,14 @@
 
 <main>
 
-<a
-  class="telegram-btn"
-  href="https://t.me/+MdGaM-uYncUxZWFl"
-  target="_blank"
-  rel="noopener noreferrer">
-  ✈️ JOIN TELEGRAM SEKARANG
+<a class="telegram-btn"
+   href="https://t.me/+MdGaM-uYncUxZWFl"
+   target="_blank"
+   rel="noopener noreferrer">
+   ✈ GABUNG TELEGRAM
 </a>
 
-<!-- ADSTERRA 320x50 HP -->
+<!-- IKLAN HP -->
 <div class="adsterra-banner adsterra-mobile">
   <script>
     atOptions = {
@@ -271,13 +276,12 @@
       'params': {}
     };
   </script>
-  <script
-    data-cfasync="false"
+  <script data-cfasync="false"
     src="https://dcengg.org/22/5b7326fd4c21cee596b29baf5d4402a7">
   </script>
 </div>
 
-<!-- ADSTERRA 728x90 KOMPUTER -->
+<!-- IKLAN DESKTOP -->
 <div class="adsterra-banner adsterra-desktop">
   <script>
     atOptions = {
@@ -288,30 +292,26 @@
       'params': {}
     };
   </script>
-  <script
-    data-cfasync="false"
+  <script data-cfasync="false"
     src="https://dcengg.org/22/4fa0a015d089e13185f1aecfab76d293">
   </script>
 </div>
 
-<!-- GALAKSION ATAS -->
-<a
-  href="https://uplcm.com/4/9797999"
-  target="_blank"
-  rel="noopener noreferrer"
-  class="galaksion-ad">
-
+<!-- SPONSOR -->
+<a href="https://uplcm.com/4/9797999"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="galaksion-ad">
   <span class="galaksion-label">ADVERTISEMENT</span>
   <strong>🎁 LIHAT PENAWARAN MENARIK</strong>
   <small>Kunjungi sponsor kami</small>
 </a>
 
-<!-- VIDEO PLAYER -->
-<h3>▶ VIDEO PLAYER</h3>
+<!-- PLAYER -->
+<div class="section-title">▶ PEMUTAR VIDEO</div>
 
-<div class="player-box">
-  <video
-    id="video"
+<div class="card">
+  <video id="video"
     controls
     controlsList="nodownload"
     playsinline
@@ -319,88 +319,64 @@
     oncontextmenu="return false">
   </video>
 
-  <div id="status">
-    Siap memutar video.
-  </div>
+  <div id="status">Siap memutar video.</div>
 </div>
 
-<!-- UPLOAD VIDEO -->
-<h3>📤 UPLOAD VIDEO</h3>
+<!-- UPLOAD -->
+<div class="section-title">📤 UPLOAD VIDEO</div>
 
 <div class="card">
-
-  <label>Upload Key</label>
-
   <input
     id="key"
     type="password"
     placeholder="Masukkan upload key"
     autocomplete="off">
 
-  <button
-    class="secondary"
-    onclick="toggleKey()">
+  <button class="secondary" onclick="toggleKey()">
     TAMPILKAN / SEMBUNYIKAN KEY
   </button>
 
   <label class="file-label" for="file">
-    📁 PILIH VIDEO DARI GALERI
+    ＋ PILIH VIDEO DARI GALERI
   </label>
 
-  <input
-    id="file"
-    type="file"
-    accept="video/*">
+  <input id="file" type="file" accept="video/*">
 
-  <div id="fileName">
-    Belum ada video dipilih
-  </div>
+  <div id="fileName">Belum ada video dipilih</div>
 
-  <button
-    id="uploadBtn"
-    onclick="uploadVideo()">
+  <button id="uploadBtn" onclick="uploadVideo()">
     UPLOAD VIDEO
   </button>
-
 </div>
 
 <!-- LINK VIDEO -->
 <div class="card hidden" id="shareArea">
-
-  <h3>🔗 LINK VIDEO KAMU</h3>
+  <div class="section-title" style="margin-top:0">
+    🔗 LINK VIDEO
+  </div>
 
   <input id="shareLink" readonly>
 
   <button onclick="copyLink()">
-    SALIN LINK VIDEO
+    SALIN LINK
   </button>
-
-  <button
-    class="green"
-    onclick="shareWhatsApp()">
-    BAGIKAN WHATSAPP
-  </button>
-
 </div>
 
-<!-- GALAKSION BAWAH -->
-<a
-  href="https://uplcm.com/4/9797999"
-  target="_blank"
-  rel="noopener noreferrer"
-  class="galaksion-ad">
-
+<!-- SPONSOR BAWAH -->
+<a href="https://uplcm.com/4/9797999"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="galaksion-ad">
   <span class="galaksion-label">ADVERTISEMENT</span>
   <strong>🎁 KUNJUNGI SPONSOR</strong>
   <small>Lihat penawaran menarik</small>
 </a>
 
-<a
-  class="telegram-btn"
-  href="https://t.me/+MdGaM-uYncUxZWFl"
-  target="_blank"
-  rel="noopener noreferrer">
-  ✈️ GABUNG KOMUNITAS TELEGRAM
+<a class="telegram-btn"
+   href="https://t.me/+MdGaM-uYncUxZWFl"
+   target="_blank"
+   rel="noopener noreferrer">
+   ✈ GABUNG KOMUNITAS TELEGRAM
 </a>
 
 </main>
@@ -410,11 +386,10 @@
   WATCH • UPLOAD • SHARE
 </footer>
 
-<!-- HISTATS COUNTER -->
+<!-- HISTATS -->
 <div id="histats_counter"></div>
 
-<!-- HISTATS TRACKING -->
-<script type="text/javascript">
+<script>
 var _Hasync = _Hasync || [];
 
 _Hasync.push([
@@ -440,71 +415,41 @@ _Hasync.push(['Histats.framed_page', '']);
 
 <noscript>
   <a href="/" target="_blank">
-    <img
-      src="//sstatic1.histats.com/0.gif?5067724&101"
-      alt="site hit counter"
-      border="0">
+    <img src="//sstatic1.histats.com/0.gif?5067724&101"
+         alt="site hit counter" border="0">
   </a>
 </noscript>
 
 <!-- ADSTERRA SOCIAL BAR -->
-<script
-  data-cfasync="false"
+<script data-cfasync="false"
   src="https://dcengg.org/14/b61b5030193858ed2af3fb338952c371">
 </script>
 
 <script>
-// ==================================
-// PENGATURAN API
-// ==================================
-
 const API =
   "https://white-fog-e639.kalipangsukowati.workers.dev";
 
-const video =
-  document.getElementById("video");
+const video = document.getElementById("video");
+const statusBox = document.getElementById("status");
+const keyInput = document.getElementById("key");
+const uploadBtn = document.getElementById("uploadBtn");
+const fileInput = document.getElementById("file");
 
-const statusBox =
-  document.getElementById("status");
-
-const keyInput =
-  document.getElementById("key");
-
-const uploadBtn =
-  document.getElementById("uploadBtn");
-
-const fileInput =
-  document.getElementById("file");
-
-// ==================================
-// SIMPAN UPLOAD KEY
-// ==================================
-
+// SIMPAN KEY
 keyInput.value =
   localStorage.getItem("donat_upload_key") || "";
 
 keyInput.addEventListener("input", function() {
-  localStorage.setItem(
-    "donat_upload_key",
-    this.value
-  );
+  localStorage.setItem("donat_upload_key", this.value);
 });
 
-// ==================================
 // TAMPILKAN KEY
-// ==================================
-
 function toggleKey() {
   keyInput.type =
-    keyInput.type === "password"
-      ? "text"
-      : "password";
+    keyInput.type === "password" ? "text" : "password";
 }
 
-// ==================================
 // PILIH VIDEO
-// ==================================
-
 fileInput.addEventListener("change", function() {
   const file = this.files[0];
 
@@ -512,14 +457,10 @@ fileInput.addEventListener("change", function() {
     file ? file.name : "Belum ada video dipilih";
 });
 
-// ==================================
-// MEMUTAR VIDEO
-// ==================================
-
+// PUTAR VIDEO
 function playVideo(id) {
   if (!/^[a-f0-9-]{36}$/i.test(id)) {
-    statusBox.textContent =
-      "ID video tidak valid.";
+    statusBox.textContent = "ID video tidak valid.";
     return;
   }
 
@@ -527,12 +468,9 @@ function playVideo(id) {
   video.removeAttribute("src");
   video.load();
 
-  statusBox.textContent =
-    "Sedang memuat video...";
+  statusBox.textContent = "Sedang memuat video...";
 
-  video.src =
-    API + "/v/" + encodeURIComponent(id);
-
+  video.src = API + "/v/" + encodeURIComponent(id);
   video.load();
 
   video.onloadedmetadata = function() {
@@ -546,10 +484,7 @@ function playVideo(id) {
   };
 }
 
-// ==================================
-// VIDEO DARI LINK SHARE
-// ==================================
-
+// VIDEO DARI LINK
 function loadSharedVideo() {
   const params =
     new URLSearchParams(window.location.search);
@@ -561,10 +496,7 @@ function loadSharedVideo() {
   }
 }
 
-// ==================================
 // UPLOAD VIDEO
-// ==================================
-
 async function uploadVideo() {
   const file = fileInput.files[0];
   const key = keyInput.value.trim();
@@ -591,22 +523,17 @@ async function uploadVideo() {
 
   uploadBtn.disabled = true;
   uploadBtn.textContent = "MENGUPLOAD...";
-
-  statusBox.textContent =
-    "Sedang mengupload video...";
+  statusBox.textContent = "Sedang mengupload video...";
 
   try {
-    const response = await fetch(
-      API + "/upload",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": file.type,
-          "X-Upload-Key": key
-        },
-        body: file
-      }
-    );
+    const response = await fetch(API + "/upload", {
+      method: "POST",
+      headers: {
+        "Content-Type": file.type,
+        "X-Upload-Key": key
+      },
+      body: file
+    });
 
     const raw = await response.text();
     let result;
@@ -614,35 +541,22 @@ async function uploadVideo() {
     try {
       result = JSON.parse(raw);
     } catch {
-      throw new Error(
-        raw || "Respons server tidak valid"
-      );
+      throw new Error(raw || "Respons server tidak valid");
     }
 
     if (!response.ok) {
       throw new Error(
-        result.message ||
-        result.error ||
-        raw ||
-        "Upload gagal"
+        result.message || result.error || raw || "Upload gagal"
       );
     }
 
     if (!result.id) {
-      throw new Error(
-        "ID video tidak ditemukan"
-      );
+      throw new Error("ID video tidak ditemukan");
     }
 
-    const shareURL =
-      new URL(window.location.href);
-
+    const shareURL = new URL(window.location.href);
     shareURL.search = "";
-
-    shareURL.searchParams.set(
-      "v",
-      result.id
-    );
+    shareURL.searchParams.set("v", result.id);
 
     document.getElementById("shareLink").value =
       shareURL.href;
@@ -656,7 +570,6 @@ async function uploadVideo() {
       "UPLOAD BERHASIL! Video sudah tersimpan.";
 
     fileInput.value = "";
-
     document.getElementById("fileName").textContent =
       "Belum ada video dipilih";
 
@@ -670,10 +583,7 @@ async function uploadVideo() {
   }
 }
 
-// ==================================
-// COPY LINK
-// ==================================
-
+// SALIN LINK
 async function copyLink() {
   const link =
     document.getElementById("shareLink").value;
@@ -683,36 +593,15 @@ async function copyLink() {
     alert("Link berhasil disalin!");
 
   } catch {
-    const field =
-      document.getElementById("shareLink");
-
+    const field = document.getElementById("shareLink");
     field.select();
     alert("Silakan salin link secara manual.");
   }
 }
 
-// ==================================
-// WHATSAPP
-// ==================================
-
-function shareWhatsApp() {
-  const link =
-    document.getElementById("shareLink").value;
-
-  window.open(
-    "https://wa.me/?text=" +
-    encodeURIComponent("Tonton video ini: " + link),
-    "_blank"
-  );
-}
-
-// ==================================
-// JALANKAN SAAT WEBSITE DIBUKA
-// ==================================
-
+// JALANKAN SAAT DIBUKA
 loadSharedVideo();
-
 </script>
 
 </body>
-</html>
+  </html>
