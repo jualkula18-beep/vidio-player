@@ -9,9 +9,7 @@
 <title>DONAT PLAYER</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -33,9 +31,7 @@ header {
   letter-spacing: 1px;
 }
 
-.logo span {
-  color: #ed2944;
-}
+.logo span { color: #ed2944; }
 
 .subtitle {
   color: #777;
@@ -66,30 +62,45 @@ main {
   margin-bottom: 16px;
 }
 
-/* TELEGRAM */
-.telegram-icon {
+/* TOMBOL SOSIAL */
+.social-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px auto 18px;
+}
+
+.social-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  width: fit-content;
-  padding: 11px 20px;
-  margin: 12px auto 18px;
-  background: #229ED9;
+  gap: 7px;
+  flex: 1;
+  max-width: 190px;
+  padding: 12px 8px;
   color: white;
   border-radius: 8px;
   text-decoration: none;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: .5px;
+  letter-spacing: .3px;
   transition: .2s;
 }
 
-.telegram-icon:active {
+.social-btn:active {
   transform: scale(.96);
 }
 
-/* VIDEO PLAYER */
+.telegram-btn { background: #229ED9; }
+.whatsapp-btn { background: #20b95a; }
+
+.social-btn svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+/* VIDEO */
 video {
   display: block;
   width: 100%;
@@ -107,7 +118,7 @@ video {
   overflow-wrap: anywhere;
 }
 
-/* DOWNLOAD BUTTON */
+/* TOMBOL DOWNLOAD */
 .fake-download {
   display: block;
   width: 100%;
@@ -121,12 +132,9 @@ video {
   font-size: 13px;
   font-weight: 700;
   letter-spacing: .5px;
-  transition: .2s;
 }
 
-.fake-download:active {
-  transform: scale(.98);
-}
+.fake-download:active { transform: scale(.98); }
 
 /* INPUT */
 input {
@@ -142,11 +150,8 @@ input {
   font-size: 13px;
 }
 
-input:focus {
-  border-color: #ed2944;
-}
+input:focus { border-color: #ed2944; }
 
-/* BUTTON */
 button {
   width: 100%;
   padding: 13px;
@@ -160,13 +165,8 @@ button {
   cursor: pointer;
 }
 
-button:active {
-  transform: scale(.98);
-}
-
-button:disabled {
-  opacity: .5;
-}
+button:active { transform: scale(.98); }
+button:disabled { opacity: .5; }
 
 .secondary {
   background: #222225;
@@ -174,7 +174,6 @@ button:disabled {
   color: #ddd;
 }
 
-/* FILE */
 .file-label {
   display: block;
   padding: 17px 10px;
@@ -188,9 +187,7 @@ button:disabled {
   cursor: pointer;
 }
 
-#file {
-  display: none;
-}
+#file { display: none; }
 
 #fileName {
   color: #888;
@@ -199,11 +196,9 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
-.hidden {
-  display: none !important;
-}
+.hidden { display: none !important; }
 
-/* ADSTERRA BANNER */
+/* IKLAN BANNER */
 .adsterra-banner {
   width: 100%;
   min-height: 50px;
@@ -214,25 +209,15 @@ button:disabled {
   overflow: hidden;
 }
 
-.adsterra-mobile {
-  display: flex;
-}
-
-.adsterra-desktop {
-  display: none;
-}
+.adsterra-mobile { display: flex; }
+.adsterra-desktop { display: none; }
 
 @media (min-width: 768px) {
-  .adsterra-mobile {
-    display: none;
-  }
-
-  .adsterra-desktop {
-    display: flex;
-  }
+  .adsterra-mobile { display: none; }
+  .adsterra-desktop { display: flex; }
 }
 
-/* GALAKSION */
+/* SPONSOR */
 .galaksion-ad {
   display: flex;
   flex-direction: column;
@@ -267,7 +252,6 @@ button:disabled {
   font-size: 11px;
 }
 
-/* FOOTER */
 footer {
   text-align: center;
   padding: 25px 10px;
@@ -294,18 +278,32 @@ footer {
 
 <main>
 
-<!-- TELEGRAM ATAS -->
-<a class="telegram-icon"
-   href="https://t.me/+MdGaM-uYncUxZWFl"
-   target="_blank"
-   rel="noopener noreferrer">
-  <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
-    <path d="M21.9 4.2 18.6 20c-.2 1.1-.8 1.4-1.7.9l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-8c.4-.3-.1-.5-.6-.2L6.5 14.1 1.9 12.7c-1-.3-1-1 .2-1.5L20.2 4c.8-.3 1.5.2 1.7.2z"/>
-  </svg>
-  <span>JOIN FREE</span>
-</a>
+<!-- SOSIAL MEDIA ATAS -->
+<div class="social-row">
 
-<!-- PLAYER VIDEO -->
+  <a class="social-btn telegram-btn"
+     href="https://t.me/+MdGaM-uYncUxZWFl"
+     target="_blank"
+     rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M21.9 4.2 18.6 20c-.2 1.1-.8 1.4-1.7.9l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-8c.4-.3-.1-.5-.6-.2L6.5 14.1 1.9 12.7c-1-.3-1-1 .2-1.5L20.2 4c.8-.3 1.5.2 1.7.2z"/>
+    </svg>
+    JOIN TELEGRAM
+  </a>
+
+  <a class="social-btn whatsapp-btn"
+     href="https://whatsapp.com/channel/0029VbDG16g0lwgkSd0MZB3H"
+     target="_blank"
+     rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-2.9-.4-4.1-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.4l.4-.5c.1-.1.2-.2.2-.4.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 3.9 3.5.5.2.9.4 1.2.4.5.2 1 .2 1.4.1.4-.1 1.5-.6 1.7-1.1.2-.5.2-1 .1-1.1 0-.1-.2-.2-.4-.3z"/>
+    </svg>
+    SALURAN WA
+  </a>
+
+</div>
+
+<!-- PLAYER -->
 <div class="section-title">▶ PEMUTAR VIDEO</div>
 
 <div class="card">
@@ -319,7 +317,6 @@ footer {
 
   <div id="status">Siap memutar video.</div>
 
-  <!-- TOMBOL DOWNLOAD / LINK SPONSOR -->
   <a class="fake-download"
      href="https://uplcm.com/4/9797999"
      target="_blank"
@@ -405,9 +402,7 @@ footer {
 
   <input id="shareLink" readonly>
 
-  <button onclick="copyLink()">
-    SALIN LINK
-  </button>
+  <button onclick="copyLink()">SALIN LINK</button>
 </div>
 
 <!-- SPONSOR BAWAH -->
@@ -420,16 +415,30 @@ footer {
   <small>Lihat penawaran menarik</small>
 </a>
 
-<!-- TELEGRAM BAWAH -->
-<a class="telegram-icon"
-   href="https://t.me/+MdGaM-uYncUxZWFl"
-   target="_blank"
-   rel="noopener noreferrer">
-  <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
-    <path d="M21.9 4.2 18.6 20c-.2 1.1-.8 1.4-1.7.9l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-8c.4-.3-.1-.5-.6-.2L6.5 14.1 1.9 12.7c-1-.3-1-1 .2-1.5L20.2 4c.8-.3 1.5.2 1.7.2z"/>
-  </svg>
-  <span>JOIN FREE</span>
-</a>
+<!-- SOSIAL MEDIA BAWAH -->
+<div class="social-row">
+
+  <a class="social-btn telegram-btn"
+     href="https://t.me/+MdGaM-uYncUxZWFl"
+     target="_blank"
+     rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M21.9 4.2 18.6 20c-.2 1.1-.8 1.4-1.7.9l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-8c.4-.3-.1-.5-.6-.2L6.5 14.1 1.9 12.7c-1-.3-1-1 .2-1.5L20.2 4c.8-.3 1.5.2 1.7.2z"/>
+    </svg>
+    JOIN TELEGRAM
+  </a>
+
+  <a class="social-btn whatsapp-btn"
+     href="https://whatsapp.com/channel/0029VbDG16g0lwgkSd0MZB3H"
+     target="_blank"
+     rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-2.9-.4-4.1-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.4l.4-.5c.1-.1.2-.2.2-.4.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 3.9 3.5.5.2.9.4 1.2.4.5.2 1 .2 1.4.1.4-.1 1.5-.6 1.7-1.1.2-.5.2-1 .1-1.1 0-.1-.2-.2-.4-.3z"/>
+    </svg>
+    SALURAN WA
+  </a>
+
+</div>
 
 </main>
 
@@ -472,7 +481,7 @@ _Hasync.push(['Histats.framed_page', '']);
   </a>
 </noscript>
 
-<!-- ADSTERRA SOCIAL BAR TERBARU -->
+<!-- ADSTERRA SOCIAL BAR -->
 <script data-cfasync="false"
   src="https://4xfreedom.com/1/a076a4fcd66edffdb76bd3117594712c">
 </script>
@@ -543,9 +552,7 @@ function loadSharedVideo() {
 
   const id = params.get("v");
 
-  if (id) {
-    playVideo(id);
-  }
+  if (id) playVideo(id);
 }
 
 // UPLOAD VIDEO
