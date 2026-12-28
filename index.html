@@ -5,10 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f4f8ff">
-<meta name="description" content="DONAT PLAYER - Platform streaming video.">
+<meta name="description" content="DONAT PLAYER - Platform Streaming Video">
 <title>DONAT PLAYER</title>
 
-<!-- WPadMngr Ads -->
+<!-- WPADMGR ADS -->
 <script async src="https://js.wpadmngr.com/static/adManager.js" data-admpid="477711"></script>
 
 <style>
@@ -82,6 +82,7 @@ h3{
 .whatsapp{background:#20b96b}
 
 .video-box{
+  position:relative;
   background:#000;
   border-radius:13px;
   overflow:hidden;
@@ -94,30 +95,34 @@ video{
   background:#000;
 }
 
+.play-gate{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,.35);
+  z-index:2;
+}
+
+.play-gate button{
+  width:auto;
+  min-width:150px;
+  padding:15px 24px;
+  border:0;
+  border-radius:30px;
+  background:#2878e8;
+  color:#fff;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
 .status{
   font-size:12px;
   color:#718096;
   text-align:center;
   margin-top:12px;
-}
-
-.affiliate{
-  display:block;
-  background:linear-gradient(135deg,#ff4d75,#ff784e);
-  color:#fff;
-  text-decoration:none;
-  text-align:center;
-  padding:15px;
-  border-radius:12px;
-  font-size:15px;
-  font-weight:bold;
-}
-
-.affiliate small{
-  display:block;
-  font-size:11px;
-  margin-top:5px;
-  opacity:.9;
 }
 
 input[type="password"],
@@ -194,29 +199,22 @@ footer{
     <div class="video-box">
       <video
         id="video"
-        controls
-        controlsList="nodownload"
         playsinline
         preload="metadata"
+        controlsList="nodownload"
         oncontextmenu="return false">
       </video>
+
+      <div class="play-gate" id="playGate">
+        <button type="button" onclick="startWatching()">
+          ▶ PLAY VIDEO
+        </button>
+      </div>
     </div>
 
     <div class="status" id="status">
-      Siap memutar video.
+      Tekan Play untuk mulai menonton.
     </div>
-  </section>
-
-  <!-- TIKTOK AFFILIATE RANDOM -->
-  <section class="card">
-    <a class="affiliate"
-       id="tiktokAffiliate"
-       href="https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/"
-       target="_blank"
-       rel="nofollow sponsored noopener">
-      🛍️ KUNJUNGI PRODUK TIKTOK
-      <small>Temukan produk menarik di TikTok</small>
-    </a>
   </section>
 
   <!-- UPLOAD VIDEO -->
@@ -239,10 +237,11 @@ footer{
 
     <div class="status" id="uploadStatus"></div>
 
-    <button class="secondary"
-            id="copyBtn"
-            onclick="copyLink()"
-            style="display:none">
+    <button
+      class="secondary"
+      id="copyBtn"
+      onclick="copyLink()"
+      style="display:none">
       Salin Link Video
     </button>
   </section>
@@ -260,10 +259,13 @@ const API =
 const video = document.getElementById("video");
 const statusText = document.getElementById("status");
 const keyInput = document.getElementById("key");
+const playGate = document.getElementById("playGate");
 
 let shareLink = "";
+let affiliateOpened = false;
+let lastTikTokIndex = -1;
 
-// TIKTOK AFFILIATE RANDOM
+// DAFTAR TIKTOK AFFILIATE
 const tiktokLinks = [
   "https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/",
   "https://vt.tokopedia.com/t/ZS9a7LHts1Jq3-AAesV/",
@@ -271,25 +273,50 @@ const tiktokLinks = [
   "https://vt.tokopedia.com/t/ZS9mJArNHsGdE-KxtEe/"
 ];
 
-let lastTikTokIndex = -1;
-
-document.getElementById("tiktokAffiliate")
-.addEventListener("click", function(event) {
-  let randomIndex;
+// PILIH LINK ACAK TANPA PENGULANGAN BERTURUTAN
+function getRandomTikTok() {
+  let index;
 
   do {
-    randomIndex = Math.floor(
-      Math.random() * tiktokLinks.length
-    );
+    index = Math.floor(Math.random() * tiktokLinks.length);
   } while (
     tiktokLinks.length > 1 &&
-    randomIndex === lastTikTokIndex
+    index === lastTikTokIndex
   );
 
-  lastTikTokIndex = randomIndex;
+  lastTikTokIndex = index;
+  return tiktokLinks[index];
+}
 
-  this.href = tiktokLinks[randomIndex];
-});
+// KLIK PLAY: BUKA TIKTOK DAN PUTAR VIDEO
+function startWatching() {
+  if (!video.src) {
+    statusText.textContent = "Video belum tersedia.";
+    return;
+  }
+
+  if (!affiliateOpened) {
+    const affiliateLink = getRandomTikTok();
+
+    // Membuka affiliate di tab baru
+    window.open(
+      affiliateLink,
+      "_blank",
+      "noopener"
+    );
+
+    affiliateOpened = true;
+  }
+
+  playGate.style.display = "none";
+  video.controls = true;
+
+  video.play().catch(() => {
+    playGate.style.display = "flex";
+    statusText.textContent =
+      "Tekan Play sekali lagi untuk memutar video.";
+  });
+}
 
 // SIMPAN UPLOAD KEY
 keyInput.value =
@@ -302,32 +329,37 @@ keyInput.addEventListener("input", () => {
   );
 });
 
-// MEMUAT VIDEO DARI URL
+// MEMUAT VIDEO DARI URL ?v=
 function loadVideo() {
   const id =
-  new URLSearchParams(location.search).get("v");
+    new URLSearchParams(location.search).get("v");
 
-  if (!id) return;
+  if (!id) {
+    statusText.textContent =
+      "Belum ada video. Upload video terlebih dahulu.";
+    return;
+  }
 
   if (!/^[a-f0-9-]{36}$/i.test(id)) {
-    statusText.textContent =
-    "ID video tidak valid.";
+    statusText.textContent = "ID video tidak valid.";
     return;
   }
 
   video.src = API + "/v/" + id;
+  video.controls = false;
+  playGate.style.display = "flex";
+
   statusText.textContent =
-  "Video siap diputar.";
+    "Video siap. Tekan Play untuk menonton.";
 }
 
 video.addEventListener("error", () => {
   statusText.textContent =
-  "Video gagal dimuat. Periksa koneksi atau link video.";
+    "Video gagal dimuat. Periksa koneksi atau link video.";
 });
 
 video.addEventListener("playing", () => {
-  statusText.textContent =
-  "Video sedang diputar.";
+  statusText.textContent = "Video sedang diputar.";
 });
 
 video.addEventListener("pause", () => {
@@ -339,14 +371,10 @@ video.addEventListener("pause", () => {
 // UPLOAD VIDEO
 async function uploadVideo() {
   const key = keyInput.value.trim();
-  const file =
-  document.getElementById("file").files[0];
-
-  const btn =
-  document.getElementById("uploadBtn");
-
+  const file = document.getElementById("file").files[0];
+  const btn = document.getElementById("uploadBtn");
   const uploadStatus =
-  document.getElementById("uploadStatus");
+    document.getElementById("uploadStatus");
 
   if (!key) {
     alert("Masukkan Upload Key terlebih dahulu.");
@@ -370,52 +398,50 @@ async function uploadVideo() {
 
   btn.disabled = true;
   btn.textContent = "Mengupload...";
-
   uploadStatus.textContent =
-  "Mohon tunggu, video sedang diupload.";
+    "Mohon tunggu, video sedang diupload.";
 
   try {
-    const response = await fetch(
-      API + "/upload",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type":
+    const response = await fetch(API + "/upload", {
+      method: "POST",
+      headers: {
+        "Content-Type":
           file.type || "application/octet-stream",
-          "X-Upload-Key": key
-        },
-        body: file
-      }
-    );
+        "X-Upload-Key": key
+      },
+      body: file
+    });
 
     const result = await response.json();
 
     if (!response.ok || !result.id) {
-      throw new Error(
-        result.error || "Upload gagal."
-      );
+      throw new Error(result.error || "Upload gagal.");
     }
 
     shareLink =
-    location.origin +
-    location.pathname +
-    "?v=" +
-    result.id;
+      location.origin +
+      location.pathname +
+      "?v=" +
+      result.id;
 
     video.src = API + "/v/" + result.id;
+    video.controls = false;
+    video.load();
+
+    playGate.style.display = "flex";
+    affiliateOpened = false;
 
     statusText.textContent =
-    "Video berhasil diupload.";
+      "Video berhasil diupload. Tekan Play untuk menonton.";
 
-    uploadStatus.textContent =
-    "Upload berhasil!";
+    uploadStatus.textContent = "Upload berhasil!";
 
     document.getElementById("copyBtn")
-    .style.display = "block";
+      .style.display = "block";
 
   } catch (error) {
     uploadStatus.textContent =
-    "Gagal: " + error.message;
+      "Gagal: " + error.message;
 
   } finally {
     btn.disabled = false;
@@ -428,12 +454,8 @@ async function copyLink() {
   if (!shareLink) return;
 
   try {
-    await navigator.clipboard.writeText(
-      shareLink
-    );
-
+    await navigator.clipboard.writeText(shareLink);
     alert("Link video berhasil disalin!");
-
   } catch (error) {
     prompt("Salin link video ini:", shareLink);
   }
