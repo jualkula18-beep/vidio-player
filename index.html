@@ -8,9 +8,6 @@
 <meta name="description" content="DONAT PLAYER - Platform Streaming Video">
 <title>DONAT PLAYER</title>
 
-<!-- WPADMGR ADS TETAP AKTIF -->
-<script async src="https://js.wpadmngr.com/static/adManager.js" data-admpid="477711"></script>
-
 <style>
 *{box-sizing:border-box}
 
@@ -142,13 +139,12 @@ button:disabled{
   margin-top:8px;
 }
 
-.chrome-button{
+.chrome-button,
+.full-video-button{
   display:block;
   width:100%;
   margin-top:10px;
   padding:13px;
-  background:#eaf2ff;
-  color:#2878e8;
   text-align:center;
   text-decoration:none;
   border-radius:10px;
@@ -156,18 +152,14 @@ button:disabled{
   font-weight:bold;
 }
 
+.chrome-button{
+  background:#eaf2ff;
+  color:#2878e8;
+}
+
 .full-video-button{
-  display:block;
-  width:100%;
-  margin-top:12px;
-  padding:13px;
   background:#2878e8;
   color:#fff;
-  text-align:center;
-  text-decoration:none;
-  border-radius:10px;
-  font-size:14px;
-  font-weight:bold;
 }
 
 footer{
@@ -188,73 +180,73 @@ footer{
 
 <main class="container">
 
-  <section class="card">
-    <h3>▶ Pemutar Video</h3>
+<section class="card">
+  <h3>▶ Pemutar Video</h3>
 
-    <div class="video-box">
-      <video
-        id="video"
-        playsinline
-        webkit-playsinline
-        preload="metadata"
-        controlsList="nodownload nofullscreen"
-        oncontextmenu="return false">
-      </video>
+  <div class="video-box">
+    <video
+      id="video"
+      playsinline
+      webkit-playsinline
+      preload="metadata"
+      controlsList="nodownload"
+      oncontextmenu="return false">
+    </video>
 
-      <div class="play-gate" id="playGate">
-        <button type="button" onclick="startWatching()">
-          ▶ PLAY VIDEO
-        </button>
-      </div>
+    <div class="play-gate" id="playGate">
+      <button type="button" onclick="startWatching()">
+        ▶ PLAY VIDEO
+      </button>
     </div>
+  </div>
 
-    <div class="status" id="status">
-      Tekan Play untuk mulai menonton.
-    </div>
+  <div class="status" id="status">
+    Tekan Play untuk mulai menonton.
+  </div>
 
-    <a
-      class="chrome-button"
-      href="#"
-      onclick="openInChrome(); return false;">
-      🌐 Buka di Google Chrome
-    </a>
+  <a
+    class="chrome-button"
+    href="#"
+    onclick="openInChrome();return false;">
+    🌐 Buka di Google Chrome
+  </a>
 
-    <a
-      class="full-video-button"
-      href="https://vdzy.online"
-      target="_blank"
-      rel="noopener noreferrer">
-      🔗 CEK FULL VIDEO
-    </a>
-  </section>
+  <a
+    class="full-video-button"
+    href="https://vdzy.online"
+    target="_blank"
+    rel="noopener noreferrer">
+    🔗 CEK FULL VIDEO
+  </a>
+</section>
 
-  <section class="card">
-    <h3>📤 Upload Video</h3>
+<section class="card">
+  <h3>📤 Upload Video</h3>
 
-    <input
-      type="password"
-      id="key"
-      placeholder="Masukkan Upload Key">
+  <input
+    type="password"
+    id="key"
+    placeholder="Masukkan Upload Key">
 
-    <input
-      type="file"
-      id="file"
-      accept="video/*">
+  <input
+    type="file"
+    id="file"
+    accept="video/*">
 
-    <button id="uploadBtn" onclick="uploadVideo()">
-      Upload Video
-    </button>
+  <button id="uploadBtn" onclick="uploadVideo()">
+    Upload Video
+  </button>
 
-    <div class="status" id="uploadStatus"></div>
+  <div class="status" id="uploadStatus"></div>
 
-    <button
-      class="secondary"
-      id="copyBtn"
-      onclick="copyLink()"
-      style="display:none">
-      Salin Link Video
-    </button>
-  </section>
+  <button
+    class="secondary"
+    id="copyBtn"
+    onclick="copyLink()"
+    style="display:none">
+    Salin Link Video
+  </button>
+</section>
 
 </main>
 
@@ -272,8 +264,24 @@ const keyInput = document.getElementById("key");
 const playGate = document.getElementById("playGate");
 
 let shareLink = "";
+let adsLoaded = false;
 
-// PUTAR VIDEO LANGSUNG TANPA ADSTERRA DAN TIKTOK
+// MUAT IKLAN SETELAH VIDEO BENAR-BENAR MULAI DIPUTAR
+function loadAdsAfterPlayback(){
+
+  if(adsLoaded) return;
+
+  adsLoaded = true;
+
+  const ads = document.createElement("script");
+  ads.async = true;
+  ads.src = "https://js.wpadmngr.com/static/adManager.js";
+  ads.setAttribute("data-admpid","477711");
+
+  document.head.appendChild(ads);
+}
+
+// PLAY VIDEO LANGSUNG
 function startWatching(){
 
   if(!video.src){
@@ -281,30 +289,50 @@ function startWatching(){
     return;
   }
 
-  playGate.style.display = "none";
-  video.controls = true;
+  statusText.textContent = "Memuat video...";
 
-  video.play().catch(() => {
-    playGate.style.display = "flex";
-    statusText.textContent =
-      "Video belum bisa diputar. Tekan PLAY lagi atau buka di Chrome.";
-  });
+  video.controls = true;
+  playGate.style.display = "none";
+
+  const playPromise = video.play();
+
+  if(playPromise !== undefined){
+
+    playPromise.catch(() => {
+
+      playGate.style.display = "flex";
+      statusText.textContent =
+        "Belum berhasil diputar. Coba lagi atau buka di Chrome.";
+
+    });
+
+  }
 }
 
-// BUKA GOOGLE CHROME ANDROID
+// GOOGLE CHROME ANDROID
 function openInChrome(){
 
   const current = new URL(location.href);
 
-  const chromeIntent =
+  const destination =
+    "https://" +
+    current.host +
+    current.pathname +
+    current.search +
+    current.hash;
+
+  const intent =
     "intent://" +
     current.host +
     current.pathname +
     current.search +
     current.hash +
-    "#Intent;scheme=https;package=com.android.chrome;end";
+    "#Intent;scheme=https;package=com.android.chrome;" +
+    "S.browser_fallback_url=" +
+    encodeURIComponent(destination) +
+    ";end";
 
-  window.location.href = chromeIntent;
+  window.location.href = intent;
 }
 
 // SIMPAN UPLOAD KEY
@@ -318,7 +346,7 @@ keyInput.addEventListener("input", () => {
   );
 });
 
-// MEMUAT VIDEO DARI URL ?v=
+// MEMUAT VIDEO
 function loadVideo(){
 
   const id =
@@ -343,19 +371,31 @@ function loadVideo(){
     "Video siap. Tekan Play untuk menonton.";
 }
 
-video.addEventListener("error", () => {
-  statusText.textContent =
-    "Video gagal dimuat. Periksa koneksi atau link video.";
-});
-
+// EVENT VIDEO
 video.addEventListener("playing", () => {
+
   statusText.textContent = "Video sedang diputar.";
+
+  // Iklan dimuat setelah pemutaran dimulai
+  loadAdsAfterPlayback();
+
 });
 
 video.addEventListener("pause", () => {
+
   if(!video.ended && video.currentTime > 0){
     statusText.textContent = "Video dijeda.";
   }
+
+});
+
+video.addEventListener("error", () => {
+
+  playGate.style.display = "flex";
+
+  statusText.textContent =
+    "Video gagal dimuat. Periksa koneksi atau link video.";
+
 });
 
 // UPLOAD VIDEO
@@ -417,9 +457,9 @@ async function uploadVideo(){
       result.id;
 
     video.src = API + "/v/" + result.id;
-    video.controls = false;
     video.load();
 
+    video.controls = false;
     playGate.style.display = "flex";
 
     statusText.textContent =
@@ -449,10 +489,14 @@ async function copyLink(){
   if(!shareLink) return;
 
   try{
+
     await navigator.clipboard.writeText(shareLink);
     alert("Link video berhasil disalin!");
+
   }catch(error){
+
     prompt("Salin link video ini:", shareLink);
+
   }
 
 }
