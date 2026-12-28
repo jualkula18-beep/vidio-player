@@ -39,6 +39,16 @@ header{
   margin:auto;
   padding:16px;
 }
+.ad-slot{
+  width:300px;
+  max-width:100%;
+  min-height:100px;
+  margin:0 auto 16px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
 .join-buttons{
   display:flex;
   gap:10px;
@@ -172,6 +182,11 @@ footer{
   <div class="subtitle">Platform Streaming Video</div>
 </header>
 
+<!-- IKLAN ADILLA ATAS -->
+<div class="ad-slot">
+  <script async src="https://js.wpadmngr.com/static/adManager.js" data-admpid="477821"></script>
+</div>
+
 <main class="container">
 
   <!-- TOMBOL JOIN -->
@@ -232,6 +247,11 @@ footer{
     </a>
   </section>
 
+  <!-- IKLAN ADILLA BAWAH -->
+  <div class="ad-slot">
+    <script async src="https://js.wpadmngr.com/static/adManager.js" data-admpid="477821"></script>
+  </div>
+
   <!-- UPLOAD VIDEO -->
   <section class="card">
     <h3>📤 Upload Video</h3>
@@ -278,22 +298,6 @@ const keyInput = document.getElementById("key");
 const playGate = document.getElementById("playGate");
 
 let shareLink = "";
-let adsLoaded = false;
-
-// SATU IKLAN WPADMGR BARU: 477813
-function loadAdsAfterPlayback(){
-
-  if(adsLoaded) return;
-
-  adsLoaded = true;
-
-  const ads = document.createElement("script");
-  ads.async = true;
-  ads.src = "https://js.wpadmngr.com/static/adManager.js";
-  ads.setAttribute("data-admpid","477813");
-
-  document.head.appendChild(ads);
-}
 
 // LINK AFFILIATE BERGANTIAN
 const affiliateLinks = [
@@ -315,7 +319,7 @@ document.getElementById("whatsappButton")
 
 });
 
-// PLAY VIDEO LANGSUNG
+// PLAY VIDEO
 function startWatching(){
 
   if(!video.src){
@@ -393,8 +397,6 @@ function loadVideo(){
 video.addEventListener("playing", () => {
 
   statusText.textContent = "Video sedang diputar.";
-
-  loadAdsAfterPlayback();
 
 });
 
