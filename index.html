@@ -134,21 +134,6 @@ video::-webkit-media-controls-overflow-button{
   color:#718096;
   text-align:center;
   margin-top:12px;
-  line-height:1.6;
-}
-
-.chrome-button{
-  display:block;
-  width:100%;
-  margin-top:10px;
-  padding:13px;
-  background:#eaf2ff;
-  color:#2878e8;
-  text-align:center;
-  text-decoration:none;
-  border-radius:10px;
-  font-size:14px;
-  font-weight:bold;
 }
 
 input[type="password"],
@@ -182,6 +167,20 @@ button:disabled{
   background:#eaf2ff;
   color:#2878e8;
   margin-top:8px;
+}
+
+.chrome-button{
+  display:block;
+  width:100%;
+  margin-top:10px;
+  padding:13px;
+  background:#eaf2ff;
+  color:#2878e8;
+  text-align:center;
+  text-decoration:none;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:bold;
 }
 
 footer{
@@ -243,10 +242,9 @@ footer{
 
     <a
       class="chrome-button"
-      href="https://www.google.com/chrome/"
-      target="_blank"
-      rel="noopener">
-      🌐 Buka Chrome jika video bermasalah
+      href="#"
+      onclick="openInChrome(); return false;">
+      🌐 Buka di Google Chrome
     </a>
 
     <a
@@ -318,57 +316,17 @@ const adsterraLink =
 
 let shareLink = "";
 let playClickCount = 0;
-let lastTikTokIndex = -1;
 
-// TIKTOK AFFILIATE
-const tiktokLinks = [
-  "https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/",
-  "https://vt.tokopedia.com/t/ZS9a7LHts1Jq3-AAesV/",
-  "https://vt.tokopedia.com/t/ZS9aQhLV5WpkY-uk3SH/",
-  "https://vt.tokopedia.com/t/ZS9mJArNHsGdE-KxtEe/"
-];
-
-// PILIH LINK ACAK
-function getRandomTikTok() {
-  let index;
-
-  do {
-    index = Math.floor(Math.random() * tiktokLinks.length);
-  } while (
-    tiktokLinks.length > 1 &&
-    index === lastTikTokIndex
-  );
-
-  lastTikTokIndex = index;
-  return tiktokLinks[index];
-}
-
-// URUTAN: TIKTOK → ADSTERRA → VIDEO
+// KLIK PERTAMA ADSTERRA, KLIK KEDUA PUTAR VIDEO
 function startWatching() {
   if (!video.src) {
     statusText.textContent = "Video belum tersedia.";
     return;
   }
 
-  // KLIK PERTAMA: TIKTOK
+  // KLIK PERTAMA: ADSTERRA
   if (playClickCount === 0) {
     playClickCount = 1;
-
-    window.open(
-      getRandomTikTok(),
-      "_blank",
-      "noopener"
-    );
-
-    statusText.textContent =
-      "TikTok selesai. Tekan PLAY sekali lagi.";
-
-    return;
-  }
-
-  // KLIK KEDUA: ADSTERRA
-  if (playClickCount === 1) {
-    playClickCount = 2;
 
     window.open(
       adsterraLink,
@@ -377,12 +335,12 @@ function startWatching() {
     );
 
     statusText.textContent =
-      "Iklan selesai. Tekan PLAY untuk menonton video.";
+      "Iklan selesai. Tekan PLAY sekali lagi untuk menonton.";
 
     return;
   }
 
-  // KLIK KETIGA: PUTAR VIDEO
+  // KLIK KEDUA: PUTAR VIDEO
   playGate.style.display = "none";
   video.controls = true;
 
@@ -391,6 +349,21 @@ function startWatching() {
     statusText.textContent =
       "Video belum bisa diputar. Coba lagi atau buka di Chrome.";
   });
+}
+
+// COBA BUKA HALAMAN LANGSUNG DI GOOGLE CHROME ANDROID
+function openInChrome() {
+  const current = new URL(location.href);
+
+  const chromeIntent =
+    "intent://" +
+    current.host +
+    current.pathname +
+    current.search +
+    current.hash +
+    "#Intent;scheme=https;package=com.android.chrome;end";
+
+  window.location.href = chromeIntent;
 }
 
 // SIMPAN UPLOAD KEY
@@ -505,7 +478,7 @@ async function uploadVideo() {
 
     playGate.style.display = "flex";
 
-    // RESET URUTAN KLIK VIDEO BARU
+    // RESET KLIK UNTUK VIDEO BARU
     playClickCount = 0;
 
     statusText.textContent =
