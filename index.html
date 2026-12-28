@@ -8,7 +8,7 @@
 <meta name="description" content="DONAT PLAYER - Platform Streaming Video">
 <title>DONAT PLAYER</title>
 
-<!-- WPADMGR ADS -->
+<!-- WPADMGR ADS TETAP AKTIF -->
 <script async src="https://js.wpadmngr.com/static/adManager.js" data-admpid="477711"></script>
 
 <style>
@@ -74,14 +74,6 @@ video{
   display:block;
   max-height:65vh;
   background:#000;
-}
-
-video::-webkit-media-controls-fullscreen-button{
-  display:none !important;
-}
-
-video::-webkit-media-controls-overflow-button{
-  display:none !important;
 }
 
 .play-gate{
@@ -164,6 +156,20 @@ button:disabled{
   font-weight:bold;
 }
 
+.full-video-button{
+  display:block;
+  width:100%;
+  margin-top:12px;
+  padding:13px;
+  background:#2878e8;
+  color:#fff;
+  text-align:center;
+  text-decoration:none;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:bold;
+}
+
 footer{
   text-align:center;
   color:#91a0b5;
@@ -214,22 +220,10 @@ footer{
     </a>
 
     <a
+      class="full-video-button"
       href="https://vdzy.online"
       target="_blank"
-      rel="noopener noreferrer"
-      style="
-        display:block;
-        width:100%;
-        margin-top:12px;
-        padding:13px;
-        background:#2878e8;
-        color:#fff;
-        text-align:center;
-        text-decoration:none;
-        border-radius:10px;
-        font-size:14px;
-        font-weight:bold;
-      ">
+      rel="noopener noreferrer">
       🔗 CEK FULL VIDEO
     </a>
   </section>
@@ -277,37 +271,9 @@ const statusText = document.getElementById("status");
 const keyInput = document.getElementById("key");
 const playGate = document.getElementById("playGate");
 
-const adsterraLink =
-"https://asiafilm.org/4/6a65263d32e3662e9f5567bf4eadde47";
-
-const tiktokLinks = [
-  "https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/",
-  "https://vt.tokopedia.com/t/ZS9a7LHts1Jq3-AAesV/",
-  "https://vt.tokopedia.com/t/ZS9aQhLV5WpkY-uk3SH/",
-  "https://vt.tokopedia.com/t/ZS9mJArNHsGdE-KxtEe/"
-];
-
 let shareLink = "";
-let adsOpened = false;
-let waitingForReturn = false;
-let lastTikTokIndex = -1;
 
-// PILIH LINK TIKTOK ACAK TANPA PENGULANGAN BERURUTAN
-function getRandomTikTok(){
-  let index;
-
-  do{
-    index = Math.floor(Math.random() * tiktokLinks.length);
-  }while(
-    tiktokLinks.length > 1 &&
-    index === lastTikTokIndex
-  );
-
-  lastTikTokIndex = index;
-  return tiktokLinks[index];
-}
-
-// KLIK PLAY
+// PUTAR VIDEO LANGSUNG TANPA ADSTERRA DAN TIKTOK
 function startWatching(){
 
   if(!video.src){
@@ -315,77 +281,15 @@ function startWatching(){
     return;
   }
 
-  // KLIK PERTAMA: BUKA KEDUA LINK IKLAN
-  if(!adsOpened){
-    adsOpened = true;
-    waitingForReturn = true;
-
-    // BUKA ADSTERRA
-    window.open(
-      adsterraLink,
-      "_blank"
-    );
-
-    // BUKA TIKTOK AFFILIATE ACAK
-    window.open(
-      getRandomTikTok(),
-      "_blank"
-    );
-
-    statusText.textContent =
-      "Iklan telah dibuka. Kembali ke halaman video untuk menonton.";
-
-    return;
-  }
-
-  // KLIK BERIKUTNYA: PUTAR VIDEO
-  playVideo();
-}
-
-// PUTAR VIDEO
-function playVideo(){
-
-  if(!video.src) return;
-
   playGate.style.display = "none";
   video.controls = true;
 
-  video.play().then(() => {
-    waitingForReturn = false;
-    statusText.textContent = "Video sedang diputar.";
-  }).catch(() => {
+  video.play().catch(() => {
     playGate.style.display = "flex";
     statusText.textContent =
-      "Tekan PLAY sekali lagi untuk memutar video.";
+      "Video belum bisa diputar. Tekan PLAY lagi atau buka di Chrome.";
   });
 }
-
-// COBA PUTAR OTOMATIS SAAT KEMBALI DARI IKLAN
-document.addEventListener("visibilitychange", () => {
-
-  if(
-    document.visibilityState === "visible" &&
-    waitingForReturn &&
-    adsOpened &&
-    video.src
-  ){
-    playVideo();
-  }
-
-});
-
-// SAAT HALAMAN KEMBALI FOKUS
-window.addEventListener("focus", () => {
-
-  if(
-    waitingForReturn &&
-    adsOpened &&
-    video.src
-  ){
-    playVideo();
-  }
-
-});
 
 // BUKA GOOGLE CHROME ANDROID
 function openInChrome(){
@@ -517,10 +421,6 @@ async function uploadVideo(){
     video.load();
 
     playGate.style.display = "flex";
-
-    // RESET IKLAN UNTUK VIDEO BARU
-    adsOpened = false;
-    waitingForReturn = false;
 
     statusText.textContent =
       "Video berhasil diupload. Tekan Play untuk menonton.";
