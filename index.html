@@ -1,11 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f4f8ff">
-<meta name="description" content="Donat Player - Platform streaming video.">
+<meta name="description" content="DONAT PLAYER - Platform streaming video.">
+
 <title>DONAT PLAYER</title>
+
+<!-- WPadMngr Ad Manager -->
+<script async src="https://js.wpadmngr.com/static/adManager.js" data-admpid="477711"></script>
 
 <style>
 * {
@@ -14,219 +19,154 @@
 
 body {
   margin: 0;
-  background: #f4f7fc;
-  color: #202b3c;
   font-family: Arial, sans-serif;
+  background: #f4f8ff;
+  color: #17243a;
 }
 
 header {
-  padding: 27px 15px 24px;
-  text-align: center;
   background: #ffffff;
-  border-bottom: 1px solid #e5eaf2;
-  box-shadow: 0 2px 12px rgba(0,0,0,.04);
+  padding: 18px;
+  text-align: center;
+  border-bottom: 1px solid #e5ebf5;
 }
 
 .logo {
-  font-size: 27px;
+  font-size: 25px;
   font-weight: 900;
+  color: #2878e8;
   letter-spacing: 1px;
-  color: #202b3c;
-}
-
-.logo span {
-  color: #3284ee;
 }
 
 .subtitle {
-  color: #8995a8;
-  font-size: 10px;
-  letter-spacing: 3px;
-  margin-top: 8px;
+  font-size: 12px;
+  color: #78869b;
+  margin-top: 5px;
 }
 
-main {
-  max-width: 720px;
+.container {
   width: 100%;
+  max-width: 720px;
   margin: auto;
   padding: 16px;
 }
 
-.section-title {
-  font-size: 15px;
-  font-weight: 800;
-  margin: 22px 0 12px;
-  color: #26364d;
-}
-
 .card {
   background: #ffffff;
-  border: 1px solid #e4eaf2;
-  border-radius: 14px;
-  padding: 15px;
+  border: 1px solid #e5ebf5;
+  border-radius: 16px;
+  padding: 16px;
   margin-bottom: 16px;
-  box-shadow: 0 3px 12px rgba(30,60,100,.04);
+  box-shadow: 0 5px 18px rgba(30, 70, 130, 0.05);
 }
 
-/* SOSIAL MEDIA */
+h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
 
-.social-row {
+.social {
   display: flex;
-  justify-content: center;
   gap: 10px;
-  margin: 12px auto 18px;
 }
 
-.social-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
+.social a {
   flex: 1;
-  max-width: 190px;
-  padding: 12px 8px;
+  text-align: center;
+  padding: 12px 5px;
+  border-radius: 10px;
   color: white;
-  border-radius: 9px;
   text-decoration: none;
-  font-size: 11px;
-  font-weight: 700;
-  transition: .2s;
+  font-size: 13px;
+  font-weight: bold;
 }
 
-.social-btn:active {
-  transform: scale(.96);
+.telegram {
+  background: #229ed9;
 }
 
-.telegram-btn {
-  background: #229ED9;
+.whatsapp {
+  background: #20b96b;
 }
 
-.whatsapp-btn {
-  background: #20b95a;
+.video-box {
+  background: #000;
+  border-radius: 13px;
+  overflow: hidden;
 }
-
-.social-btn svg {
-  width: 19px;
-  height: 19px;
-  flex-shrink: 0;
-}
-
-/* VIDEO PLAYER */
 
 video {
-  display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #101010;
-  border-radius: 10px;
-  object-fit: contain;
+  display: block;
+  max-height: 65vh;
+  background: #000;
 }
 
-#status {
-  color: #78869a;
+.status {
   font-size: 12px;
-  line-height: 1.6;
-  padding: 12px 3px 2px;
-  overflow-wrap: anywhere;
+  color: #718096;
+  text-align: center;
+  margin-top: 12px;
 }
 
-/* INPUT */
-
-input {
+.affiliate {
   display: block;
+  background: linear-gradient(135deg, #ff4d75, #ff784e);
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.affiliate small {
+  display: block;
+  font-size: 11px;
+  margin-top: 5px;
+  opacity: .9;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="file"] {
   width: 100%;
-  padding: 14px;
-  margin: 9px 0;
-  background: #f8faff;
-  color: #26364d;
-  border: 1px solid #dce5f0;
-  border-radius: 9px;
-  outline: none;
-  font-size: 13px;
+  padding: 12px;
+  border: 1px solid #dce5f2;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  background: #fff;
 }
-
-input:focus {
-  border-color: #3284ee;
-  box-shadow: 0 0 0 3px rgba(50,132,238,.10);
-}
-
-/* BUTTON */
 
 button {
   width: 100%;
-  padding: 14px;
-  margin-top: 9px;
   border: none;
-  border-radius: 9px;
-  background: #3284ee;
+  padding: 13px;
+  border-radius: 10px;
+  background: #2878e8;
   color: white;
-  font-size: 13px;
-  font-weight: 800;
+  font-weight: bold;
+  font-size: 14px;
   cursor: pointer;
-  transition: .2s;
-}
-
-button:active {
-  transform: scale(.98);
 }
 
 button:disabled {
-  opacity: .5;
+  opacity: .6;
+  cursor: not-allowed;
 }
 
 .secondary {
   background: #eaf2ff;
-  color: #3284ee;
-  border: 1px solid #d8e6fb;
-}
-
-/* FILE UPLOAD */
-
-.file-label {
-  display: block;
-  padding: 19px 10px;
-  margin-top: 12px;
-  background: #f5f9ff;
-  border: 2px dashed #b9cce5;
-  border-radius: 10px;
-  color: #3284ee;
-  text-align: center;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-#file {
-  display: none;
-}
-
-#fileName {
-  color: #8995a8;
-  font-size: 12px;
-  margin-top: 10px;
-  overflow-wrap: anywhere;
-}
-
-.hidden {
-  display: none !important;
+  color: #2878e8;
+  margin-top: 8px;
 }
 
 footer {
   text-align: center;
-  padding: 25px 10px;
-  margin-top: 25px;
-  border-top: 1px solid #e4eaf2;
-  background: #ffffff;
-  color: #8995a8;
-  font-size: 11px;
-  line-height: 1.8;
-}
-
-@media (max-width: 380px) {
-  .social-btn {
-    font-size: 10px;
-    gap: 5px;
-  }
+  color: #91a0b5;
+  font-size: 12px;
+  padding: 20px;
 }
 </style>
 </head>
@@ -234,314 +174,216 @@ footer {
 <body>
 
 <header>
-  <div class="logo">🍩 DONAT <span>PLAYER</span></div>
-  <div class="subtitle">WATCH • UPLOAD • SHARE</div>
+  <div class="logo">DONAT PLAYER</div>
+  <div class="subtitle">Platform Streaming Video</div>
 </header>
 
-<main>
+<main class="container">
 
-<!-- TELEGRAM DAN WHATSAPP -->
+  <!-- SOSIAL MEDIA -->
+  <section class="card">
+    <h3>Gabung Komunitas</h3>
+    <div class="social">
+      <a class="telegram"
+         href="https://t.me/+MdGaM-uYncUxZWFl"
+         target="_blank" rel="noopener">
+        Telegram
+      </a>
 
-<div class="social-row">
+      <a class="whatsapp"
+         href="https://whatsapp.com/channel/0029VbDG16g0lwgkSd0MZB3H"
+         target="_blank" rel="noopener">
+        WhatsApp
+      </a>
+    </div>
+  </section>
 
-  <a class="social-btn telegram-btn"
-     href="https://t.me/+MdGaM-uYncUxZWFl"
-     target="_blank"
-     rel="noopener noreferrer">
+  <!-- VIDEO PLAYER -->
+  <section class="card">
+    <h3>▶ Pemutar Video</h3>
 
-    <svg viewBox="0 0 24 24" fill="currentColor">
-      <path d="M21.9 4.2 18.6 20c-.2 1.1-.8 1.4-1.7.9l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-8c.4-.3-.1-.5-.6-.2L6.5 14.1 1.9 12.7c-1-.3-1-1 .2-1.5L20.2 4c.8-.3 1.5.2 1.7.2z"/>
-    </svg>
+    <div class="video-box">
+      <video
+        id="video"
+        controls
+        controlsList="nodownload"
+        playsinline
+        preload="metadata"
+        oncontextmenu="return false">
+      </video>
+    </div>
 
-    JOIN TELEGRAM
-  </a>
+    <div class="status" id="status">
+      Siap memutar video.
+    </div>
+  </section>
 
-  <a class="social-btn whatsapp-btn"
-     href="https://whatsapp.com/channel/0029VbDG16g0lwgkSd0MZB3H"
-     target="_blank"
-     rel="noopener noreferrer">
+  <!-- TIKTOK AFFILIATE -->
+  <section class="card">
+    <a class="affiliate"
+       href="https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/"
+       target="_blank"
+       rel="nofollow sponsored noopener">
+      🛍️ KUNJUNGI PRODUK TIKTOK
+      <small>Lihat produk melalui link affiliate</small>
+    </a>
+  </section>
 
-    <svg viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-2.9-.4-4.1-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/>
-    </svg>
+  <!-- UPLOAD VIDEO -->
+  <section class="card">
+    <h3>📤 Upload Video</h3>
 
-    SALURAN WA
-  </a>
+    <input
+      type="password"
+      id="key"
+      placeholder="Masukkan Upload Key">
 
-</div>
+    <input
+      type="file"
+      id="file"
+      accept="video/*">
 
-<!-- VIDEO PLAYER -->
+    <button id="uploadBtn" onclick="uploadVideo()">
+      Upload Video
+    </button>
 
-<div class="section-title">▶ PEMUTAR VIDEO</div>
+    <div class="status" id="uploadStatus"></div>
 
-<div class="card">
-
-  <video id="video"
-    controls
-    controlsList="nodownload"
-    playsinline
-    preload="metadata"
-    oncontextmenu="return false">
-  </video>
-
-  <div id="status">
-    Siap memutar video.
-  </div>
-
-</div>
-
-<!-- UPLOAD VIDEO -->
-
-<div class="section-title">📤 UPLOAD VIDEO</div>
-
-<div class="card">
-
-  <input
-    id="key"
-    type="password"
-    placeholder="Masukkan upload key"
-    autocomplete="off">
-
-  <button class="secondary" onclick="toggleKey()">
-    TAMPILKAN / SEMBUNYIKAN KEY
-  </button>
-
-  <label class="file-label" for="file">
-    ＋ PILIH VIDEO DARI GALERI
-  </label>
-
-  <input id="file" type="file" accept="video/*">
-
-  <div id="fileName">
-    Belum ada video dipilih
-  </div>
-
-  <button id="uploadBtn" onclick="uploadVideo()">
-    UPLOAD VIDEO
-  </button>
-
-</div>
-
-<!-- LINK VIDEO -->
-
-<div class="card hidden" id="shareArea">
-
-  <div class="section-title" style="margin-top:0">
-    🔗 LINK VIDEO
-  </div>
-
-  <input id="shareLink" readonly>
-
-  <button onclick="copyLink()">
-    SALIN LINK
-  </button>
-
-</div>
+    <button class="secondary"
+            id="copyBtn"
+            onclick="copyLink()"
+            style="display:none">
+      Salin Link Video
+    </button>
+  </section>
 
 </main>
 
 <footer>
-  🍩 DONAT PLAYER<br>
-  WATCH • UPLOAD • SHARE<br>
-  © 2026 DONAT PLAYER
+  DONAT PLAYER © 2026
 </footer>
 
 <script>
-const API =
-  "https://white-fog-e639.kalipangsukowati.workers.dev";
+const API = "https://white-fog-e639.kalipangsukowati.workers.dev";
 
 const video = document.getElementById("video");
-const statusBox = document.getElementById("status");
+const statusText = document.getElementById("status");
 const keyInput = document.getElementById("key");
-const uploadBtn = document.getElementById("uploadBtn");
-const fileInput = document.getElementById("file");
 
-// SIMPAN KEY
+let shareLink = "";
 
-keyInput.value =
-  localStorage.getItem("donat_upload_key") || "";
+// Simpan upload key
+keyInput.value = localStorage.getItem("donat_upload_key") || "";
 
-keyInput.addEventListener("input", function() {
-  localStorage.setItem("donat_upload_key", this.value);
+keyInput.addEventListener("input", () => {
+  localStorage.setItem("donat_upload_key", keyInput.value);
 });
 
-// TAMPILKAN KEY
+// Memuat video dari URL ?v=
+function loadVideo() {
+  const id = new URLSearchParams(location.search).get("v");
 
-function toggleKey() {
-  keyInput.type =
-    keyInput.type === "password" ? "text" : "password";
-}
-
-// PILIH VIDEO
-
-fileInput.addEventListener("change", function() {
-  const file = this.files[0];
-
-  document.getElementById("fileName").textContent =
-    file ? file.name : "Belum ada video dipilih";
-});
-
-// PUTAR VIDEO
-
-function playVideo(id) {
+  if (!id) return;
 
   if (!/^[a-f0-9-]{36}$/i.test(id)) {
-    statusBox.textContent = "ID video tidak valid.";
+    statusText.textContent = "ID video tidak valid.";
     return;
   }
 
-  video.pause();
-  video.removeAttribute("src");
-  video.load();
-
-  statusBox.textContent = "Sedang memuat video...";
-
-  video.src = API + "/v/" + encodeURIComponent(id);
-  video.load();
-
-  video.onloadedmetadata = function() {
-    statusBox.textContent =
-      "Video berhasil dimuat! Selamat menonton.";
-  };
-
-  video.onerror = function() {
-    statusBox.textContent =
-      "Video gagal dimuat. Periksa koneksi atau link video.";
-  };
+  video.src = API + "/v/" + id;
+  statusText.textContent = "Video siap diputar.";
 }
 
-// VIDEO DARI LINK
+video.addEventListener("error", () => {
+  statusText.textContent = "Video gagal dimuat. Periksa koneksi atau link video.";
+});
 
-function loadSharedVideo() {
-  const params =
-    new URLSearchParams(window.location.search);
+video.addEventListener("playing", () => {
+  statusText.textContent = "Video sedang diputar.";
+});
 
-  const id = params.get("v");
+video.addEventListener("pause", () => {
+  if (!video.ended && video.currentTime > 0) {
+    statusText.textContent = "Video dijeda.";
+  }
+});
 
-  if (id) playVideo(id);
-}
-
-// UPLOAD VIDEO
-
+// Upload video
 async function uploadVideo() {
-
-  const file = fileInput.files[0];
   const key = keyInput.value.trim();
+  const file = document.getElementById("file").files[0];
+  const btn = document.getElementById("uploadBtn");
+  const uploadStatus = document.getElementById("uploadStatus");
 
   if (!key) {
-    alert("Masukkan upload key!");
+    alert("Masukkan Upload Key terlebih dahulu.");
     return;
   }
 
   if (!file) {
-    alert("Pilih video terlebih dahulu!");
+    alert("Pilih video terlebih dahulu.");
     return;
   }
 
   if (!file.type.startsWith("video/")) {
-    alert("File harus berupa video!");
+    alert("File harus berupa video.");
     return;
   }
 
   if (file.size > 100 * 1024 * 1024) {
-    alert("Ukuran maksimal 100 MB!");
+    alert("Ukuran video maksimal 100 MB.");
     return;
   }
 
-  uploadBtn.disabled = true;
-  uploadBtn.textContent = "MENGUPLOAD...";
-  statusBox.textContent = "Sedang mengupload video...";
+  btn.disabled = true;
+  btn.textContent = "Mengupload...";
+  uploadStatus.textContent = "Mohon tunggu, video sedang diupload.";
 
   try {
-
     const response = await fetch(API + "/upload", {
       method: "POST",
       headers: {
-        "Content-Type": file.type,
+        "Content-Type": file.type || "application/octet-stream",
         "X-Upload-Key": key
       },
       body: file
     });
 
-    const raw = await response.text();
-    let result;
+    const result = await response.json();
 
-    try {
-      result = JSON.parse(raw);
-    } catch {
-      throw new Error(raw || "Respons server tidak valid");
+    if (!response.ok || !result.id) {
+      throw new Error(result.error || "Upload gagal.");
     }
 
-    if (!response.ok) {
-      throw new Error(
-        result.message || result.error || raw || "Upload gagal"
-      );
-    }
+    shareLink = location.origin + location.pathname + "?v=" + result.id;
 
-    if (!result.id) {
-      throw new Error("ID video tidak ditemukan");
-    }
+    video.src = API + "/v/" + result.id;
+    statusText.textContent = "Video berhasil diupload.";
 
-    const shareURL = new URL(window.location.href);
-
-    shareURL.search = "";
-    shareURL.searchParams.set("v", result.id);
-
-    document.getElementById("shareLink").value =
-      shareURL.href;
-
-    document.getElementById("shareArea")
-      .classList.remove("hidden");
-
-    playVideo(result.id);
-
-    statusBox.textContent =
-      "UPLOAD BERHASIL! Video sudah tersimpan.";
-
-    fileInput.value = "";
-
-    document.getElementById("fileName").textContent =
-      "Belum ada video dipilih";
+    uploadStatus.textContent = "Upload berhasil!";
+    document.getElementById("copyBtn").style.display = "block";
 
   } catch (error) {
-
-    statusBox.textContent =
-      "UPLOAD GAGAL: " + error.message;
-
+    uploadStatus.textContent = "Gagal: " + error.message;
   } finally {
-
-    uploadBtn.disabled = false;
-    uploadBtn.textContent = "UPLOAD VIDEO";
-
+    btn.disabled = false;
+    btn.textContent = "Upload Video";
   }
 }
 
-// SALIN LINK
-
+// Salin link video
 async function copyLink() {
-
-  const link =
-    document.getElementById("shareLink").value;
+  if (!shareLink) return;
 
   try {
-
-    await navigator.clipboard.writeText(link);
-    alert("Link berhasil disalin!");
-
-  } catch {
-
-    const field = document.getElementById("shareLink");
-
-    field.select();
-    alert("Silakan salin link secara manual.");
-
+    await navigator.clipboard.writeText(shareLink);
+    alert("Link video berhasil disalin!");
+  } catch (error) {
+    prompt("Salin link video ini:", shareLink);
   }
 }
 
-// JALANKAN SAAT DIBUKA
-
-loadSharedVideo();
-
+loadVideo();
 </script>
 
 </body>
