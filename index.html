@@ -39,8 +39,6 @@ header{
   margin:auto;
   padding:16px;
 }
-
-/* AREA IKLAN ATAS DAN BAWAH */
 .ad-slot{
   width:100%;
   max-width:320px;
@@ -52,10 +50,6 @@ header{
   overflow:hidden;
   text-align:center;
 }
-.ad-slot script{
-  max-width:100%;
-}
-
 .join-buttons{
   display:flex;
   gap:10px;
@@ -72,7 +66,6 @@ header{
   font-size:13px;
   font-weight:bold;
 }
-.telegram{background:#168bd2}
 .whatsapp{background:#16a765}
 .card{
   background:#fff;
@@ -119,8 +112,30 @@ video{
   font-size:19px;
   font-weight:bold;
   cursor:pointer;
-  touch-action:manipulation;
-  -webkit-tap-highlight-color:transparent;
+}
+.video-ad{
+  margin-top:12px;
+  padding:12px;
+  background:#eaf2ff;
+  border:1px solid #dce8fa;
+  border-radius:12px;
+  text-align:center;
+}
+.video-ad a{
+  display:block;
+  padding:13px;
+  background:#e85b28;
+  color:white;
+  text-decoration:none;
+  border-radius:9px;
+  font-size:14px;
+  font-weight:bold;
+}
+.video-ad small{
+  display:block;
+  margin-top:7px;
+  color:#718096;
+  font-size:10px;
 }
 .status{
   font-size:12px;
@@ -191,21 +206,13 @@ footer{
 
 <main class="container">
 
-  <!-- IKLAN ATAS -->
+  <!-- IKLAN ADILLA ATAS -->
   <div class="ad-slot">
     <script async src="https://js.wpadmngr.com/static/adManager.js" data-admpid="477821"></script>
   </div>
 
-  <!-- TOMBOL JOIN -->
+  <!-- JOIN WHATSAPP -->
   <div class="join-buttons">
-
-    <a class="join-button telegram"
-      href="https://asiafilm.org/4/6a65263d32e3662e9f5567bf4eadde47"
-      target="_blank"
-      rel="noopener noreferrer">
-      ✈ JOIN TELEGRAM
-    </a>
-
     <a class="join-button whatsapp"
       id="whatsappButton"
       href="https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/"
@@ -213,7 +220,6 @@ footer{
       rel="noopener noreferrer">
       ☎ JOIN WHATSAPP
     </a>
-
   </div>
 
   <!-- PEMUTAR VIDEO -->
@@ -239,6 +245,17 @@ footer{
 
     </div>
 
+    <!-- IKLAN DIRECT LINK ADSTERA -->
+    <div class="video-ad">
+      <a
+        href="https://asiafilm.org/4/6a65263d32e3662e9f5567bf4eadde47"
+        target="_blank"
+        rel="noopener noreferrer">
+        🔥 KUNJUNGI IKLAN
+      </a>
+      <small>Advertisement</small>
+    </div>
+
     <div class="status" id="status">
       Tekan Play untuk mulai menonton.
     </div>
@@ -251,7 +268,7 @@ footer{
     </a>
   </section>
 
-  <!-- IKLAN BAWAH -->
+  <!-- IKLAN ADILLA BAWAH -->
   <div class="ad-slot">
     <script async src="https://js.wpadmngr.com/static/adManager.js" data-admpid="477821"></script>
   </div>
