@@ -39,16 +39,23 @@ header{
   margin:auto;
   padding:16px;
 }
+
+/* AREA IKLAN ATAS DAN BAWAH */
 .ad-slot{
-  width:300px;
-  max-width:100%;
+  width:100%;
+  max-width:320px;
   min-height:100px;
-  margin:0 auto 16px;
+  margin:12px auto 18px;
   display:flex;
   justify-content:center;
   align-items:center;
   overflow:hidden;
+  text-align:center;
 }
+.ad-slot script{
+  max-width:100%;
+}
+
 .join-buttons{
   display:flex;
   gap:10px;
@@ -182,26 +189,24 @@ footer{
   <div class="subtitle">Platform Streaming Video</div>
 </header>
 
-<!-- IKLAN ADILLA ATAS -->
-<div class="ad-slot">
-  <script async src="https://js.wpadmngr.com/static/adManager.js" data-admpid="477821"></script>
-</div>
-
 <main class="container">
+
+  <!-- IKLAN ATAS -->
+  <div class="ad-slot">
+    <script async src="https://js.wpadmngr.com/static/adManager.js" data-admpid="477821"></script>
+  </div>
 
   <!-- TOMBOL JOIN -->
   <div class="join-buttons">
 
-    <a
-      class="join-button telegram"
+    <a class="join-button telegram"
       href="https://asiafilm.org/4/6a65263d32e3662e9f5567bf4eadde47"
       target="_blank"
       rel="noopener noreferrer">
       ✈ JOIN TELEGRAM
     </a>
 
-    <a
-      class="join-button whatsapp"
+    <a class="join-button whatsapp"
       id="whatsappButton"
       href="https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/"
       target="_blank"
@@ -238,8 +243,7 @@ footer{
       Tekan Play untuk mulai menonton.
     </div>
 
-    <a
-      class="full-video-button"
+    <a class="full-video-button"
       href="https://vdzy.online"
       target="_blank"
       rel="noopener noreferrer">
@@ -247,7 +251,7 @@ footer{
     </a>
   </section>
 
-  <!-- IKLAN ADILLA BAWAH -->
+  <!-- IKLAN BAWAH -->
   <div class="ad-slot">
     <script async src="https://js.wpadmngr.com/static/adManager.js" data-admpid="477821"></script>
   </div>
@@ -256,15 +260,10 @@ footer{
   <section class="card">
     <h3>📤 Upload Video</h3>
 
-    <input
-      type="password"
-      id="key"
+    <input type="password" id="key"
       placeholder="Masukkan Upload Key">
 
-    <input
-      type="file"
-      id="file"
-      accept="video/*">
+    <input type="file" id="file" accept="video/*">
 
     <button id="uploadBtn" onclick="uploadVideo()">
       Upload Video
@@ -272,14 +271,12 @@ footer{
 
     <div class="status" id="uploadStatus"></div>
 
-    <button
-      class="secondary"
+    <button class="secondary"
       id="copyBtn"
       onclick="copyLink()"
       style="display:none">
       Salin Link Video
     </button>
-
   </section>
 
 </main>
@@ -311,12 +308,9 @@ let affiliateIndex = 0;
 
 document.getElementById("whatsappButton")
 .addEventListener("click", function(){
-
   this.href = affiliateLinks[affiliateIndex];
-
   affiliateIndex =
     (affiliateIndex + 1) % affiliateLinks.length;
-
 });
 
 // PLAY VIDEO
@@ -328,25 +322,18 @@ function startWatching(){
   }
 
   statusText.textContent = "Memuat video...";
-
   video.controls = true;
   playGate.style.display = "none";
 
   const playPromise = video.play();
 
   if(playPromise !== undefined){
-
     playPromise.catch(() => {
-
       playGate.style.display = "flex";
-
       statusText.textContent =
         "Video belum berhasil diputar. Coba tekan PLAY lagi.";
-
     });
-
   }
-
 }
 
 // SIMPAN UPLOAD KEY
@@ -354,12 +341,10 @@ keyInput.value =
 localStorage.getItem("donat_upload_key") || "";
 
 keyInput.addEventListener("input", () => {
-
   localStorage.setItem(
     "donat_upload_key",
     keyInput.value
   );
-
 });
 
 // MEMUAT VIDEO DARI URL ?v=
@@ -369,69 +354,48 @@ function loadVideo(){
     new URLSearchParams(location.search).get("v");
 
   if(!id){
-
     statusText.textContent =
       "Belum ada video. Upload video terlebih dahulu.";
-
     return;
   }
 
   if(!/^[a-f0-9-]{36}$/i.test(id)){
-
     statusText.textContent = "ID video tidak valid.";
-
     return;
   }
 
   video.src = API + "/v/" + id;
   video.controls = false;
-
   playGate.style.display = "flex";
 
   statusText.textContent =
     "Video siap. Tekan Play untuk menonton.";
-
 }
 
 // EVENT VIDEO
 video.addEventListener("playing", () => {
-
   statusText.textContent = "Video sedang diputar.";
-
 });
 
 video.addEventListener("pause", () => {
-
   if(!video.ended && video.currentTime > 0){
-
     statusText.textContent = "Video dijeda.";
-
   }
-
 });
 
 video.addEventListener("error", () => {
-
   playGate.style.display = "flex";
-
   statusText.textContent =
     "Video gagal dimuat. Periksa koneksi atau link video.";
-
 });
 
 // UPLOAD VIDEO
 async function uploadVideo(){
 
   const key = keyInput.value.trim();
-
-  const file =
-    document.getElementById("file").files[0];
-
-  const btn =
-    document.getElementById("uploadBtn");
-
-  const uploadStatus =
-    document.getElementById("uploadStatus");
+  const file = document.getElementById("file").files[0];
+  const btn = document.getElementById("uploadBtn");
+  const uploadStatus = document.getElementById("uploadStatus");
 
   if(!key){
     alert("Masukkan Upload Key terlebih dahulu.");
@@ -455,35 +419,25 @@ async function uploadVideo(){
 
   btn.disabled = true;
   btn.textContent = "Mengupload...";
-
   uploadStatus.textContent =
     "Mohon tunggu, video sedang diupload.";
 
   try{
 
     const response = await fetch(API + "/upload", {
-
       method: "POST",
-
       headers: {
         "Content-Type":
           file.type || "application/octet-stream",
-
         "X-Upload-Key": key
       },
-
       body: file
-
     });
 
     const result = await response.json();
 
     if(!response.ok || !result.id){
-
-      throw new Error(
-        result.error || "Upload gagal."
-      );
-
+      throw new Error(result.error || "Upload gagal.");
     }
 
     shareLink =
@@ -493,11 +447,8 @@ async function uploadVideo(){
       result.id;
 
     video.src = API + "/v/" + result.id;
-
     video.load();
-
     video.controls = false;
-
     playGate.style.display = "flex";
 
     statusText.textContent =
@@ -519,7 +470,6 @@ async function uploadVideo(){
     btn.textContent = "Upload Video";
 
   }
-
 }
 
 // SALIN LINK VIDEO
@@ -528,17 +478,11 @@ async function copyLink(){
   if(!shareLink) return;
 
   try{
-
     await navigator.clipboard.writeText(shareLink);
-
     alert("Link video berhasil disalin!");
-
   }catch(error){
-
     prompt("Salin link video ini:", shareLink);
-
   }
-
 }
 
 loadVideo();
