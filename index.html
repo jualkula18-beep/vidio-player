@@ -10,47 +10,40 @@
 
 <style>
 *{box-sizing:border-box}
-
 body{
   margin:0;
   font-family:Arial,sans-serif;
   background:#f4f8ff;
   color:#17243a;
 }
-
 header{
   background:#fff;
   padding:20px;
   text-align:center;
   border-bottom:1px solid #e5ebf5;
 }
-
 .logo{
   font-size:25px;
   font-weight:900;
   color:#2878e8;
   letter-spacing:1px;
 }
-
 .subtitle{
   font-size:12px;
   color:#78869b;
   margin-top:5px;
 }
-
 .container{
   width:100%;
   max-width:720px;
   margin:auto;
   padding:16px;
 }
-
 .join-buttons{
   display:flex;
   gap:10px;
   margin-bottom:16px;
 }
-
 .join-button{
   flex:1;
   display:block;
@@ -62,15 +55,8 @@ header{
   font-size:13px;
   font-weight:bold;
 }
-
-.telegram{
-  background:#168bd2;
-}
-
-.whatsapp{
-  background:#16a765;
-}
-
+.telegram{background:#168bd2}
+.whatsapp{background:#16a765}
 .card{
   background:#fff;
   border:1px solid #e5ebf5;
@@ -79,26 +65,22 @@ header{
   margin-bottom:16px;
   box-shadow:0 5px 18px rgba(30,70,130,.05);
 }
-
 h3{
   margin:0 0 12px;
   font-size:16px;
 }
-
 .video-box{
   position:relative;
   background:#000;
   border-radius:13px;
   overflow:hidden;
 }
-
 video{
   width:100%;
   display:block;
   max-height:65vh;
   background:#000;
 }
-
 .play-gate{
   position:absolute;
   inset:0;
@@ -108,7 +90,6 @@ video{
   background:rgba(0,0,0,.35);
   z-index:2;
 }
-
 .play-gate button{
   width:85%;
   max-width:300px;
@@ -124,14 +105,12 @@ video{
   touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;
 }
-
 .status{
   font-size:12px;
   color:#718096;
   text-align:center;
   margin-top:12px;
 }
-
 input[type="password"],
 input[type="file"]{
   width:100%;
@@ -141,7 +120,6 @@ input[type="file"]{
   margin-bottom:10px;
   background:#fff;
 }
-
 button{
   width:100%;
   border:none;
@@ -153,18 +131,15 @@ button{
   font-size:14px;
   cursor:pointer;
 }
-
 button:disabled{
   opacity:.6;
   cursor:not-allowed;
 }
-
 .secondary{
   background:#eaf2ff;
   color:#2878e8;
   margin-top:8px;
 }
-
 .full-video-button{
   display:block;
   width:100%;
@@ -178,14 +153,12 @@ button:disabled{
   font-size:14px;
   font-weight:bold;
 }
-
 footer{
   text-align:center;
   color:#91a0b5;
   font-size:12px;
   padding:20px;
 }
-
 @media(max-width:360px){
   .join-button{font-size:11px}
 }
@@ -307,27 +280,19 @@ const playGate = document.getElementById("playGate");
 let shareLink = "";
 let adsLoaded = false;
 
-// 2 IKLAN WPADMGR
+// SATU IKLAN WPADMGR BARU: 477813
 function loadAdsAfterPlayback(){
 
   if(adsLoaded) return;
 
   adsLoaded = true;
 
-  const adIds = ["474765","477711"];
+  const ads = document.createElement("script");
+  ads.async = true;
+  ads.src = "https://js.wpadmngr.com/static/adManager.js";
+  ads.setAttribute("data-admpid","477813");
 
-  adIds.forEach(function(id){
-
-    const ads = document.createElement("script");
-
-    ads.async = true;
-    ads.src = "https://js.wpadmngr.com/static/adManager.js";
-    ads.setAttribute("data-admpid",id);
-
-    document.head.appendChild(ads);
-
-  });
-
+  document.head.appendChild(ads);
 }
 
 // LINK AFFILIATE BERGANTIAN
@@ -429,7 +394,6 @@ video.addEventListener("playing", () => {
 
   statusText.textContent = "Video sedang diputar.";
 
-  // MUAT KEDUA IKLAN SETELAH VIDEO MULAI
   loadAdsAfterPlayback();
 
 });
