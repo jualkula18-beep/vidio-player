@@ -114,16 +114,19 @@ video::-webkit-media-controls-overflow-button{
 }
 
 .play-gate button{
-  width:auto;
-  min-width:150px;
-  padding:15px 24px;
+  width:85%;
+  max-width:300px;
+  min-height:62px;
+  padding:16px 24px;
   border:0;
-  border-radius:30px;
+  border-radius:35px;
   background:#2878e8;
   color:#fff;
-  font-size:16px;
+  font-size:19px;
   font-weight:bold;
   cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 
 .status{
@@ -131,6 +134,21 @@ video::-webkit-media-controls-overflow-button{
   color:#718096;
   text-align:center;
   margin-top:12px;
+  line-height:1.6;
+}
+
+.chrome-button{
+  display:block;
+  width:100%;
+  margin-top:10px;
+  padding:13px;
+  background:#eaf2ff;
+  color:#2878e8;
+  text-align:center;
+  text-decoration:none;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:bold;
 }
 
 input[type="password"],
@@ -206,6 +224,7 @@ footer{
       <video
         id="video"
         playsinline
+        webkit-playsinline
         preload="metadata"
         controlsList="nodownload nofullscreen"
         oncontextmenu="return false">
@@ -221,6 +240,14 @@ footer{
     <div class="status" id="status">
       Tekan Play untuk mulai menonton.
     </div>
+
+    <a
+      class="chrome-button"
+      href="https://www.google.com/chrome/"
+      target="_blank"
+      rel="noopener">
+      🌐 Buka Chrome jika video bermasalah
+    </a>
 
     <a
       href="https://vdzy.online"
@@ -293,7 +320,7 @@ let shareLink = "";
 let playClickCount = 0;
 let lastTikTokIndex = -1;
 
-// DAFTAR TIKTOK AFFILIATE
+// TIKTOK AFFILIATE
 const tiktokLinks = [
   "https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/",
   "https://vt.tokopedia.com/t/ZS9a7LHts1Jq3-AAesV/",
@@ -301,7 +328,7 @@ const tiktokLinks = [
   "https://vt.tokopedia.com/t/ZS9mJArNHsGdE-KxtEe/"
 ];
 
-// PILIH LINK TIKTOK ACAK TANPA PENGULANGAN BERTURUTAN
+// PILIH LINK ACAK
 function getRandomTikTok() {
   let index;
 
@@ -316,17 +343,17 @@ function getRandomTikTok() {
   return tiktokLinks[index];
 }
 
-// PROSES KLIK PLAY
+// URUTAN: TIKTOK → ADSTERRA → VIDEO
 function startWatching() {
   if (!video.src) {
     statusText.textContent = "Video belum tersedia.";
     return;
   }
 
-  playClickCount++;
+  // KLIK PERTAMA: TIKTOK
+  if (playClickCount === 0) {
+    playClickCount = 1;
 
-  // KLIK PERTAMA: TIKTOK AFFILIATE
-  if (playClickCount === 1) {
     window.open(
       getRandomTikTok(),
       "_blank",
@@ -334,38 +361,35 @@ function startWatching() {
     );
 
     statusText.textContent =
-      "Iklan 1/3 selesai. Tekan PLAY lagi untuk lanjut.";
+      "TikTok selesai. Tekan PLAY sekali lagi.";
 
     return;
   }
 
-  // KLIK KEDUA DAN KETIGA: ADSTERRA
-  if (playClickCount === 2 || playClickCount === 3) {
+  // KLIK KEDUA: ADSTERRA
+  if (playClickCount === 1) {
+    playClickCount = 2;
+
     window.open(
       adsterraLink,
       "_blank",
       "noopener"
     );
 
-    if (playClickCount === 2) {
-      statusText.textContent =
-        "Iklan 2/3 selesai. Tekan PLAY sekali lagi.";
-    } else {
-      statusText.textContent =
-        "Semua iklan selesai. Tekan PLAY untuk memutar video.";
-    }
+    statusText.textContent =
+      "Iklan selesai. Tekan PLAY untuk menonton video.";
 
     return;
   }
 
-  // KLIK KEEMPAT: PUTAR VIDEO
+  // KLIK KETIGA: PUTAR VIDEO
   playGate.style.display = "none";
   video.controls = true;
 
   video.play().catch(() => {
     playGate.style.display = "flex";
     statusText.textContent =
-      "Video belum bisa diputar. Coba tekan PLAY lagi.";
+      "Video belum bisa diputar. Coba lagi atau buka di Chrome.";
   });
 }
 
@@ -481,7 +505,7 @@ async function uploadVideo() {
 
     playGate.style.display = "flex";
 
-    // RESET URUTAN KLIK UNTUK VIDEO BARU
+    // RESET URUTAN KLIK VIDEO BARU
     playClickCount = 0;
 
     statusText.textContent =
