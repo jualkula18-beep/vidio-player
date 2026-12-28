@@ -63,8 +63,13 @@ header{
   font-weight:bold;
 }
 
-.telegram{background:#168bd2}
-.whatsapp{background:#16a765}
+.telegram{
+  background:#168bd2;
+}
+
+.whatsapp{
+  background:#16a765;
+}
 
 .card{
   background:#fff;
@@ -302,6 +307,29 @@ const playGate = document.getElementById("playGate");
 let shareLink = "";
 let adsLoaded = false;
 
+// 2 IKLAN WPADMGR
+function loadAdsAfterPlayback(){
+
+  if(adsLoaded) return;
+
+  adsLoaded = true;
+
+  const adIds = ["474765","477711"];
+
+  adIds.forEach(function(id){
+
+    const ads = document.createElement("script");
+
+    ads.async = true;
+    ads.src = "https://js.wpadmngr.com/static/adManager.js";
+    ads.setAttribute("data-admpid",id);
+
+    document.head.appendChild(ads);
+
+  });
+
+}
+
 // LINK AFFILIATE BERGANTIAN
 const affiliateLinks = [
   "https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/",
@@ -321,21 +349,6 @@ document.getElementById("whatsappButton")
     (affiliateIndex + 1) % affiliateLinks.length;
 
 });
-
-// MUAT WPADMGR SETELAH VIDEO MULAI DIPUTAR
-function loadAdsAfterPlayback(){
-
-  if(adsLoaded) return;
-
-  adsLoaded = true;
-
-  const ads = document.createElement("script");
-  ads.async = true;
-  ads.src = "https://js.wpadmngr.com/static/adManager.js";
-  ads.setAttribute("data-admpid","474765");
-
-  document.head.appendChild(ads);
-}
 
 // PLAY VIDEO LANGSUNG
 function startWatching(){
@@ -416,6 +429,7 @@ video.addEventListener("playing", () => {
 
   statusText.textContent = "Video sedang diputar.";
 
+  // MUAT KEDUA IKLAN SETELAH VIDEO MULAI
   loadAdsAfterPlayback();
 
 });
