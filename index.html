@@ -95,7 +95,6 @@ video{
   background:#000;
 }
 
-/* SEMBUNYIKAN TOMBOL FULLSCREEN */
 video::-webkit-media-controls-fullscreen-button{
   display:none !important;
 }
@@ -185,7 +184,6 @@ footer{
 
 <main class="container">
 
-  <!-- SOSIAL MEDIA -->
   <section class="card">
     <h3>Gabung Komunitas</h3>
     <div class="social">
@@ -201,7 +199,6 @@ footer{
     </div>
   </section>
 
-  <!-- VIDEO PLAYER -->
   <section class="card">
     <h3>▶ Pemutar Video</h3>
 
@@ -225,7 +222,6 @@ footer{
       Tekan Play untuk mulai menonton.
     </div>
 
-    <!-- CEK FULL VIDEO -->
     <a
       href="https://vdzy.online"
       target="_blank"
@@ -245,10 +241,8 @@ footer{
       ">
       🔗 CEK FULL VIDEO
     </a>
-
   </section>
 
-  <!-- UPLOAD VIDEO -->
   <section class="card">
     <h3>📤 Upload Video</h3>
 
@@ -292,8 +286,11 @@ const statusText = document.getElementById("status");
 const keyInput = document.getElementById("key");
 const playGate = document.getElementById("playGate");
 
+const adsterraLink =
+"https://asiafilm.org/4/6a65263d32e3662e9f5567bf4eadde47";
+
 let shareLink = "";
-let affiliateOpened = false;
+let playClickCount = 0;
 let lastTikTokIndex = -1;
 
 // DAFTAR TIKTOK AFFILIATE
@@ -304,7 +301,7 @@ const tiktokLinks = [
   "https://vt.tokopedia.com/t/ZS9mJArNHsGdE-KxtEe/"
 ];
 
-// PILIH LINK ACAK TANPA PENGULANGAN BERTURUTAN
+// PILIH LINK TIKTOK ACAK TANPA PENGULANGAN BERTURUTAN
 function getRandomTikTok() {
   let index;
 
@@ -319,32 +316,56 @@ function getRandomTikTok() {
   return tiktokLinks[index];
 }
 
-// KLIK PLAY: BUKA TIKTOK DAN PUTAR VIDEO
+// PROSES KLIK PLAY
 function startWatching() {
   if (!video.src) {
     statusText.textContent = "Video belum tersedia.";
     return;
   }
 
-  if (!affiliateOpened) {
-    const affiliateLink = getRandomTikTok();
+  playClickCount++;
 
+  // KLIK PERTAMA: TIKTOK AFFILIATE
+  if (playClickCount === 1) {
     window.open(
-      affiliateLink,
+      getRandomTikTok(),
       "_blank",
       "noopener"
     );
 
-    affiliateOpened = true;
+    statusText.textContent =
+      "Iklan 1/3 selesai. Tekan PLAY lagi untuk lanjut.";
+
+    return;
   }
 
+  // KLIK KEDUA DAN KETIGA: ADSTERRA
+  if (playClickCount === 2 || playClickCount === 3) {
+    window.open(
+      adsterraLink,
+      "_blank",
+      "noopener"
+    );
+
+    if (playClickCount === 2) {
+      statusText.textContent =
+        "Iklan 2/3 selesai. Tekan PLAY sekali lagi.";
+    } else {
+      statusText.textContent =
+        "Semua iklan selesai. Tekan PLAY untuk memutar video.";
+    }
+
+    return;
+  }
+
+  // KLIK KEEMPAT: PUTAR VIDEO
   playGate.style.display = "none";
   video.controls = true;
 
   video.play().catch(() => {
     playGate.style.display = "flex";
     statusText.textContent =
-      "Tekan Play sekali lagi untuk memutar video.";
+      "Video belum bisa diputar. Coba tekan PLAY lagi.";
   });
 }
 
@@ -459,7 +480,9 @@ async function uploadVideo() {
     video.load();
 
     playGate.style.display = "flex";
-    affiliateOpened = false;
+
+    // RESET URUTAN KLIK UNTUK VIDEO BARU
+    playClickCount = 0;
 
     statusText.textContent =
       "Video berhasil diupload. Tekan Play untuk menonton.";
