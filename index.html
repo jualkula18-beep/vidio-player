@@ -6,167 +6,158 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f4f8ff">
 <meta name="description" content="DONAT PLAYER - Platform streaming video.">
-
 <title>DONAT PLAYER</title>
 
-<!-- WPadMngr Ad Manager -->
+<!-- WPadMngr Ads -->
 <script async src="https://js.wpadmngr.com/static/adManager.js" data-admpid="477711"></script>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4f8ff;
+  color:#17243a;
 }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f8ff;
-  color: #17243a;
+header{
+  background:#fff;
+  padding:20px;
+  text-align:center;
+  border-bottom:1px solid #e5ebf5;
 }
 
-header {
-  background: #ffffff;
-  padding: 18px;
-  text-align: center;
-  border-bottom: 1px solid #e5ebf5;
+.logo{
+  font-size:25px;
+  font-weight:900;
+  color:#2878e8;
+  letter-spacing:1px;
 }
 
-.logo {
-  font-size: 25px;
-  font-weight: 900;
-  color: #2878e8;
-  letter-spacing: 1px;
+.subtitle{
+  font-size:12px;
+  color:#78869b;
+  margin-top:5px;
 }
 
-.subtitle {
-  font-size: 12px;
-  color: #78869b;
-  margin-top: 5px;
+.container{
+  width:100%;
+  max-width:720px;
+  margin:auto;
+  padding:16px;
 }
 
-.container {
-  width: 100%;
-  max-width: 720px;
-  margin: auto;
-  padding: 16px;
+.card{
+  background:#fff;
+  border:1px solid #e5ebf5;
+  border-radius:16px;
+  padding:16px;
+  margin-bottom:16px;
+  box-shadow:0 5px 18px rgba(30,70,130,.05);
 }
 
-.card {
-  background: #ffffff;
-  border: 1px solid #e5ebf5;
-  border-radius: 16px;
-  padding: 16px;
-  margin-bottom: 16px;
-  box-shadow: 0 5px 18px rgba(30, 70, 130, 0.05);
+h3{
+  margin:0 0 12px;
+  font-size:16px;
 }
 
-h3 {
-  margin: 0 0 12px;
-  font-size: 16px;
+.social{
+  display:flex;
+  gap:10px;
 }
 
-.social {
-  display: flex;
-  gap: 10px;
+.social a{
+  flex:1;
+  text-align:center;
+  padding:12px 5px;
+  border-radius:10px;
+  color:#fff;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:bold;
 }
 
-.social a {
-  flex: 1;
-  text-align: center;
-  padding: 12px 5px;
-  border-radius: 10px;
-  color: white;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: bold;
+.telegram{background:#229ed9}
+.whatsapp{background:#20b96b}
+
+.video-box{
+  background:#000;
+  border-radius:13px;
+  overflow:hidden;
 }
 
-.telegram {
-  background: #229ed9;
+video{
+  width:100%;
+  display:block;
+  max-height:65vh;
+  background:#000;
 }
 
-.whatsapp {
-  background: #20b96b;
+.status{
+  font-size:12px;
+  color:#718096;
+  text-align:center;
+  margin-top:12px;
 }
 
-.video-box {
-  background: #000;
-  border-radius: 13px;
-  overflow: hidden;
+.affiliate{
+  display:block;
+  background:linear-gradient(135deg,#ff4d75,#ff784e);
+  color:#fff;
+  text-decoration:none;
+  text-align:center;
+  padding:15px;
+  border-radius:12px;
+  font-size:15px;
+  font-weight:bold;
 }
 
-video {
-  width: 100%;
-  display: block;
-  max-height: 65vh;
-  background: #000;
+.affiliate small{
+  display:block;
+  font-size:11px;
+  margin-top:5px;
+  opacity:.9;
 }
 
-.status {
-  font-size: 12px;
-  color: #718096;
-  text-align: center;
-  margin-top: 12px;
-}
-
-.affiliate {
-  display: block;
-  background: linear-gradient(135deg, #ff4d75, #ff784e);
-  color: white;
-  text-decoration: none;
-  text-align: center;
-  padding: 15px;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: bold;
-}
-
-.affiliate small {
-  display: block;
-  font-size: 11px;
-  margin-top: 5px;
-  opacity: .9;
-}
-
-input[type="text"],
 input[type="password"],
-input[type="file"] {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #dce5f2;
-  border-radius: 10px;
-  margin-bottom: 10px;
-  background: #fff;
+input[type="file"]{
+  width:100%;
+  padding:12px;
+  border:1px solid #dce5f2;
+  border-radius:10px;
+  margin-bottom:10px;
+  background:#fff;
 }
 
-button {
-  width: 100%;
-  border: none;
-  padding: 13px;
-  border-radius: 10px;
-  background: #2878e8;
-  color: white;
-  font-weight: bold;
-  font-size: 14px;
-  cursor: pointer;
+button{
+  width:100%;
+  border:none;
+  padding:13px;
+  border-radius:10px;
+  background:#2878e8;
+  color:#fff;
+  font-weight:bold;
+  font-size:14px;
+  cursor:pointer;
 }
 
-button:disabled {
-  opacity: .6;
-  cursor: not-allowed;
+button:disabled{
+  opacity:.6;
+  cursor:not-allowed;
 }
 
-.secondary {
-  background: #eaf2ff;
-  color: #2878e8;
-  margin-top: 8px;
+.secondary{
+  background:#eaf2ff;
+  color:#2878e8;
+  margin-top:8px;
 }
 
-footer {
-  text-align: center;
-  color: #91a0b5;
-  font-size: 12px;
-  padding: 20px;
+footer{
+  text-align:center;
+  color:#91a0b5;
+  font-size:12px;
+  padding:20px;
 }
 </style>
 </head>
@@ -186,15 +177,13 @@ footer {
     <div class="social">
       <a class="telegram"
          href="https://t.me/+MdGaM-uYncUxZWFl"
-         target="_blank" rel="noopener">
-        Telegram
-      </a>
+         target="_blank"
+         rel="noopener">Telegram</a>
 
       <a class="whatsapp"
          href="https://whatsapp.com/channel/0029VbDG16g0lwgkSd0MZB3H"
-         target="_blank" rel="noopener">
-        WhatsApp
-      </a>
+         target="_blank"
+         rel="noopener">WhatsApp</a>
     </div>
   </section>
 
@@ -218,14 +207,15 @@ footer {
     </div>
   </section>
 
-  <!-- TIKTOK AFFILIATE -->
+  <!-- TIKTOK AFFILIATE RANDOM -->
   <section class="card">
     <a class="affiliate"
+       id="tiktokAffiliate"
        href="https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/"
        target="_blank"
        rel="nofollow sponsored noopener">
       🛍️ KUNJUNGI PRODUK TIKTOK
-      <small>Lihat produk melalui link affiliate</small>
+      <small>Temukan produk menarik di TikTok</small>
     </a>
   </section>
 
@@ -264,7 +254,8 @@ footer {
 </footer>
 
 <script>
-const API = "https://white-fog-e639.kalipangsukowati.workers.dev";
+const API =
+"https://white-fog-e639.kalipangsukowati.workers.dev";
 
 const video = document.getElementById("video");
 const statusText = document.getElementById("status");
@@ -272,34 +263,71 @@ const keyInput = document.getElementById("key");
 
 let shareLink = "";
 
-// Simpan upload key
-keyInput.value = localStorage.getItem("donat_upload_key") || "";
+// TIKTOK AFFILIATE RANDOM
+const tiktokLinks = [
+  "https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/",
+  "https://vt.tokopedia.com/t/ZS9a7LHts1Jq3-AAesV/",
+  "https://vt.tokopedia.com/t/ZS9aQhLV5WpkY-uk3SH/",
+  "https://vt.tokopedia.com/t/ZS9mJArNHsGdE-KxtEe/"
+];
 
-keyInput.addEventListener("input", () => {
-  localStorage.setItem("donat_upload_key", keyInput.value);
+let lastTikTokIndex = -1;
+
+document.getElementById("tiktokAffiliate")
+.addEventListener("click", function(event) {
+  let randomIndex;
+
+  do {
+    randomIndex = Math.floor(
+      Math.random() * tiktokLinks.length
+    );
+  } while (
+    tiktokLinks.length > 1 &&
+    randomIndex === lastTikTokIndex
+  );
+
+  lastTikTokIndex = randomIndex;
+
+  this.href = tiktokLinks[randomIndex];
 });
 
-// Memuat video dari URL ?v=
+// SIMPAN UPLOAD KEY
+keyInput.value =
+localStorage.getItem("donat_upload_key") || "";
+
+keyInput.addEventListener("input", () => {
+  localStorage.setItem(
+    "donat_upload_key",
+    keyInput.value
+  );
+});
+
+// MEMUAT VIDEO DARI URL
 function loadVideo() {
-  const id = new URLSearchParams(location.search).get("v");
+  const id =
+  new URLSearchParams(location.search).get("v");
 
   if (!id) return;
 
   if (!/^[a-f0-9-]{36}$/i.test(id)) {
-    statusText.textContent = "ID video tidak valid.";
+    statusText.textContent =
+    "ID video tidak valid.";
     return;
   }
 
   video.src = API + "/v/" + id;
-  statusText.textContent = "Video siap diputar.";
+  statusText.textContent =
+  "Video siap diputar.";
 }
 
 video.addEventListener("error", () => {
-  statusText.textContent = "Video gagal dimuat. Periksa koneksi atau link video.";
+  statusText.textContent =
+  "Video gagal dimuat. Periksa koneksi atau link video.";
 });
 
 video.addEventListener("playing", () => {
-  statusText.textContent = "Video sedang diputar.";
+  statusText.textContent =
+  "Video sedang diputar.";
 });
 
 video.addEventListener("pause", () => {
@@ -308,12 +336,17 @@ video.addEventListener("pause", () => {
   }
 });
 
-// Upload video
+// UPLOAD VIDEO
 async function uploadVideo() {
   const key = keyInput.value.trim();
-  const file = document.getElementById("file").files[0];
-  const btn = document.getElementById("uploadBtn");
-  const uploadStatus = document.getElementById("uploadStatus");
+  const file =
+  document.getElementById("file").files[0];
+
+  const btn =
+  document.getElementById("uploadBtn");
+
+  const uploadStatus =
+  document.getElementById("uploadStatus");
 
   if (!key) {
     alert("Masukkan Upload Key terlebih dahulu.");
@@ -337,47 +370,70 @@ async function uploadVideo() {
 
   btn.disabled = true;
   btn.textContent = "Mengupload...";
-  uploadStatus.textContent = "Mohon tunggu, video sedang diupload.";
+
+  uploadStatus.textContent =
+  "Mohon tunggu, video sedang diupload.";
 
   try {
-    const response = await fetch(API + "/upload", {
-      method: "POST",
-      headers: {
-        "Content-Type": file.type || "application/octet-stream",
-        "X-Upload-Key": key
-      },
-      body: file
-    });
+    const response = await fetch(
+      API + "/upload",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type":
+          file.type || "application/octet-stream",
+          "X-Upload-Key": key
+        },
+        body: file
+      }
+    );
 
     const result = await response.json();
 
     if (!response.ok || !result.id) {
-      throw new Error(result.error || "Upload gagal.");
+      throw new Error(
+        result.error || "Upload gagal."
+      );
     }
 
-    shareLink = location.origin + location.pathname + "?v=" + result.id;
+    shareLink =
+    location.origin +
+    location.pathname +
+    "?v=" +
+    result.id;
 
     video.src = API + "/v/" + result.id;
-    statusText.textContent = "Video berhasil diupload.";
 
-    uploadStatus.textContent = "Upload berhasil!";
-    document.getElementById("copyBtn").style.display = "block";
+    statusText.textContent =
+    "Video berhasil diupload.";
+
+    uploadStatus.textContent =
+    "Upload berhasil!";
+
+    document.getElementById("copyBtn")
+    .style.display = "block";
 
   } catch (error) {
-    uploadStatus.textContent = "Gagal: " + error.message;
+    uploadStatus.textContent =
+    "Gagal: " + error.message;
+
   } finally {
     btn.disabled = false;
     btn.textContent = "Upload Video";
   }
 }
 
-// Salin link video
+// SALIN LINK VIDEO
 async function copyLink() {
   if (!shareLink) return;
 
   try {
-    await navigator.clipboard.writeText(shareLink);
+    await navigator.clipboard.writeText(
+      shareLink
+    );
+
     alert("Link video berhasil disalin!");
+
   } catch (error) {
     prompt("Salin link video ini:", shareLink);
   }
