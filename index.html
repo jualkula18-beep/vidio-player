@@ -95,6 +95,15 @@ video{
   background:#000;
 }
 
+/* SEMBUNYIKAN TOMBOL FULLSCREEN */
+video::-webkit-media-controls-fullscreen-button{
+  display:none !important;
+}
+
+video::-webkit-media-controls-overflow-button{
+  display:none !important;
+}
+
 .play-gate{
   position:absolute;
   inset:0;
@@ -201,7 +210,7 @@ footer{
         id="video"
         playsinline
         preload="metadata"
-        controlsList="nodownload"
+        controlsList="nodownload nofullscreen"
         oncontextmenu="return false">
       </video>
 
