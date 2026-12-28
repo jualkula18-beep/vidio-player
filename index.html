@@ -316,42 +316,81 @@ const adsterraLink =
 
 let shareLink = "";
 let playClickCount = 0;
+let waitingForAdReturn = false;
 
-// KLIK PERTAMA ADSTERRA, KLIK KEDUA PUTAR VIDEO
+// KLIK PERTAMA ADSTERRA, KEMBALI COBA PUTAR VIDEO
 function startWatching() {
   if (!video.src) {
     statusText.textContent = "Video belum tersedia.";
     return;
   }
 
-  // KLIK PERTAMA: ADSTERRA
+  // KLIK PERTAMA: BUKA ADSTERRA
   if (playClickCount === 0) {
     playClickCount = 1;
+    waitingForAdReturn = true;
 
-    window.open(
+    const adWindow = window.open(
       adsterraLink,
       "_blank",
       "noopener"
     );
 
-    statusText.textContent =
-      "Iklan selesai. Tekan PLAY sekali lagi untuk menonton.";
+    if (!adWindow) {
+      statusText.textContent =
+        "Iklan mungkin diblokir browser. Tekan PLAY lagi untuk menonton.";
+      waitingForAdReturn = false;
+    } else {
+      statusText.textContent =
+        "Setelah membuka iklan, kembali ke halaman ini untuk menonton.";
+    }
 
     return;
   }
 
-  // KLIK KEDUA: PUTAR VIDEO
+  // KLIK BERIKUTNYA: PUTAR VIDEO
+  playVideo();
+}
+
+// COBA MEMUTAR VIDEO
+function playVideo() {
   playGate.style.display = "none";
   video.controls = true;
 
-  video.play().catch(() => {
+  video.play().then(() => {
+    waitingForAdReturn = false;
+    statusText.textContent = "Video sedang diputar.";
+  }).catch(() => {
     playGate.style.display = "flex";
     statusText.textContent =
-      "Video belum bisa diputar. Coba lagi atau buka di Chrome.";
+      "Autoplay diblokir. Tekan PLAY untuk memutar video.";
   });
 }
 
-// COBA BUKA HALAMAN LANGSUNG DI GOOGLE CHROME ANDROID
+// COBA PUTAR OTOMATIS SAAT KEMBALI DARI TAB IKLAN
+document.addEventListener("visibilitychange", () => {
+  if (
+    document.visibilityState === "visible" &&
+    waitingForAdReturn &&
+    playClickCount === 1 &&
+    video.src
+  ) {
+    playVideo();
+  }
+});
+
+// COBA JUGA SAAT HALAMAN KEMBALI FOKUS
+window.addEventListener("focus", () => {
+  if (
+    waitingForAdReturn &&
+    playClickCount === 1 &&
+    video.src
+  ) {
+    playVideo();
+  }
+});
+
+// BUKA HALAMAN DI GOOGLE CHROME ANDROID
 function openInChrome() {
   const current = new URL(location.href);
 
@@ -478,8 +517,9 @@ async function uploadVideo() {
 
     playGate.style.display = "flex";
 
-    // RESET KLIK UNTUK VIDEO BARU
+    // RESET URUTAN KLIK UNTUK VIDEO BARU
     playClickCount = 0;
+    waitingForAdReturn = false;
 
     statusText.textContent =
       "Video berhasil diupload. Tekan Play untuk menonton.";
