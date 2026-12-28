@@ -62,25 +62,6 @@ h3{
   font-size:16px;
 }
 
-.social{
-  display:flex;
-  gap:10px;
-}
-
-.social a{
-  flex:1;
-  text-align:center;
-  padding:12px 5px;
-  border-radius:10px;
-  color:#fff;
-  text-decoration:none;
-  font-size:13px;
-  font-weight:bold;
-}
-
-.telegram{background:#229ed9}
-.whatsapp{background:#20b96b}
-
 .video-box{
   position:relative;
   background:#000;
@@ -202,21 +183,6 @@ footer{
 <main class="container">
 
   <section class="card">
-    <h3>Gabung Komunitas</h3>
-    <div class="social">
-      <a class="telegram"
-         href="https://t.me/+MdGaM-uYncUxZWFl"
-         target="_blank"
-         rel="noopener">Telegram</a>
-
-      <a class="whatsapp"
-         href="https://whatsapp.com/channel/0029VbDG16g0lwgkSd0MZB3H"
-         target="_blank"
-         rel="noopener">WhatsApp</a>
-    </div>
-  </section>
-
-  <section class="card">
     <h3>▶ Pemutar Video</h3>
 
     <div class="video-box">
@@ -314,36 +280,60 @@ const playGate = document.getElementById("playGate");
 const adsterraLink =
 "https://asiafilm.org/4/6a65263d32e3662e9f5567bf4eadde47";
 
-let shareLink = "";
-let playClickCount = 0;
-let waitingForAdReturn = false;
+const tiktokLinks = [
+  "https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/",
+  "https://vt.tokopedia.com/t/ZS9a7LHts1Jq3-AAesV/",
+  "https://vt.tokopedia.com/t/ZS9aQhLV5WpkY-uk3SH/",
+  "https://vt.tokopedia.com/t/ZS9mJArNHsGdE-KxtEe/"
+];
 
-// KLIK PERTAMA ADSTERRA, KEMBALI COBA PUTAR VIDEO
-function startWatching() {
-  if (!video.src) {
+let shareLink = "";
+let adsOpened = false;
+let waitingForReturn = false;
+let lastTikTokIndex = -1;
+
+// PILIH LINK TIKTOK ACAK TANPA PENGULANGAN BERURUTAN
+function getRandomTikTok(){
+  let index;
+
+  do{
+    index = Math.floor(Math.random() * tiktokLinks.length);
+  }while(
+    tiktokLinks.length > 1 &&
+    index === lastTikTokIndex
+  );
+
+  lastTikTokIndex = index;
+  return tiktokLinks[index];
+}
+
+// KLIK PLAY
+function startWatching(){
+
+  if(!video.src){
     statusText.textContent = "Video belum tersedia.";
     return;
   }
 
-  // KLIK PERTAMA: BUKA ADSTERRA
-  if (playClickCount === 0) {
-    playClickCount = 1;
-    waitingForAdReturn = true;
+  // KLIK PERTAMA: BUKA KEDUA LINK IKLAN
+  if(!adsOpened){
+    adsOpened = true;
+    waitingForReturn = true;
 
-    const adWindow = window.open(
+    // BUKA ADSTERRA
+    window.open(
       adsterraLink,
-      "_blank",
-      "noopener"
+      "_blank"
     );
 
-    if (!adWindow) {
-      statusText.textContent =
-        "Iklan mungkin diblokir browser. Tekan PLAY lagi untuk menonton.";
-      waitingForAdReturn = false;
-    } else {
-      statusText.textContent =
-        "Setelah membuka iklan, kembali ke halaman ini untuk menonton.";
-    }
+    // BUKA TIKTOK AFFILIATE ACAK
+    window.open(
+      getRandomTikTok(),
+      "_blank"
+    );
+
+    statusText.textContent =
+      "Iklan telah dibuka. Kembali ke halaman video untuk menonton.";
 
     return;
   }
@@ -352,46 +342,54 @@ function startWatching() {
   playVideo();
 }
 
-// COBA MEMUTAR VIDEO
-function playVideo() {
+// PUTAR VIDEO
+function playVideo(){
+
+  if(!video.src) return;
+
   playGate.style.display = "none";
   video.controls = true;
 
   video.play().then(() => {
-    waitingForAdReturn = false;
+    waitingForReturn = false;
     statusText.textContent = "Video sedang diputar.";
   }).catch(() => {
     playGate.style.display = "flex";
     statusText.textContent =
-      "Autoplay diblokir. Tekan PLAY untuk memutar video.";
+      "Tekan PLAY sekali lagi untuk memutar video.";
   });
 }
 
-// COBA PUTAR OTOMATIS SAAT KEMBALI DARI TAB IKLAN
+// COBA PUTAR OTOMATIS SAAT KEMBALI DARI IKLAN
 document.addEventListener("visibilitychange", () => {
-  if (
+
+  if(
     document.visibilityState === "visible" &&
-    waitingForAdReturn &&
-    playClickCount === 1 &&
+    waitingForReturn &&
+    adsOpened &&
     video.src
-  ) {
+  ){
     playVideo();
   }
+
 });
 
-// COBA JUGA SAAT HALAMAN KEMBALI FOKUS
+// SAAT HALAMAN KEMBALI FOKUS
 window.addEventListener("focus", () => {
-  if (
-    waitingForAdReturn &&
-    playClickCount === 1 &&
+
+  if(
+    waitingForReturn &&
+    adsOpened &&
     video.src
-  ) {
+  ){
     playVideo();
   }
+
 });
 
-// BUKA HALAMAN DI GOOGLE CHROME ANDROID
-function openInChrome() {
+// BUKA GOOGLE CHROME ANDROID
+function openInChrome(){
+
   const current = new URL(location.href);
 
   const chromeIntent =
@@ -417,17 +415,18 @@ keyInput.addEventListener("input", () => {
 });
 
 // MEMUAT VIDEO DARI URL ?v=
-function loadVideo() {
+function loadVideo(){
+
   const id =
     new URLSearchParams(location.search).get("v");
 
-  if (!id) {
+  if(!id){
     statusText.textContent =
       "Belum ada video. Upload video terlebih dahulu.";
     return;
   }
 
-  if (!/^[a-f0-9-]{36}$/i.test(id)) {
+  if(!/^[a-f0-9-]{36}$/i.test(id)){
     statusText.textContent = "ID video tidak valid.";
     return;
   }
@@ -450,35 +449,36 @@ video.addEventListener("playing", () => {
 });
 
 video.addEventListener("pause", () => {
-  if (!video.ended && video.currentTime > 0) {
+  if(!video.ended && video.currentTime > 0){
     statusText.textContent = "Video dijeda.";
   }
 });
 
 // UPLOAD VIDEO
-async function uploadVideo() {
+async function uploadVideo(){
+
   const key = keyInput.value.trim();
   const file = document.getElementById("file").files[0];
   const btn = document.getElementById("uploadBtn");
   const uploadStatus =
     document.getElementById("uploadStatus");
 
-  if (!key) {
+  if(!key){
     alert("Masukkan Upload Key terlebih dahulu.");
     return;
   }
 
-  if (!file) {
+  if(!file){
     alert("Pilih video terlebih dahulu.");
     return;
   }
 
-  if (!file.type.startsWith("video/")) {
+  if(!file.type.startsWith("video/")){
     alert("File harus berupa video.");
     return;
   }
 
-  if (file.size > 100 * 1024 * 1024) {
+  if(file.size > 100 * 1024 * 1024){
     alert("Ukuran video maksimal 100 MB.");
     return;
   }
@@ -488,7 +488,8 @@ async function uploadVideo() {
   uploadStatus.textContent =
     "Mohon tunggu, video sedang diupload.";
 
-  try {
+  try{
+
     const response = await fetch(API + "/upload", {
       method: "POST",
       headers: {
@@ -501,7 +502,7 @@ async function uploadVideo() {
 
     const result = await response.json();
 
-    if (!response.ok || !result.id) {
+    if(!response.ok || !result.id){
       throw new Error(result.error || "Upload gagal.");
     }
 
@@ -517,9 +518,9 @@ async function uploadVideo() {
 
     playGate.style.display = "flex";
 
-    // RESET URUTAN KLIK UNTUK VIDEO BARU
-    playClickCount = 0;
-    waitingForAdReturn = false;
+    // RESET IKLAN UNTUK VIDEO BARU
+    adsOpened = false;
+    waitingForReturn = false;
 
     statusText.textContent =
       "Video berhasil diupload. Tekan Play untuk menonton.";
@@ -529,26 +530,31 @@ async function uploadVideo() {
     document.getElementById("copyBtn")
       .style.display = "block";
 
-  } catch (error) {
+  }catch(error){
+
     uploadStatus.textContent =
       "Gagal: " + error.message;
 
-  } finally {
+  }finally{
+
     btn.disabled = false;
     btn.textContent = "Upload Video";
+
   }
 }
 
 // SALIN LINK VIDEO
-async function copyLink() {
-  if (!shareLink) return;
+async function copyLink(){
 
-  try {
+  if(!shareLink) return;
+
+  try{
     await navigator.clipboard.writeText(shareLink);
     alert("Link video berhasil disalin!");
-  } catch (error) {
+  }catch(error){
     prompt("Salin link video ini:", shareLink);
   }
+
 }
 
 loadVideo();
