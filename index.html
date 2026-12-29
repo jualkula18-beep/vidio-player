@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -9,70 +10,88 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
   margin:0;
   font-family:Arial,sans-serif;
   background:#f4f8ff;
   color:#17243a;
 }
+
 header{
   background:#fff;
-  padding:20px;
+  padding:15px;
   text-align:center;
   border-bottom:1px solid #e5ebf5;
 }
+
 .logo{
   font-size:25px;
   font-weight:900;
   color:#2878e8;
   letter-spacing:1px;
 }
+
 .subtitle{
   font-size:12px;
   color:#78869b;
-  margin-top:5px;
+  margin-top:4px;
 }
+
 .container{
   width:100%;
-  max-width:720px;
+  max-width:850px;
   margin:auto;
-  padding:16px;
+  padding:10px 12px;
 }
+
+/* IKLAN ATAS DAN BAWAH */
 .ad-slot{
   width:100%;
   max-width:320px;
-  min-height:100px;
-  margin:12px auto 18px;
+  min-height:0;
+  margin:6px auto;
   display:flex;
   justify-content:center;
   align-items:center;
   overflow:hidden;
   text-align:center;
 }
+
+/* KARTU */
 .card{
   background:#fff;
   border:1px solid #e5ebf5;
-  border-radius:16px;
-  padding:16px;
-  margin-bottom:16px;
-  box-shadow:0 5px 18px rgba(30,70,130,.05);
+  border-radius:14px;
+  padding:12px;
+  margin-bottom:10px;
+  box-shadow:0 3px 12px rgba(30,70,130,.04);
 }
+
 h3{
-  margin:0 0 12px;
+  margin:0 0 8px;
   font-size:16px;
 }
+
+/* AREA VIDEO */
 .video-box{
   position:relative;
+  width:100%;
   background:#000;
-  border-radius:13px;
+  border-radius:10px;
   overflow:hidden;
+  line-height:0;
 }
+
 video{
   width:100%;
+  height:auto;
+  max-height:78vh;
   display:block;
-  max-height:65vh;
+  object-fit:contain;
   background:#000;
 }
+
 .play-gate{
   position:absolute;
   inset:0;
@@ -82,9 +101,11 @@ video{
   background:rgba(0,0,0,.25);
   z-index:3;
 }
+
 .play-gate.hidden{
   display:none;
 }
+
 .play-gate button{
   width:85%;
   max-width:300px;
@@ -100,12 +121,15 @@ video{
   touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;
 }
+
 .status{
   font-size:12px;
   color:#718096;
   text-align:center;
-  margin-top:12px;
+  margin-top:8px;
+  line-height:1.4;
 }
+
 input[type="password"],
 input[type="file"]{
   width:100%;
@@ -115,6 +139,7 @@ input[type="file"]{
   margin-bottom:10px;
   background:#fff;
 }
+
 button{
   width:100%;
   border:none;
@@ -126,19 +151,22 @@ button{
   font-size:14px;
   cursor:pointer;
 }
+
 button:disabled{
   opacity:.6;
   cursor:not-allowed;
 }
+
 .secondary{
   background:#eaf2ff;
   color:#2878e8;
   margin-top:8px;
 }
+
 .full-video-button{
   display:block;
   width:100%;
-  margin-top:12px;
+  margin-top:10px;
   padding:13px;
   background:#2878e8;
   color:#fff;
@@ -148,11 +176,31 @@ button:disabled{
   font-size:14px;
   font-weight:bold;
 }
+
 footer{
   text-align:center;
   color:#91a0b5;
   font-size:12px;
-  padding:20px;
+  padding:14px;
+}
+
+@media(max-width:480px){
+  .container{
+    padding:8px;
+  }
+
+  .card{
+    padding:10px;
+    margin-bottom:8px;
+  }
+
+  video{
+    max-height:75vh;
+  }
+
+  .ad-slot{
+    margin:4px auto;
+  }
 }
 </style>
 </head>
@@ -175,6 +223,7 @@ footer{
 
   <!-- PEMUTAR VIDEO -->
   <section class="card">
+
     <h3>▶ Pemutar Video</h3>
 
     <div class="video-box">
@@ -206,6 +255,7 @@ footer{
       rel="noopener noreferrer">
       🔗 CEK FULL VIDEO
     </a>
+
   </section>
 
   <!-- IKLAN BAWAH -->
@@ -217,6 +267,7 @@ footer{
 
   <!-- UPLOAD VIDEO -->
   <section class="card">
+
     <h3>📤 Upload Video</h3>
 
     <input type="password" id="key"
@@ -236,6 +287,7 @@ footer{
       style="display:none">
       Salin Link Video
     </button>
+
   </section>
 
 </main>
@@ -270,7 +322,6 @@ function startWatching(){
   }
 
   playClickCount = 1;
-
   video.controls = true;
 
   video.play().catch(() => {
@@ -280,24 +331,22 @@ function startWatching(){
   });
 }
 
-// SETELAH VIDEO BERHASIL DIPUTAR
+// HILANGKAN TULISAN PLAY SETELAH VIDEO BERJALAN
 video.addEventListener("playing", () => {
 
   videoStarted = true;
-
-  // HILANGKAN TULISAN PLAY VIDEO
   playGate.classList.add("hidden");
 
   statusText.textContent =
     "Video sedang diputar.";
 });
 
-// KLIK KEDUA DAN SETERUSNYA PADA AREA VIDEO
+// KLIK BERIKUTNYA PADA AREA VIDEO
 video.addEventListener("click", function(event){
 
   if(!videoStarted) return;
 
-  // Jangan ganggu klik kontrol bawaan video
+  // Abaikan klik pada kontrol bawaan video
   if(event.target !== video) return;
 
   playClickCount++;
@@ -305,19 +354,20 @@ video.addEventListener("click", function(event){
   // KLIK GENAP: BUKA ADSTERRA
   if(playClickCount % 2 === 0){
 
-    window.open(
+    const adWindow = window.open(
       ADSTERRA_LINK,
-      "_blank",
-      "noopener"
+      "_blank"
     );
 
-    statusText.textContent =
-      "Video tetap di halaman ini.";
+    if(!adWindow){
+      statusText.textContent =
+        "Iklan mungkin diblokir browser. Izinkan pop-up.";
+    }
 
     return;
   }
 
-  // KLIK GANJIL: LANJUTKAN VIDEO
+  // KLIK GANJIL: PLAY / LANJUTKAN
   if(video.paused){
     video.play().catch(() => {
       statusText.textContent =
@@ -371,6 +421,7 @@ video.addEventListener("pause", () => {
 });
 
 video.addEventListener("error", () => {
+
   playGate.classList.remove("hidden");
   videoStarted = false;
 
