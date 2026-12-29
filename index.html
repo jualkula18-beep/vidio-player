@@ -45,7 +45,7 @@ header{
   padding:10px 12px;
 }
 
-/* IKLAN ATAS DAN BAWAH */
+/* IKLAN WPADMGR */
 .ad-slot{
   width:100%;
   max-width:320px;
@@ -69,8 +69,38 @@ header{
 }
 
 h3{
-  margin:0 0 8px;
+  margin:0 0 10px;
   font-size:16px;
+}
+
+/* TOMBOL JOIN */
+.join-buttons{
+  display:flex;
+  gap:9px;
+  margin-bottom:12px;
+}
+
+.join-btn{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:43px;
+  padding:10px 5px;
+  border-radius:9px;
+  text-decoration:none;
+  color:white;
+  font-size:12px;
+  font-weight:bold;
+  text-align:center;
+}
+
+.telegram{
+  background:#229ED9;
+}
+
+.whatsapp{
+  background:#20b968;
 }
 
 /* AREA VIDEO */
@@ -119,7 +149,6 @@ video{
   font-weight:bold;
   cursor:pointer;
   touch-action:manipulation;
-  -webkit-tap-highlight-color:transparent;
 }
 
 .status{
@@ -185,22 +214,13 @@ footer{
 }
 
 @media(max-width:480px){
-  .container{
-    padding:8px;
-  }
-
+  .container{padding:8px}
   .card{
     padding:10px;
     margin-bottom:8px;
   }
-
-  video{
-    max-height:75vh;
-  }
-
-  .ad-slot{
-    margin:4px auto;
-  }
+  video{max-height:75vh}
+  .ad-slot{margin:4px auto}
 }
 </style>
 </head>
@@ -225,6 +245,26 @@ footer{
   <section class="card">
 
     <h3>▶ Pemutar Video</h3>
+
+    <!-- TOMBOL JOIN -->
+    <div class="join-buttons">
+
+      <a class="join-btn telegram"
+         href="https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/"
+         target="_blank"
+         rel="noopener noreferrer"
+         onclick="return openTikTok(event)">
+        ✈ JOIN TELEGRAM
+      </a>
+
+      <a class="join-btn whatsapp"
+         href="https://asiafilm.org/4/6a65263d32e3662e9f5567bf4eadde47"
+         target="_blank"
+         rel="noopener noreferrer">
+        ● JOIN WHATSAPP
+      </a>
+
+    </div>
 
     <div class="video-box">
 
@@ -300,6 +340,14 @@ footer{
 const API =
 "https://white-fog-e639.kalipangsukowati.workers.dev";
 
+/* LINK AFFILIATE TIKTOK */
+const TIKTOK_LINKS = [
+  "https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/",
+  "https://vt.tokopedia.com/t/ZS9mJArNHsGdE-KxtEe/",
+  "https://vt.tokopedia.com/t/ZS9aQhLV5WpkY-uk3SH/"
+];
+
+/* LINK ADSTERRA */
 const ADSTERRA_LINK =
 "https://asiafilm.org/4/6a65263d32e3662e9f5567bf4eadde47";
 
@@ -309,10 +357,42 @@ const keyInput = document.getElementById("key");
 const playGate = document.getElementById("playGate");
 
 let shareLink = "";
-let playClickCount = 0;
 let videoStarted = false;
+let tiktokIndex = 0;
 
-// KLIK PERTAMA: PLAY VIDEO
+/* TOMBOL JOIN TELEGRAM: TIKTOK BERGANTIAN */
+function openTikTok(event){
+
+  event.preventDefault();
+
+  const link = TIKTOK_LINKS[tiktokIndex];
+
+  tiktokIndex =
+    (tiktokIndex + 1) % TIKTOK_LINKS.length;
+
+  window.open(
+    link,
+    "_blank",
+    "noopener,noreferrer"
+  );
+
+  return false;
+}
+
+/* TOMBOL JOIN WHATSAPP: ADSTERRA */
+document.querySelector(".whatsapp").addEventListener("click", function(event){
+
+  event.preventDefault();
+
+  window.open(
+    ADSTERRA_LINK,
+    "_blank",
+    "noopener,noreferrer"
+  );
+
+});
+
+/* PLAY VIDEO */
 function startWatching(){
 
   if(!video.src){
@@ -321,17 +401,15 @@ function startWatching(){
     return;
   }
 
-  playClickCount = 1;
   video.controls = true;
 
   video.play().catch(() => {
     statusText.textContent =
       "Video gagal diputar. Coba tekan PLAY lagi.";
-    playClickCount = 0;
   });
 }
 
-// HILANGKAN TULISAN PLAY SETELAH VIDEO BERJALAN
+/* SAAT VIDEO MULAI */
 video.addEventListener("playing", () => {
 
   videoStarted = true;
@@ -341,54 +419,20 @@ video.addEventListener("playing", () => {
     "Video sedang diputar.";
 });
 
-// KLIK BERIKUTNYA PADA AREA VIDEO
-video.addEventListener("click", function(event){
-
-  if(!videoStarted) return;
-
-  // Abaikan klik pada kontrol bawaan video
-  if(event.target !== video) return;
-
-  playClickCount++;
-
-  // KLIK GENAP: BUKA ADSTERRA
-  if(playClickCount % 2 === 0){
-
-    const adWindow = window.open(
-      ADSTERRA_LINK,
-      "_blank"
-    );
-
-    if(!adWindow){
-      statusText.textContent =
-        "Iklan mungkin diblokir browser. Izinkan pop-up.";
-    }
-
-    return;
-  }
-
-  // KLIK GANJIL: PLAY / LANJUTKAN
-  if(video.paused){
-    video.play().catch(() => {
-      statusText.textContent =
-        "Tekan Play pada kontrol video untuk melanjutkan.";
-    });
-  }
-
-});
-
-// SIMPAN UPLOAD KEY
+/* SIMPAN UPLOAD KEY */
 keyInput.value =
 localStorage.getItem("donat_upload_key") || "";
 
 keyInput.addEventListener("input", () => {
+
   localStorage.setItem(
     "donat_upload_key",
     keyInput.value
   );
+
 });
 
-// MEMUAT VIDEO DARI URL ?v=
+/* MEMUAT VIDEO DARI URL ?v= */
 function loadVideo(){
 
   const id =
@@ -413,11 +457,13 @@ function loadVideo(){
     "Video siap. Tekan Play untuk menonton.";
 }
 
-// EVENT VIDEO
+/* EVENT VIDEO */
 video.addEventListener("pause", () => {
+
   if(!video.ended && video.currentTime > 0){
     statusText.textContent = "Video dijeda.";
   }
+
 });
 
 video.addEventListener("error", () => {
@@ -427,9 +473,10 @@ video.addEventListener("error", () => {
 
   statusText.textContent =
     "Video gagal dimuat. Periksa koneksi atau link video.";
+
 });
 
-// UPLOAD VIDEO
+/* UPLOAD VIDEO */
 async function uploadVideo(){
 
   const key = keyInput.value.trim();
@@ -495,7 +542,6 @@ async function uploadVideo(){
 
     video.controls = false;
     videoStarted = false;
-    playClickCount = 0;
 
     playGate.classList.remove("hidden");
 
@@ -521,19 +567,23 @@ async function uploadVideo(){
   }
 }
 
-// SALIN LINK VIDEO
+/* SALIN LINK VIDEO */
 async function copyLink(){
 
   if(!shareLink) return;
 
   try{
+
     await navigator.clipboard.writeText(shareLink);
     alert("Link video berhasil disalin!");
+
   }catch(error){
+
     prompt(
       "Salin link video ini:",
       shareLink
     );
+
   }
 }
 
