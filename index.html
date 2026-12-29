@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -39,8 +38,6 @@ header{
   margin:auto;
   padding:16px;
 }
-
-/* AREA IKLAN ATAS DAN BAWAH */
 .ad-slot{
   width:100%;
   max-width:320px;
@@ -52,28 +49,6 @@ header{
   overflow:hidden;
   text-align:center;
 }
-.ad-slot script{
-  max-width:100%;
-}
-
-.join-buttons{
-  display:flex;
-  gap:10px;
-  margin-bottom:16px;
-}
-.join-button{
-  flex:1;
-  display:block;
-  padding:14px 8px;
-  text-align:center;
-  text-decoration:none;
-  border-radius:12px;
-  color:#fff;
-  font-size:13px;
-  font-weight:bold;
-}
-.telegram{background:#168bd2}
-.whatsapp{background:#16a765}
 .card{
   background:#fff;
   border:1px solid #e5ebf5;
@@ -176,9 +151,6 @@ footer{
   font-size:12px;
   padding:20px;
 }
-@media(max-width:360px){
-  .join-button{font-size:11px}
-}
 </style>
 </head>
 
@@ -196,32 +168,11 @@ footer{
     <script async src="https://js.wpadmngr.com/static/adManager.js" data-admpid="477821"></script>
   </div>
 
-  <!-- TOMBOL JOIN -->
-  <div class="join-buttons">
-
-    <a class="join-button telegram"
-      href="https://asiafilm.org/4/6a65263d32e3662e9f5567bf4eadde47"
-      target="_blank"
-      rel="noopener noreferrer">
-      ✈ JOIN TELEGRAM
-    </a>
-
-    <a class="join-button whatsapp"
-      id="whatsappButton"
-      href="https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/"
-      target="_blank"
-      rel="noopener noreferrer">
-      ☎ JOIN WHATSAPP
-    </a>
-
-  </div>
-
   <!-- PEMUTAR VIDEO -->
   <section class="card">
     <h3>▶ Pemutar Video</h3>
 
     <div class="video-box">
-
       <video
         id="video"
         playsinline
@@ -236,7 +187,6 @@ footer{
           ▶ PLAY VIDEO
         </button>
       </div>
-
     </div>
 
     <div class="status" id="status">
@@ -289,6 +239,9 @@ footer{
 const API =
 "https://white-fog-e639.kalipangsukowati.workers.dev";
 
+const ADSTERRA_LINK =
+"https://asiafilm.org/4/6a65263d32e3662e9f5567bf4eadde47";
+
 const video = document.getElementById("video");
 const statusText = document.getElementById("status");
 const keyInput = document.getElementById("key");
@@ -296,28 +249,23 @@ const playGate = document.getElementById("playGate");
 
 let shareLink = "";
 
-// LINK AFFILIATE BERGANTIAN
-const affiliateLinks = [
-  "https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/",
-  "https://vt.tokopedia.com/t/ZS9a7LHts1Jq3-AAesV/",
-  "https://vt.tokopedia.com/t/ZS9aQhLV5WpkY-uk3SH/",
-  "https://vt.tokopedia.com/t/ZS9mJArNHsGdE-KxtEe/"
-];
-
-let affiliateIndex = 0;
-
-document.getElementById("whatsappButton")
-.addEventListener("click", function(){
-  this.href = affiliateLinks[affiliateIndex];
-  affiliateIndex =
-    (affiliateIndex + 1) % affiliateLinks.length;
-});
-
-// PLAY VIDEO
+// PLAY VIDEO + BUKA DIRECT LINK ADSTERRA
 function startWatching(){
 
   if(!video.src){
     statusText.textContent = "Video belum tersedia.";
+    return;
+  }
+
+  // Buka iklan di tab baru melalui klik pengunjung
+  const adWindow = window.open(
+    ADSTERRA_LINK,
+    "_blank"
+  );
+
+  if(!adWindow){
+    statusText.textContent =
+      "Tab iklan mungkin diblokir. Izinkan pop-up lalu tekan Play lagi.";
     return;
   }
 
