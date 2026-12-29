@@ -79,8 +79,9 @@ video{
   display:flex;
   align-items:center;
   justify-content:center;
-  background:rgba(0,0,0,.35);
-  z-index:2;
+  background:transparent;
+  z-index:3;
+  pointer-events:none;
 }
 .play-gate button{
   width:85%;
@@ -95,7 +96,9 @@ video{
   font-weight:bold;
   cursor:pointer;
   touch-action:manipulation;
+  pointer-events:auto;
   -webkit-tap-highlight-color:transparent;
+  box-shadow:0 4px 15px rgba(0,0,0,.25);
 }
 .status{
   font-size:12px;
@@ -165,7 +168,9 @@ footer{
 
   <!-- IKLAN ATAS -->
   <div class="ad-slot">
-    <script async src="https://js.wpadmngr.com/static/adManager.js" data-admpid="477821"></script>
+    <script async
+      src="https://js.wpadmngr.com/static/adManager.js"
+      data-admpid="477821"></script>
   </div>
 
   <!-- PEMUTAR VIDEO -->
@@ -173,6 +178,7 @@ footer{
     <h3>▶ Pemutar Video</h3>
 
     <div class="video-box">
+
       <video
         id="video"
         playsinline
@@ -182,11 +188,13 @@ footer{
         oncontextmenu="return false">
       </video>
 
+      <!-- SATU TOMBOL UNTUK PLAY DAN IKLAN -->
       <div class="play-gate" id="playGate">
         <button type="button" onclick="startWatching()">
           ▶ PLAY VIDEO
         </button>
       </div>
+
     </div>
 
     <div class="status" id="status">
@@ -203,7 +211,9 @@ footer{
 
   <!-- IKLAN BAWAH -->
   <div class="ad-slot">
-    <script async src="https://js.wpadmngr.com/static/adManager.js" data-admpid="477821"></script>
+    <script async
+      src="https://js.wpadmngr.com/static/adManager.js"
+      data-admpid="477821"></script>
   </div>
 
   <!-- UPLOAD VIDEO -->
@@ -248,40 +258,54 @@ const keyInput = document.getElementById("key");
 const playGate = document.getElementById("playGate");
 
 let shareLink = "";
+let playClickCount = 0;
 
-// PLAY VIDEO + BUKA DIRECT LINK ADSTERRA
+// POLA KLIK:
+// 1 PLAY
+// 2 ADSTERRA
+// 3 PLAY
+// 4 ADSTERRA
+// BERULANG SETERUSNYA
+
 function startWatching(){
 
   if(!video.src){
-    statusText.textContent = "Video belum tersedia.";
-    return;
-  }
-
-  // Buka iklan di tab baru melalui klik pengunjung
-  const adWindow = window.open(
-    ADSTERRA_LINK,
-    "_blank"
-  );
-
-  if(!adWindow){
     statusText.textContent =
-      "Tab iklan mungkin diblokir. Izinkan pop-up lalu tekan Play lagi.";
+      "Video belum tersedia.";
     return;
   }
 
-  statusText.textContent = "Memuat video...";
-  video.controls = true;
-  playGate.style.display = "none";
+  playClickCount++;
 
-  const playPromise = video.play();
+  // KLIK GENAP: BUKA ADSTERRA
+  if(playClickCount % 2 === 0){
 
-  if(playPromise !== undefined){
-    playPromise.catch(() => {
-      playGate.style.display = "flex";
+    const adWindow = window.open(
+      ADSTERRA_LINK,
+      "_blank"
+    );
+
+    if(!adWindow){
       statusText.textContent =
-        "Video belum berhasil diputar. Coba tekan PLAY lagi.";
-    });
+        "Iklan mungkin diblokir browser. Izinkan pop-up.";
+    }else{
+      statusText.textContent =
+        "Iklan dibuka. Video tetap di halaman ini.";
+    }
+
+    return;
   }
+
+  // KLIK GANJIL: PLAY / LANJUTKAN VIDEO
+  video.controls = true;
+
+  statusText.textContent =
+    "Memuat video...";
+
+  video.play().catch(() => {
+    statusText.textContent =
+      "Video gagal diputar. Coba tekan PLAY lagi.";
+  });
 }
 
 // SIMPAN UPLOAD KEY
@@ -308,13 +332,13 @@ function loadVideo(){
   }
 
   if(!/^[a-f0-9-]{36}$/i.test(id)){
-    statusText.textContent = "ID video tidak valid.";
+    statusText.textContent =
+      "ID video tidak valid.";
     return;
   }
 
   video.src = API + "/v/" + id;
   video.controls = false;
-  playGate.style.display = "flex";
 
   statusText.textContent =
     "Video siap. Tekan Play untuk menonton.";
@@ -322,17 +346,18 @@ function loadVideo(){
 
 // EVENT VIDEO
 video.addEventListener("playing", () => {
-  statusText.textContent = "Video sedang diputar.";
+  statusText.textContent =
+    "Video sedang diputar.";
 });
 
 video.addEventListener("pause", () => {
   if(!video.ended && video.currentTime > 0){
-    statusText.textContent = "Video dijeda.";
+    statusText.textContent =
+      "Video dijeda.";
   }
 });
 
 video.addEventListener("error", () => {
-  playGate.style.display = "flex";
   statusText.textContent =
     "Video gagal dimuat. Periksa koneksi atau link video.";
 });
@@ -343,7 +368,8 @@ async function uploadVideo(){
   const key = keyInput.value.trim();
   const file = document.getElementById("file").files[0];
   const btn = document.getElementById("uploadBtn");
-  const uploadStatus = document.getElementById("uploadStatus");
+  const uploadStatus =
+    document.getElementById("uploadStatus");
 
   if(!key){
     alert("Masukkan Upload Key terlebih dahulu.");
@@ -367,6 +393,7 @@ async function uploadVideo(){
 
   btn.disabled = true;
   btn.textContent = "Mengupload...";
+
   uploadStatus.textContent =
     "Mohon tunggu, video sedang diupload.";
 
@@ -385,7 +412,9 @@ async function uploadVideo(){
     const result = await response.json();
 
     if(!response.ok || !result.id){
-      throw new Error(result.error || "Upload gagal.");
+      throw new Error(
+        result.error || "Upload gagal."
+      );
     }
 
     shareLink =
@@ -397,12 +426,14 @@ async function uploadVideo(){
     video.src = API + "/v/" + result.id;
     video.load();
     video.controls = false;
-    playGate.style.display = "flex";
+
+    playClickCount = 0;
 
     statusText.textContent =
       "Video berhasil diupload. Tekan Play untuk menonton.";
 
-    uploadStatus.textContent = "Upload berhasil!";
+    uploadStatus.textContent =
+      "Upload berhasil!";
 
     document.getElementById("copyBtn")
       .style.display = "block";
@@ -429,7 +460,10 @@ async function copyLink(){
     await navigator.clipboard.writeText(shareLink);
     alert("Link video berhasil disalin!");
   }catch(error){
-    prompt("Salin link video ini:", shareLink);
+    prompt(
+      "Salin link video ini:",
+      shareLink
+    );
   }
 }
 
