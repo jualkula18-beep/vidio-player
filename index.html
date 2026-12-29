@@ -79,9 +79,11 @@ video{
   display:flex;
   align-items:center;
   justify-content:center;
-  background:transparent;
+  background:rgba(0,0,0,.25);
   z-index:3;
-  pointer-events:none;
+}
+.play-gate.hidden{
+  display:none;
 }
 .play-gate button{
   width:85%;
@@ -96,9 +98,7 @@ video{
   font-weight:bold;
   cursor:pointer;
   touch-action:manipulation;
-  pointer-events:auto;
   -webkit-tap-highlight-color:transparent;
-  box-shadow:0 4px 15px rgba(0,0,0,.25);
 }
 .status{
   font-size:12px;
@@ -188,7 +188,6 @@ footer{
         oncontextmenu="return false">
       </video>
 
-      <!-- SATU TOMBOL UNTUK PLAY DAN IKLAN -->
       <div class="play-gate" id="playGate">
         <button type="button" onclick="startWatching()">
           ▶ PLAY VIDEO
@@ -259,14 +258,9 @@ const playGate = document.getElementById("playGate");
 
 let shareLink = "";
 let playClickCount = 0;
+let videoStarted = false;
 
-// POLA KLIK:
-// 1 PLAY
-// 2 ADSTERRA
-// 3 PLAY
-// 4 ADSTERRA
-// BERULANG SETERUSNYA
-
+// KLIK PERTAMA: PLAY VIDEO
 function startWatching(){
 
   if(!video.src){
@@ -275,38 +269,63 @@ function startWatching(){
     return;
   }
 
+  playClickCount = 1;
+
+  video.controls = true;
+
+  video.play().catch(() => {
+    statusText.textContent =
+      "Video gagal diputar. Coba tekan PLAY lagi.";
+    playClickCount = 0;
+  });
+}
+
+// SETELAH VIDEO BERHASIL DIPUTAR
+video.addEventListener("playing", () => {
+
+  videoStarted = true;
+
+  // HILANGKAN TULISAN PLAY VIDEO
+  playGate.classList.add("hidden");
+
+  statusText.textContent =
+    "Video sedang diputar.";
+});
+
+// KLIK KEDUA DAN SETERUSNYA PADA AREA VIDEO
+video.addEventListener("click", function(event){
+
+  if(!videoStarted) return;
+
+  // Jangan ganggu klik kontrol bawaan video
+  if(event.target !== video) return;
+
   playClickCount++;
 
   // KLIK GENAP: BUKA ADSTERRA
   if(playClickCount % 2 === 0){
 
-    const adWindow = window.open(
+    window.open(
       ADSTERRA_LINK,
-      "_blank"
+      "_blank",
+      "noopener"
     );
 
-    if(!adWindow){
-      statusText.textContent =
-        "Iklan mungkin diblokir browser. Izinkan pop-up.";
-    }else{
-      statusText.textContent =
-        "Iklan dibuka. Video tetap di halaman ini.";
-    }
+    statusText.textContent =
+      "Video tetap di halaman ini.";
 
     return;
   }
 
-  // KLIK GANJIL: PLAY / LANJUTKAN VIDEO
-  video.controls = true;
+  // KLIK GANJIL: LANJUTKAN VIDEO
+  if(video.paused){
+    video.play().catch(() => {
+      statusText.textContent =
+        "Tekan Play pada kontrol video untuk melanjutkan.";
+    });
+  }
 
-  statusText.textContent =
-    "Memuat video...";
-
-  video.play().catch(() => {
-    statusText.textContent =
-      "Video gagal diputar. Coba tekan PLAY lagi.";
-  });
-}
+});
 
 // SIMPAN UPLOAD KEY
 keyInput.value =
@@ -345,19 +364,16 @@ function loadVideo(){
 }
 
 // EVENT VIDEO
-video.addEventListener("playing", () => {
-  statusText.textContent =
-    "Video sedang diputar.";
-});
-
 video.addEventListener("pause", () => {
   if(!video.ended && video.currentTime > 0){
-    statusText.textContent =
-      "Video dijeda.";
+    statusText.textContent = "Video dijeda.";
   }
 });
 
 video.addEventListener("error", () => {
+  playGate.classList.remove("hidden");
+  videoStarted = false;
+
   statusText.textContent =
     "Video gagal dimuat. Periksa koneksi atau link video.";
 });
@@ -425,9 +441,12 @@ async function uploadVideo(){
 
     video.src = API + "/v/" + result.id;
     video.load();
-    video.controls = false;
 
+    video.controls = false;
+    videoStarted = false;
     playClickCount = 0;
+
+    playGate.classList.remove("hidden");
 
     statusText.textContent =
       "Video berhasil diupload. Tekan Play untuk menonton.";
