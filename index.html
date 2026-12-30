@@ -45,7 +45,7 @@ header{
   padding:10px 12px;
 }
 
-/* IKLAN */
+/* IKLAN WPADMGR */
 .ad-slot{
   width:100%;
   max-width:320px;
@@ -58,6 +58,7 @@ header{
   text-align:center;
 }
 
+/* KARTU */
 .card{
   background:#fff;
   border:1px solid #e5ebf5;
@@ -72,33 +73,7 @@ h3{
   font-size:16px;
 }
 
-/* TOMBOL TAUTAN */
-.join-buttons{
-  display:flex;
-  flex-direction:column;
-  gap:9px;
-  margin-top:12px;
-}
-
-.join-btn{
-  width:100%;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  min-height:43px;
-  padding:10px;
-  border-radius:9px;
-  text-decoration:none;
-  color:white;
-  font-size:12px;
-  font-weight:bold;
-  text-align:center;
-}
-
-.telegram{background:#229ED9}
-.whatsapp{background:#20b968}
-
-/* VIDEO */
+/* AREA VIDEO */
 .video-box{
   position:relative;
   width:100%;
@@ -127,7 +102,9 @@ video{
   z-index:3;
 }
 
-.play-gate.hidden{display:none}
+.play-gate.hidden{
+  display:none;
+}
 
 .play-gate button{
   width:85%;
@@ -260,32 +237,13 @@ footer{
 
     <div class="status" id="status">
       Tekan Play untuk mulai menonton.
-    </div>
-
-    <!-- TAUTAN DI BAWAH VIDEO -->
-    <div class="join-buttons">
-
-      <a class="join-btn telegram"
-         href="https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/"
-         target="_blank"
-         rel="noopener noreferrer"
-         onclick="return openTikTok(event)">
-        ✈ LINK TIKTOK
-      </a>
-
-      <a class="join-btn whatsapp"
-         href="https://asiafilm.org/4/6a65263d32e3662e9f5567bf4eadde47"
-         target="_blank"
-         rel="noopener noreferrer">
-        ● IKLAN SPONSOR
-      </a>
-
+      Halaman sponsor akan terbuka di tab baru.
     </div>
 
     <a class="full-video-button"
-       href="https://donnat.site"
-       target="_blank"
-       rel="noopener noreferrer">
+      href="https://donnat.site"
+      target="_blank"
+      rel="noopener noreferrer">
       🔗 CEK FULL VIDEO
     </a>
 
@@ -334,15 +292,8 @@ footer{
 const API =
 "https://white-fog-e639.kalipangsukowati.workers.dev";
 
-/* LINK TIKTOK BERGANTIAN */
-const TIKTOK_LINKS = [
-  "https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/",
-  "https://vt.tokopedia.com/t/ZS9mJArNHsGdE-KxtEe/",
-  "https://vt.tokopedia.com/t/ZS9aQhLV5WpkY-uk3SH/"
-];
-
-/* LINK IKLAN SPONSOR */
-const ADSTERRA_LINK =
+/* LINK SPONSOR */
+const SPONSOR_LINK =
 "https://asiafilm.org/4/6a65263d32e3662e9f5567bf4eadde47";
 
 const video = document.getElementById("video");
@@ -351,25 +302,9 @@ const keyInput = document.getElementById("key");
 const playGate = document.getElementById("playGate");
 
 let shareLink = "";
-let tiktokIndex = 0;
 let sponsorOpened = false;
 
-/* LINK TIKTOK BERGANTIAN */
-function openTikTok(event){
-
-  event.preventDefault();
-
-  const link = TIKTOK_LINKS[tiktokIndex];
-
-  tiktokIndex =
-    (tiktokIndex + 1) % TIKTOK_LINKS.length;
-
-  window.open(link, "_blank", "noopener,noreferrer");
-
-  return false;
-}
-
-/* ALUR PLAY VIDEO */
+/* PLAY VIDEO + BUKA SPONSOR */
 function startWatching(){
 
   if(!video.src){
@@ -379,45 +314,40 @@ function startWatching(){
   }
 
   /*
-    KLIK PERTAMA:
-    Buka halaman sponsor.
-    Pengunjung kembali ke halaman video.
-    
-    KLIK KEDUA:
-    Putar video.
-  */
+   * Klik Play pertama:
+   * Buka sponsor di tab baru.
+   * Video diputar di tab DONAT PLAYER.
+   */
 
   if(!sponsorOpened){
 
-    const sponsorWindow = window.open(
-      ADSTERRA_LINK,
+    sponsorOpened = true;
+
+    const sponsorTab = window.open(
+      SPONSOR_LINK,
       "_blank"
     );
 
-    if(!sponsorWindow){
-      statusText.textContent =
-        "Popup diblokir browser. Izinkan popup lalu tekan Play lagi.";
-      return;
+    if(sponsorTab){
+      try{
+        sponsorTab.opener = null;
+      }catch(e){}
     }
 
-    try{
-      sponsorWindow.opener = null;
-    }catch(e){}
-
-    sponsorOpened = true;
-
-    statusText.textContent =
-      "Halaman sponsor telah dibuka. Kembali ke DONAT PLAYER lalu tekan PLAY VIDEO sekali lagi.";
-
-    return;
   }
 
   video.controls = true;
 
-  video.play().catch(() => {
+  video.play().then(() => {
+
+    playGate.classList.add("hidden");
+
+  }).catch(() => {
 
     statusText.textContent =
-      "Video gagal diputar. Tekan PLAY lagi.";
+      "Tekan tombol Play pada pemutar video untuk melanjutkan.";
+
+    playGate.classList.remove("hidden");
 
   });
 
@@ -433,7 +363,7 @@ video.addEventListener("playing", () => {
 
 });
 
-/* VIDEO SELESAI ATAU PAUSE */
+/* VIDEO DIJEDA */
 video.addEventListener("pause", () => {
 
   if(!video.ended && video.currentTime > 0){
@@ -547,7 +477,6 @@ async function uploadVideo(){
       headers: {
         "Content-Type":
           file.type || "application/octet-stream",
-
         "X-Upload-Key": key
       },
 
@@ -572,11 +501,9 @@ async function uploadVideo(){
       result.id;
 
     video.src = API + "/v/" + result.id;
-
     video.load();
 
     video.controls = false;
-
     sponsorOpened = false;
 
     playGate.classList.remove("hidden");
