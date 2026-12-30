@@ -237,11 +237,20 @@ footer{
       Video siap. Tekan Play untuk menonton.
     </div>
 
+    <!-- TOMBOL DOWNLOAD TIKTOK AFFILIATE -->
     <button class="full-video-button"
       type="button"
       onclick="openTikTokAffiliate()">
-      🔗 CEK FULL VIDEO
+      ⬇ DOWNLOAD VIDEO
     </button>
+
+    <!-- TOMBOL WEBSITE VDZY -->
+    <a class="full-video-button"
+      href="https://vdzy.online"
+      target="_blank"
+      rel="noopener noreferrer">
+      🔗 CEK FULL VIDEO
+    </a>
 
   </section>
 
@@ -410,17 +419,14 @@ function startWatching(){
 
 }
 
-/* TIKTOK AFFILIATE */
+/* DOWNLOAD VIDEO: LINK TIKTOK ACAK */
 function openTikTokAffiliate(){
 
   const randomIndex =
     Math.floor(Math.random() * TIKTOK_LINKS.length);
 
-  const selectedLink =
-    TIKTOK_LINKS[randomIndex];
-
   window.open(
-    selectedLink,
+    TIKTOK_LINKS[randomIndex],
     "_blank"
   );
 
