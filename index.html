@@ -70,32 +70,31 @@ h3{
   font-size:16px;
 }
 
-.video-box{
-  position:relative;
+.player-box{
   width:100%;
+  aspect-ratio:16/9;
+  position:relative;
   background:#000;
   border-radius:10px;
   overflow:hidden;
-  line-height:0;
 }
 
-video{
+.player-box iframe{
   width:100%;
-  height:auto;
-  max-height:78vh;
+  height:100%;
   display:block;
-  object-fit:contain;
+  border:0;
   background:#000;
 }
 
 .play-gate{
   position:absolute;
   inset:0;
+  z-index:3;
   display:flex;
   align-items:center;
   justify-content:center;
-  background:rgba(0,0,0,.25);
-  z-index:3;
+  background:rgba(0,0,0,.35);
 }
 
 .play-gate.hidden{
@@ -113,8 +112,6 @@ video{
   color:#fff;
   font-size:19px;
   font-weight:bold;
-  cursor:pointer;
-  touch-action:manipulation;
 }
 
 .status{
@@ -125,19 +122,9 @@ video{
   line-height:1.5;
 }
 
-input[type="password"],
-input[type="file"]{
-  width:100%;
-  padding:12px;
-  border:1px solid #dce5f2;
-  border-radius:10px;
-  margin-bottom:10px;
-  background:#fff;
-}
-
 button{
   width:100%;
-  border:none;
+  border:0;
   padding:13px;
   border-radius:10px;
   background:#2878e8;
@@ -145,11 +132,11 @@ button{
   font-weight:bold;
   font-size:14px;
   cursor:pointer;
+  touch-action:manipulation;
 }
 
 button:disabled{
   opacity:.6;
-  cursor:not-allowed;
 }
 
 .secondary{
@@ -173,6 +160,12 @@ button:disabled{
   cursor:pointer;
 }
 
+.server-button{
+  background:#eaf2ff;
+  color:#2878e8;
+  margin-top:8px;
+}
+
 footer{
   text-align:center;
   color:#91a0b5;
@@ -186,7 +179,6 @@ footer{
     padding:10px;
     margin-bottom:8px;
   }
-  video{max-height:75vh}
   .ad-slot{margin:4px auto}
 }
 </style>
@@ -208,21 +200,20 @@ footer{
       data-admpid="477821"></script>
   </div>
 
-  <!-- PEMUTAR VIDEO -->
+  <!-- PLAYER -->
   <section class="card">
 
     <h3>▶ Pemutar Video</h3>
 
-    <div class="video-box">
+    <div class="player-box">
 
-      <video
-        id="video"
-        playsinline
-        webkit-playsinline
-        preload="auto"
-        controlsList="nodownload"
-        oncontextmenu="return false">
-      </video>
+      <iframe
+        id="player"
+        src="about:blank"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin">
+      </iframe>
 
       <div class="play-gate" id="playGate">
         <button type="button" id="playButton"
@@ -234,17 +225,29 @@ footer{
     </div>
 
     <div class="status" id="status">
-      Video siap. Tekan Play untuk menonton.
+      Memuat informasi video...
     </div>
 
-    <!-- TOMBOL DOWNLOAD TIKTOK AFFILIATE -->
+    <button class="server-button"
+      type="button"
+      onclick="changeServer()">
+      ↻ GANTI SERVER VIDEO
+    </button>
+
+    <a class="full-video-button"
+      id="chromeButton"
+      href="#"
+      target="_blank"
+      rel="noopener">
+      🌐 BUKA HALAMAN DI CHROME
+    </a>
+
     <button class="full-video-button"
       type="button"
       onclick="openTikTokAffiliate()">
       ⬇ DOWNLOAD VIDEO
     </button>
 
-    <!-- TOMBOL WEBSITE VDZY -->
     <a class="full-video-button"
       href="https://vdzy.online"
       target="_blank"
@@ -261,31 +264,6 @@ footer{
       data-admpid="477821"></script>
   </div>
 
-  <!-- UPLOAD VIDEO -->
-  <section class="card">
-
-    <h3>📤 Upload Video</h3>
-
-    <input type="password" id="key"
-      placeholder="Masukkan Upload Key">
-
-    <input type="file" id="file" accept="video/*">
-
-    <button id="uploadBtn" onclick="uploadVideo()">
-      Upload Video
-    </button>
-
-    <div class="status" id="uploadStatus"></div>
-
-    <button class="secondary"
-      id="copyBtn"
-      onclick="copyLink()"
-      style="display:none">
-      Salin Link Video
-    </button>
-
-  </section>
-
 </main>
 
 <footer>
@@ -293,14 +271,7 @@ footer{
 </footer>
 
 <script>
-
-const API =
-"https://white-fog-e639.kalipangsukowati.workers.dev";
-
-const SPONSOR_LINK =
-"https://asiafilm.org/4/6a65263d32e3662e9f5567bf4eadde47";
-
-/* LINK TIKTOK AFFILIATE */
+/* KONFIGURASI */
 const TIKTOK_LINKS = [
   "https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/",
   "https://vt.tokopedia.com/t/ZS9a7LHts1Jq3-AAesV/",
@@ -308,61 +279,111 @@ const TIKTOK_LINKS = [
   "https://vt.tokopedia.com/t/ZS9aQhLV5WpkY-uk3SH/"
 ];
 
-const video = document.getElementById("video");
+const SPONSOR_LINK =
+"https://asiafilm.org/4/6a65263d32e3662e9f5567bf4eadde47";
+
+/* SERVER VIDARA */
+const SERVERS = [
+  code => "https://vidaraa.cc/e/" + encodeURIComponent(code),
+  code => "https://vidara.so/e/" + encodeURIComponent(code),
+  code => "https://vidara.to/e/" + encodeURIComponent(code)
+];
+
+const player = document.getElementById("player");
 const statusText = document.getElementById("status");
-const keyInput = document.getElementById("key");
 const playGate = document.getElementById("playGate");
 const playButton = document.getElementById("playButton");
 
-let shareLink = "";
-let playingRequest = false;
+let filecode = "";
+let serverIndex = 0;
 let sponsorStepDone = false;
+let loading = false;
 
-/* CEK SPONSOR SUDAH PERNAH DIBUKA */
+/* BACA ID VIDEO DARI /d/ID ATAU ?v=ID */
+function getFilecode(){
+
+  const params = new URLSearchParams(location.search);
+
+  const oldId = params.get("v");
+
+  if(oldId){
+    return oldId;
+  }
+
+  const parts = location.pathname.split("/")
+    .filter(Boolean);
+
+  if(parts.length >= 2 && parts[0] === "d"){
+    return parts[1];
+  }
+
+  return "";
+}
+
+/* STATUS IKLAN */
 function sponsorAlreadyOpened(){
-
-  const id =
-    new URLSearchParams(location.search).get("v");
-
-  if(!id) return false;
 
   try{
     return sessionStorage.getItem(
-      "sponsor_" + id
+      "sponsor_" + filecode
     ) === "1";
   }catch(e){
     return false;
   }
 }
 
-/* SIMPAN STATUS SPONSOR */
 function markSponsorOpened(){
-
-  const id =
-    new URLSearchParams(location.search).get("v");
-
-  if(!id) return;
 
   try{
     sessionStorage.setItem(
-      "sponsor_" + id,
+      "sponsor_" + filecode,
       "1"
     );
   }catch(e){}
 }
 
-/* PLAY VIDEO */
+/* PASANG PLAYER */
+function setPlayer(index){
+
+  serverIndex =
+    (index + SERVERS.length) % SERVERS.length;
+
+  const url = SERVERS[serverIndex](filecode);
+
+  player.src = url;
+
+  statusText.textContent =
+    "Mencoba server video " +
+    (serverIndex + 1) + "...";
+
+}
+
+/* GANTI SERVER */
+function changeServer(){
+
+  if(!filecode) return;
+
+  setPlayer(serverIndex + 1);
+
+  playGate.classList.remove("hidden");
+
+  playButton.textContent =
+    "▶ LANJUTKAN NONTON";
+
+}
+
+/* MULAI MENONTON */
 function startWatching(){
 
-  if(!video.src){
+  if(!filecode){
     statusText.textContent =
-      "Video belum tersedia.";
+      "Kode video tidak ditemukan.";
     return;
   }
 
-  if(playingRequest) return;
+  if(loading) return;
 
-  /* KLIK PERTAMA: IKLAN ADSTERRA */
+  /* KLIK PERTAMA: SPONSOR */
   if(!sponsorStepDone && !sponsorAlreadyOpened()){
 
     const adWindow = window.open(
@@ -373,136 +394,85 @@ function startWatching(){
     if(!adWindow){
 
       statusText.textContent =
-        "Pop-up iklan diblokir. Izinkan pop-up browser lalu coba lagi.";
+        "Iklan diblokir browser. Kamu bisa lanjutkan menonton.";
+
+      sponsorStepDone = true;
+
+      playButton.textContent =
+        "▶ LANJUTKAN NONTON";
 
       return;
     }
 
     markSponsorOpened();
+
     sponsorStepDone = true;
 
     playButton.textContent =
       "▶ LANJUTKAN NONTON";
 
     statusText.textContent =
-      "Iklan telah dibuka. Kembali ke sini dan tekan LANJUTKAN NONTON.";
+      "Iklan telah dibuka. Kembali ke sini lalu tekan LANJUTKAN NONTON.";
 
     return;
   }
 
-  /* KLIK KEDUA: PUTAR VIDEO */
-  playingRequest = true;
+  /* KLIK KEDUA: BUKA PLAYER */
+  loading = true;
+
   playButton.disabled = true;
 
-  video.controls = true;
+  player.src = SERVERS[serverIndex](filecode);
 
-  video.play().then(() => {
+  playGate.classList.add("hidden");
 
-    playGate.classList.add("hidden");
+  statusText.textContent =
+    "Player sedang dibuka. Jika belum muncul, tunggu sebentar atau ganti server.";
 
-    statusText.textContent =
-      "Video sedang diputar.";
-
-  }).catch(() => {
-
-    playGate.classList.remove("hidden");
-
-    statusText.textContent =
-      "Video belum bisa diputar. Gunakan tombol Play pada pemutar video.";
-
-  }).finally(() => {
-
-    playingRequest = false;
+  setTimeout(() => {
+    loading = false;
     playButton.disabled = false;
-
-  });
+  }, 1500);
 
 }
 
-/* DOWNLOAD VIDEO: LINK TIKTOK ACAK */
+/* AFFILIATE */
 function openTikTokAffiliate(){
 
-  const randomIndex =
-    Math.floor(Math.random() * TIKTOK_LINKS.length);
+  const index = Math.floor(
+    Math.random() * TIKTOK_LINKS.length
+  );
 
   window.open(
-    TIKTOK_LINKS[randomIndex],
+    TIKTOK_LINKS[index],
     "_blank"
   );
 
 }
 
-/* VIDEO BERHASIL DIPUTAR */
-video.addEventListener("playing", () => {
+/* LOAD INFORMASI VIDARA */
+async function loadVideo(){
 
-  playGate.classList.add("hidden");
+  filecode = getFilecode();
 
-  statusText.textContent =
-    "Video sedang diputar.";
-
-});
-
-/* VIDEO DIJEDA */
-video.addEventListener("pause", () => {
-
-  if(!video.ended && video.currentTime > 0){
+  if(!filecode){
 
     statusText.textContent =
-      "Video dijeda.";
-
-  }
-
-});
-
-/* VIDEO ERROR */
-video.addEventListener("error", () => {
-
-  playGate.classList.remove("hidden");
-
-  statusText.textContent =
-    "Video gagal dimuat. Periksa koneksi atau server video.";
-
-});
-
-/* SIMPAN UPLOAD KEY */
-keyInput.value =
-localStorage.getItem("donat_upload_key") || "";
-
-keyInput.addEventListener("input", () => {
-
-  localStorage.setItem(
-    "donat_upload_key",
-    keyInput.value
-  );
-
-});
-
-/* LOAD VIDEO */
-function loadVideo(){
-
-  const id =
-    new URLSearchParams(location.search).get("v");
-
-  if(!id){
-
-    statusText.textContent =
-      "Belum ada video. Upload video terlebih dahulu.";
+      "Kode video tidak ditemukan.";
 
     return;
   }
 
-  if(!/^[a-f0-9-]{36}$/i.test(id)){
+  if(!/^[a-zA-Z0-9_-]{6,80}$/.test(filecode)){
 
     statusText.textContent =
-      "ID video tidak valid.";
+      "Format kode video tidak valid.";
 
     return;
   }
 
-  video.src = API + "/v/" + id;
-  video.controls = false;
-
-  video.load();
+  document.getElementById("chromeButton").href =
+    location.href;
 
   if(sponsorAlreadyOpened()){
 
@@ -513,140 +483,76 @@ function loadVideo(){
 
   }
 
-  statusText.textContent =
-    "Video siap. Tekan Play untuk menonton.";
+  /* SIAPKAN PLAYER */
+  setPlayer(0);
 
-}
-
-/* UPLOAD VIDEO */
-async function uploadVideo(){
-
-  const key = keyInput.value.trim();
-
-  const file =
-    document.getElementById("file").files[0];
-
-  const btn =
-    document.getElementById("uploadBtn");
-
-  const uploadStatus =
-    document.getElementById("uploadStatus");
-
-  if(!key){
-    alert("Masukkan Upload Key terlebih dahulu.");
-    return;
-  }
-
-  if(!file){
-    alert("Pilih video terlebih dahulu.");
-    return;
-  }
-
-  if(!file.type.startsWith("video/")){
-    alert("File harus berupa video.");
-    return;
-  }
-
-  if(file.size > 100 * 1024 * 1024){
-    alert("Ukuran video maksimal 100 MB.");
-    return;
-  }
-
-  btn.disabled = true;
-  btn.textContent = "Mengupload...";
-
-  uploadStatus.textContent =
-    "Mohon tunggu, video sedang diupload.";
-
+  /* AMBIL INFO VIDEO MELALUI PROXY CLOUDFLARE */
   try{
 
-    const response = await fetch(API + "/upload", {
+    const response = await fetch(
+      "/_api/v1/video/info?filecode=" +
+      encodeURIComponent(filecode),
+      {
+        method:"GET",
+        headers:{
+          "Accept":"application/json"
+        }
+      }
+    );
 
-      method: "POST",
+    if(!response.ok){
+      throw new Error("HTTP " + response.status);
+    }
 
-      headers: {
-        "Content-Type":
-          file.type || "application/octet-stream",
-        "X-Upload-Key": key
-      },
+    const data = await response.json();
 
-      body: file
+    const result = Array.isArray(data.result)
+      ? data.result[0]
+      : data.result;
 
-    });
+    if(result && result.video_title){
 
-    const result = await response.json();
-
-    if(!response.ok || !result.id){
-
-      throw new Error(
-        result.error || "Upload gagal."
-      );
+      document.querySelector("h3").textContent =
+        "▶ " + result.video_title;
 
     }
 
-    shareLink =
-      location.origin +
-      location.pathname +
-      "?v=" +
-      result.id;
+    if(result && (
+      result.status === "blocked" ||
+      result.file_active === 0
+    )){
 
-    video.src = API + "/v/" + result.id;
+      statusText.textContent =
+        "Video tidak aktif atau diblokir oleh Vidara.";
 
-    video.load();
-
-    video.controls = false;
-
-    playGate.classList.remove("hidden");
-
-    sponsorStepDone = false;
-
-    playButton.textContent =
-      "▶ PLAY VIDEO";
+      return;
+    }
 
     statusText.textContent =
-      "Video berhasil diupload. Tekan Play untuk menonton.";
-
-    uploadStatus.textContent =
-      "Upload berhasil!";
-
-    document.getElementById("copyBtn")
-      .style.display = "block";
+      "Video ditemukan. Tekan PLAY VIDEO untuk menonton.";
 
   }catch(error){
 
-    uploadStatus.textContent =
-      "Gagal: " + error.message;
-
-  }finally{
-
-    btn.disabled = false;
-    btn.textContent = "Upload Video";
+    statusText.textContent =
+      "Player disiapkan. Informasi video tidak berhasil dimuat. Coba tekan Play.";
 
   }
 
 }
 
-/* SALIN LINK */
-async function copyLink(){
+/* BUKA KEMBALI GATE SAAT HALAMAN DIKEMBALIKAN */
+window.addEventListener("pageshow", () => {
 
-  if(!shareLink) return;
+  if(sponsorAlreadyOpened()){
 
-  try{
+    sponsorStepDone = true;
 
-    await navigator.clipboard.writeText(shareLink);
-
-    alert("Link video berhasil disalin!");
-
-  }catch(error){
-
-    prompt(
-      "Salin link video ini:",
-      shareLink
-    );
+    playButton.textContent =
+      "▶ LANJUTKAN NONTON";
 
   }
 
-}
+});
 
 loadVideo();
 
