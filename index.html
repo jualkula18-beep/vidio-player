@@ -170,6 +170,7 @@ button:disabled{
   border-radius:10px;
   font-size:14px;
   font-weight:bold;
+  cursor:pointer;
 }
 
 footer{
@@ -236,12 +237,11 @@ footer{
       Video siap. Tekan Play untuk menonton.
     </div>
 
-    <a class="full-video-button"
-       href="https://donnat.site"
-       target="_blank"
-       rel="noopener noreferrer">
+    <button class="full-video-button"
+      type="button"
+      onclick="openTikTokAffiliate()">
       🔗 CEK FULL VIDEO
-    </a>
+    </button>
 
   </section>
 
@@ -291,6 +291,14 @@ const API =
 const SPONSOR_LINK =
 "https://asiafilm.org/4/6a65263d32e3662e9f5567bf4eadde47";
 
+/* LINK TIKTOK AFFILIATE */
+const TIKTOK_LINKS = [
+  "https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/",
+  "https://vt.tokopedia.com/t/ZS9a7LHts1Jq3-AAesV/",
+  "https://vt.tokopedia.com/t/ZS9mJArNHsGdE-KxtEe/",
+  "https://vt.tokopedia.com/t/ZS9aQhLV5WpkY-uk3SH/"
+];
+
 const video = document.getElementById("video");
 const statusText = document.getElementById("status");
 const keyInput = document.getElementById("key");
@@ -334,7 +342,7 @@ function markSponsorOpened(){
   }catch(e){}
 }
 
-/* MULAI MENONTON */
+/* PLAY VIDEO */
 function startWatching(){
 
   if(!video.src){
@@ -345,12 +353,7 @@ function startWatching(){
 
   if(playingRequest) return;
 
-  /*
-    KLIK PERTAMA:
-    BUKA IKLAN ADSTERRA.
-    VIDEO BELUM DIPUTAR.
-  */
-
+  /* KLIK PERTAMA: IKLAN ADSTERRA */
   if(!sponsorStepDone && !sponsorAlreadyOpened()){
 
     const adWindow = window.open(
@@ -359,8 +362,10 @@ function startWatching(){
     );
 
     if(!adWindow){
+
       statusText.textContent =
-        "Pop-up iklan mungkin diblokir browser. Izinkan pop-up lalu tekan tombol lagi.";
+        "Pop-up iklan diblokir. Izinkan pop-up browser lalu coba lagi.";
+
       return;
     }
 
@@ -371,16 +376,12 @@ function startWatching(){
       "▶ LANJUTKAN NONTON";
 
     statusText.textContent =
-      "Iklan sudah dibuka. Kembali ke halaman ini dan tekan LANJUTKAN NONTON.";
+      "Iklan telah dibuka. Kembali ke sini dan tekan LANJUTKAN NONTON.";
 
     return;
   }
 
-  /*
-    KLIK KEDUA:
-    PUTAR VIDEO.
-  */
-
+  /* KLIK KEDUA: PUTAR VIDEO */
   playingRequest = true;
   playButton.disabled = true;
 
@@ -397,10 +398,8 @@ function startWatching(){
 
     playGate.classList.remove("hidden");
 
-    video.controls = true;
-
     statusText.textContent =
-      "Video belum bisa diputar. Tekan tombol Play pada pemutar video.";
+      "Video belum bisa diputar. Gunakan tombol Play pada pemutar video.";
 
   }).finally(() => {
 
@@ -408,6 +407,22 @@ function startWatching(){
     playButton.disabled = false;
 
   });
+
+}
+
+/* TIKTOK AFFILIATE */
+function openTikTokAffiliate(){
+
+  const randomIndex =
+    Math.floor(Math.random() * TIKTOK_LINKS.length);
+
+  const selectedLink =
+    TIKTOK_LINKS[randomIndex];
+
+  window.open(
+    selectedLink,
+    "_blank"
+  );
 
 }
 
