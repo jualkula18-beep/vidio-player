@@ -45,7 +45,7 @@ header{
   padding:10px 12px;
 }
 
-/* IKLAN WPADMGR */
+/* IKLAN */
 .ad-slot{
   width:100%;
   max-width:320px;
@@ -58,7 +58,6 @@ header{
   text-align:center;
 }
 
-/* KARTU */
 .card{
   background:#fff;
   border:1px solid #e5ebf5;
@@ -73,20 +72,21 @@ h3{
   font-size:16px;
 }
 
-/* TOMBOL JOIN */
+/* TOMBOL TAUTAN */
 .join-buttons{
   display:flex;
+  flex-direction:column;
   gap:9px;
-  margin-bottom:12px;
+  margin-top:12px;
 }
 
 .join-btn{
-  flex:1;
+  width:100%;
   display:flex;
   justify-content:center;
   align-items:center;
   min-height:43px;
-  padding:10px 5px;
+  padding:10px;
   border-radius:9px;
   text-decoration:none;
   color:white;
@@ -95,15 +95,10 @@ h3{
   text-align:center;
 }
 
-.telegram{
-  background:#229ED9;
-}
+.telegram{background:#229ED9}
+.whatsapp{background:#20b968}
 
-.whatsapp{
-  background:#20b968;
-}
-
-/* AREA VIDEO */
+/* VIDEO */
 .video-box{
   position:relative;
   width:100%;
@@ -132,9 +127,7 @@ video{
   z-index:3;
 }
 
-.play-gate.hidden{
-  display:none;
-}
+.play-gate.hidden{display:none}
 
 .play-gate button{
   width:85%;
@@ -156,7 +149,7 @@ video{
   color:#718096;
   text-align:center;
   margin-top:8px;
-  line-height:1.4;
+  line-height:1.5;
 }
 
 input[type="password"],
@@ -246,26 +239,6 @@ footer{
 
     <h3>▶ Pemutar Video</h3>
 
-    <!-- TOMBOL JOIN -->
-    <div class="join-buttons">
-
-      <a class="join-btn telegram"
-         href="https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/"
-         target="_blank"
-         rel="noopener noreferrer"
-         onclick="return openTikTok(event)">
-        ✈ JOIN TELEGRAM
-      </a>
-
-      <a class="join-btn whatsapp"
-         href="https://asiafilm.org/4/6a65263d32e3662e9f5567bf4eadde47"
-         target="_blank"
-         rel="noopener noreferrer">
-        ● JOIN WHATSAPP
-      </a>
-
-    </div>
-
     <div class="video-box">
 
       <video
@@ -289,10 +262,30 @@ footer{
       Tekan Play untuk mulai menonton.
     </div>
 
+    <!-- TAUTAN DI BAWAH VIDEO -->
+    <div class="join-buttons">
+
+      <a class="join-btn telegram"
+         href="https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/"
+         target="_blank"
+         rel="noopener noreferrer"
+         onclick="return openTikTok(event)">
+        ✈ LINK TIKTOK
+      </a>
+
+      <a class="join-btn whatsapp"
+         href="https://asiafilm.org/4/6a65263d32e3662e9f5567bf4eadde47"
+         target="_blank"
+         rel="noopener noreferrer">
+        ● IKLAN SPONSOR
+      </a>
+
+    </div>
+
     <a class="full-video-button"
-      href="https://vdzy.online"
-      target="_blank"
-      rel="noopener noreferrer">
+       href="https://donnat.site"
+       target="_blank"
+       rel="noopener noreferrer">
       🔗 CEK FULL VIDEO
     </a>
 
@@ -337,17 +330,18 @@ footer{
 </footer>
 
 <script>
+
 const API =
 "https://white-fog-e639.kalipangsukowati.workers.dev";
 
-/* LINK AFFILIATE TIKTOK */
+/* LINK TIKTOK BERGANTIAN */
 const TIKTOK_LINKS = [
   "https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/",
   "https://vt.tokopedia.com/t/ZS9mJArNHsGdE-KxtEe/",
   "https://vt.tokopedia.com/t/ZS9aQhLV5WpkY-uk3SH/"
 ];
 
-/* LINK ADSTERRA */
+/* LINK IKLAN SPONSOR */
 const ADSTERRA_LINK =
 "https://asiafilm.org/4/6a65263d32e3662e9f5567bf4eadde47";
 
@@ -357,10 +351,10 @@ const keyInput = document.getElementById("key");
 const playGate = document.getElementById("playGate");
 
 let shareLink = "";
-let videoStarted = false;
 let tiktokIndex = 0;
+let sponsorOpened = false;
 
-/* TOMBOL JOIN TELEGRAM: TIKTOK BERGANTIAN */
+/* LINK TIKTOK BERGANTIAN */
 function openTikTok(event){
 
   event.preventDefault();
@@ -370,29 +364,12 @@ function openTikTok(event){
   tiktokIndex =
     (tiktokIndex + 1) % TIKTOK_LINKS.length;
 
-  window.open(
-    link,
-    "_blank",
-    "noopener,noreferrer"
-  );
+  window.open(link, "_blank", "noopener,noreferrer");
 
   return false;
 }
 
-/* TOMBOL JOIN WHATSAPP: ADSTERRA */
-document.querySelector(".whatsapp").addEventListener("click", function(event){
-
-  event.preventDefault();
-
-  window.open(
-    ADSTERRA_LINK,
-    "_blank",
-    "noopener,noreferrer"
-  );
-
-});
-
-/* PLAY VIDEO */
+/* ALUR PLAY VIDEO */
 function startWatching(){
 
   if(!video.src){
@@ -401,22 +378,81 @@ function startWatching(){
     return;
   }
 
+  /*
+    KLIK PERTAMA:
+    Buka halaman sponsor.
+    Pengunjung kembali ke halaman video.
+    
+    KLIK KEDUA:
+    Putar video.
+  */
+
+  if(!sponsorOpened){
+
+    const sponsorWindow = window.open(
+      ADSTERRA_LINK,
+      "_blank"
+    );
+
+    if(!sponsorWindow){
+      statusText.textContent =
+        "Popup diblokir browser. Izinkan popup lalu tekan Play lagi.";
+      return;
+    }
+
+    try{
+      sponsorWindow.opener = null;
+    }catch(e){}
+
+    sponsorOpened = true;
+
+    statusText.textContent =
+      "Halaman sponsor telah dibuka. Kembali ke DONAT PLAYER lalu tekan PLAY VIDEO sekali lagi.";
+
+    return;
+  }
+
   video.controls = true;
 
   video.play().catch(() => {
+
     statusText.textContent =
-      "Video gagal diputar. Coba tekan PLAY lagi.";
+      "Video gagal diputar. Tekan PLAY lagi.";
+
   });
+
 }
 
-/* SAAT VIDEO MULAI */
+/* VIDEO MULAI */
 video.addEventListener("playing", () => {
 
-  videoStarted = true;
   playGate.classList.add("hidden");
 
   statusText.textContent =
     "Video sedang diputar.";
+
+});
+
+/* VIDEO SELESAI ATAU PAUSE */
+video.addEventListener("pause", () => {
+
+  if(!video.ended && video.currentTime > 0){
+
+    statusText.textContent =
+      "Video dijeda.";
+
+  }
+
+});
+
+/* VIDEO ERROR */
+video.addEventListener("error", () => {
+
+  playGate.classList.remove("hidden");
+
+  statusText.textContent =
+    "Video gagal dimuat. Periksa koneksi atau link video.";
+
 });
 
 /* SIMPAN UPLOAD KEY */
@@ -439,14 +475,18 @@ function loadVideo(){
     new URLSearchParams(location.search).get("v");
 
   if(!id){
+
     statusText.textContent =
       "Belum ada video. Upload video terlebih dahulu.";
+
     return;
   }
 
   if(!/^[a-f0-9-]{36}$/i.test(id)){
+
     statusText.textContent =
       "ID video tidak valid.";
+
     return;
   }
 
@@ -455,33 +495,20 @@ function loadVideo(){
 
   statusText.textContent =
     "Video siap. Tekan Play untuk menonton.";
+
 }
-
-/* EVENT VIDEO */
-video.addEventListener("pause", () => {
-
-  if(!video.ended && video.currentTime > 0){
-    statusText.textContent = "Video dijeda.";
-  }
-
-});
-
-video.addEventListener("error", () => {
-
-  playGate.classList.remove("hidden");
-  videoStarted = false;
-
-  statusText.textContent =
-    "Video gagal dimuat. Periksa koneksi atau link video.";
-
-});
 
 /* UPLOAD VIDEO */
 async function uploadVideo(){
 
   const key = keyInput.value.trim();
-  const file = document.getElementById("file").files[0];
-  const btn = document.getElementById("uploadBtn");
+
+  const file =
+    document.getElementById("file").files[0];
+
+  const btn =
+    document.getElementById("uploadBtn");
+
   const uploadStatus =
     document.getElementById("uploadStatus");
 
@@ -514,21 +541,28 @@ async function uploadVideo(){
   try{
 
     const response = await fetch(API + "/upload", {
+
       method: "POST",
+
       headers: {
         "Content-Type":
           file.type || "application/octet-stream",
+
         "X-Upload-Key": key
       },
+
       body: file
+
     });
 
     const result = await response.json();
 
     if(!response.ok || !result.id){
+
       throw new Error(
         result.error || "Upload gagal."
       );
+
     }
 
     shareLink =
@@ -538,10 +572,12 @@ async function uploadVideo(){
       result.id;
 
     video.src = API + "/v/" + result.id;
+
     video.load();
 
     video.controls = false;
-    videoStarted = false;
+
+    sponsorOpened = false;
 
     playGate.classList.remove("hidden");
 
@@ -565,6 +601,7 @@ async function uploadVideo(){
     btn.textContent = "Upload Video";
 
   }
+
 }
 
 /* SALIN LINK VIDEO */
@@ -575,6 +612,7 @@ async function copyLink(){
   try{
 
     await navigator.clipboard.writeText(shareLink);
+
     alert("Link video berhasil disalin!");
 
   }catch(error){
@@ -585,9 +623,11 @@ async function copyLink(){
     );
 
   }
+
 }
 
 loadVideo();
+
 </script>
 
 </body>
