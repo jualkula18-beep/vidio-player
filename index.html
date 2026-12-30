@@ -45,7 +45,6 @@ header{
   padding:10px 12px;
 }
 
-/* IKLAN WPADMGR */
 .ad-slot{
   width:100%;
   max-width:320px;
@@ -58,7 +57,6 @@ header{
   text-align:center;
 }
 
-/* KARTU */
 .card{
   background:#fff;
   border:1px solid #e5ebf5;
@@ -73,7 +71,6 @@ h3{
   font-size:16px;
 }
 
-/* AREA VIDEO */
 .video-box{
   position:relative;
   width:100%;
@@ -222,13 +219,14 @@ footer{
         id="video"
         playsinline
         webkit-playsinline
-        preload="metadata"
+        preload="auto"
         controlsList="nodownload"
         oncontextmenu="return false">
       </video>
 
       <div class="play-gate" id="playGate">
-        <button type="button" onclick="startWatching()">
+        <button type="button" id="playButton"
+          onclick="startWatching()">
           ▶ PLAY VIDEO
         </button>
       </div>
@@ -236,14 +234,13 @@ footer{
     </div>
 
     <div class="status" id="status">
-      Tekan Play untuk mulai menonton.
-      Halaman sponsor akan terbuka di tab baru.
+      Video siap. Tekan Play untuk menonton.
     </div>
 
     <a class="full-video-button"
-      href="https://donnat.site"
-      target="_blank"
-      rel="noopener noreferrer">
+       href="https://donnat.site"
+       target="_blank"
+       rel="noopener noreferrer">
       🔗 CEK FULL VIDEO
     </a>
 
@@ -292,7 +289,6 @@ footer{
 const API =
 "https://white-fog-e639.kalipangsukowati.workers.dev";
 
-/* LINK SPONSOR */
 const SPONSOR_LINK =
 "https://asiafilm.org/4/6a65263d32e3662e9f5567bf4eadde47";
 
@@ -300,11 +296,47 @@ const video = document.getElementById("video");
 const statusText = document.getElementById("status");
 const keyInput = document.getElementById("key");
 const playGate = document.getElementById("playGate");
+const playButton = document.getElementById("playButton");
 
 let shareLink = "";
-let sponsorOpened = false;
+let playingRequest = false;
 
-/* PLAY VIDEO + BUKA SPONSOR */
+/* CEK SPONSOR SUDAH PERNAH DIBUKA */
+function sponsorAlreadyOpened(){
+
+  const id =
+    new URLSearchParams(location.search).get("v");
+
+  if(!id) return false;
+
+  try{
+    return sessionStorage.getItem(
+      "sponsor_" + id
+    ) === "1";
+  }catch(e){
+    return false;
+  }
+
+}
+
+/* SIMPAN STATUS SPONSOR */
+function markSponsorOpened(){
+
+  const id =
+    new URLSearchParams(location.search).get("v");
+
+  if(!id) return;
+
+  try{
+    sessionStorage.setItem(
+      "sponsor_" + id,
+      "1"
+    );
+  }catch(e){}
+
+}
+
+/* PLAY VIDEO */
 function startWatching(){
 
   if(!video.src){
@@ -313,47 +345,73 @@ function startWatching(){
     return;
   }
 
+  if(playingRequest) return;
+
+  playingRequest = true;
+  playButton.disabled = true;
+
   /*
-   * Klik Play pertama:
-   * Buka sponsor di tab baru.
-   * Video diputar di tab DONAT PLAYER.
-   */
-
-  if(!sponsorOpened){
-
-    sponsorOpened = true;
-
-    const sponsorTab = window.open(
-      SPONSOR_LINK,
-      "_blank"
-    );
-
-    if(sponsorTab){
-      try{
-        sponsorTab.opener = null;
-      }catch(e){}
-    }
-
-  }
+    PRIORITAS PERTAMA:
+    Mulai video terlebih dahulu.
+    Sponsor tidak boleh menghalangi pemutaran.
+  */
 
   video.controls = true;
 
-  video.play().then(() => {
+  const playPromise = video.play();
 
-    playGate.classList.add("hidden");
+  /*
+    BUKA SPONSOR HANYA SATU KALI.
+    Tidak mengarahkan halaman utama.
+  */
 
-  }).catch(() => {
+  if(!sponsorAlreadyOpened()){
 
-    statusText.textContent =
-      "Tekan tombol Play pada pemutar video untuk melanjutkan.";
+    markSponsorOpened();
 
-    playGate.classList.remove("hidden");
+    window.open(
+      SPONSOR_LINK,
+      "_blank",
+      "noopener,noreferrer"
+    );
 
-  });
+  }
+
+  if(playPromise){
+
+    playPromise.then(() => {
+
+      playGate.classList.add("hidden");
+
+      statusText.textContent =
+        "Video sedang diputar.";
+
+    }).catch(() => {
+
+      playGate.classList.remove("hidden");
+
+      video.controls = true;
+
+      statusText.textContent =
+        "Pemutaran belum berhasil. Gunakan tombol Play pada pemutar video.";
+
+    }).finally(() => {
+
+      playingRequest = false;
+      playButton.disabled = false;
+
+    });
+
+  }else{
+
+    playingRequest = false;
+    playButton.disabled = false;
+
+  }
 
 }
 
-/* VIDEO MULAI */
+/* VIDEO BERHASIL DIPUTAR */
 video.addEventListener("playing", () => {
 
   playGate.classList.add("hidden");
@@ -381,7 +439,7 @@ video.addEventListener("error", () => {
   playGate.classList.remove("hidden");
 
   statusText.textContent =
-    "Video gagal dimuat. Periksa koneksi atau link video.";
+    "Video gagal dimuat. Periksa koneksi atau server video.";
 
 });
 
@@ -398,7 +456,7 @@ keyInput.addEventListener("input", () => {
 
 });
 
-/* MEMUAT VIDEO DARI URL ?v= */
+/* LOAD VIDEO */
 function loadVideo(){
 
   const id =
@@ -422,6 +480,8 @@ function loadVideo(){
 
   video.src = API + "/v/" + id;
   video.controls = false;
+
+  video.load();
 
   statusText.textContent =
     "Video siap. Tekan Play untuk menonton.";
@@ -501,10 +561,10 @@ async function uploadVideo(){
       result.id;
 
     video.src = API + "/v/" + result.id;
+
     video.load();
 
     video.controls = false;
-    sponsorOpened = false;
 
     playGate.classList.remove("hidden");
 
@@ -531,7 +591,7 @@ async function uploadVideo(){
 
 }
 
-/* SALIN LINK VIDEO */
+/* SALIN LINK */
 async function copyLink(){
 
   if(!shareLink) return;
