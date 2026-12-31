@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -7,6 +6,9 @@
 <meta name="theme-color" content="#f4f8ff">
 <meta name="description" content="DONAT PLAYER - Platform Streaming Video">
 <title>DONAT PLAYER</title>
+
+<!-- IKLAN ADILLA -->
+<script async src="https://js.wpadmngr.com/static/adManager.js" data-admpid="474765"></script>
 
 <style>
 *{box-sizing:border-box}
@@ -189,7 +191,6 @@ footer{
 
 <main class="container">
 
-  <!-- PEMUTAR VIDEO -->
   <section class="card">
 
     <h3>▶ Pemutar Video</h3>
@@ -218,14 +219,12 @@ footer{
       Video siap. Tekan Play untuk menonton.
     </div>
 
-    <!-- TOMBOL DOWNLOAD TIKTOK AFFILIATE -->
     <button class="full-video-button"
       type="button"
       onclick="openTikTokAffiliate()">
       ⬇ DOWNLOAD VIDEO
     </button>
 
-    <!-- TOMBOL WEBSITE VDZY -->
     <a class="full-video-button"
       href="https://vdzy.online"
       target="_blank"
@@ -235,7 +234,6 @@ footer{
 
   </section>
 
-  <!-- UPLOAD VIDEO -->
   <section class="card">
 
     <h3>📤 Upload Video</h3>
@@ -274,7 +272,6 @@ const API =
 const SPONSOR_LINK =
 "https://asiafilm.org/4/6a65263d32e3662e9f5567bf4eadde47";
 
-/* LINK TIKTOK AFFILIATE */
 const TIKTOK_LINKS = [
   "https://vt.tokopedia.com/t/ZS9mYFW5mgLbk-jxvdU/",
   "https://vt.tokopedia.com/t/ZS9a7LHts1Jq3-AAesV/",
@@ -292,7 +289,6 @@ let shareLink = "";
 let playingRequest = false;
 let sponsorStepDone = false;
 
-/* CEK SPONSOR SUDAH PERNAH DIBUKA */
 function sponsorAlreadyOpened(){
 
   const id =
@@ -309,7 +305,6 @@ function sponsorAlreadyOpened(){
   }
 }
 
-/* SIMPAN STATUS SPONSOR */
 function markSponsorOpened(){
 
   const id =
@@ -325,7 +320,6 @@ function markSponsorOpened(){
   }catch(e){}
 }
 
-/* PLAY VIDEO */
 function startWatching(){
 
   if(!video.src){
@@ -336,7 +330,6 @@ function startWatching(){
 
   if(playingRequest) return;
 
-  /* KLIK PERTAMA: IKLAN ADSTERRA */
   if(!sponsorStepDone && !sponsorAlreadyOpened()){
 
     const adWindow = window.open(
@@ -364,7 +357,6 @@ function startWatching(){
     return;
   }
 
-  /* KLIK KEDUA: PUTAR VIDEO */
   playingRequest = true;
   playButton.disabled = true;
 
@@ -393,7 +385,6 @@ function startWatching(){
 
 }
 
-/* DOWNLOAD VIDEO: LINK TIKTOK ACAK */
 function openTikTokAffiliate(){
 
   const randomIndex =
@@ -406,7 +397,6 @@ function openTikTokAffiliate(){
 
 }
 
-/* VIDEO BERHASIL DIPUTAR */
 video.addEventListener("playing", () => {
 
   playGate.classList.add("hidden");
@@ -416,7 +406,6 @@ video.addEventListener("playing", () => {
 
 });
 
-/* VIDEO DIJEDA */
 video.addEventListener("pause", () => {
 
   if(!video.ended && video.currentTime > 0){
@@ -428,7 +417,6 @@ video.addEventListener("pause", () => {
 
 });
 
-/* VIDEO ERROR */
 video.addEventListener("error", () => {
 
   playGate.classList.remove("hidden");
@@ -438,7 +426,6 @@ video.addEventListener("error", () => {
 
 });
 
-/* SIMPAN UPLOAD KEY */
 keyInput.value =
 localStorage.getItem("donat_upload_key") || "";
 
@@ -451,7 +438,6 @@ keyInput.addEventListener("input", () => {
 
 });
 
-/* LOAD VIDEO */
 function loadVideo(){
 
   const id =
@@ -492,7 +478,6 @@ function loadVideo(){
 
 }
 
-/* UPLOAD VIDEO */
 async function uploadVideo(){
 
   const key = keyInput.value.trim();
@@ -600,7 +585,6 @@ async function uploadVideo(){
 
 }
 
-/* SALIN LINK */
 async function copyLink(){
 
   if(!shareLink) return;
